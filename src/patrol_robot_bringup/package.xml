@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>patrol_robot_bringup</name>
+  <version>0.9.0</version>
+  <description>Launch files and per-robot settings</description>
+  <maintainer email="dev@krondev.com">KronDev</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rclcpp_components</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>navigation2</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>patrol_robot_description</exec_depend>
+  <exec_depend>patrol_robot_navigation</exec_depend>
+  <exec_depend>patrol_stm_bridge</exec_depend>
+  <exec_depend>patrol_imu_cmp10a</exec_depend>
+  <exec_depend>patrol_laser_odometry</exec_depend>
+  <exec_depend>patrol_safety</exec_depend>
+  <exec_depend>sllidar_ros2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,29 @@
+# Third-party source copies (1.1 GB): only the list of URLs and exact commits is kept
+/upstream/*
+!/upstream/SOURCES.txt
+!/upstream/COLCON_IGNORE
+
+# Build output
+/build/
+/install/
+/log/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Offline bundles, disk images and robot recordings
+*.deb
+*.img
+*.img.xz
+*.iso
+*.mcap
+*.db3
+/patrol_bundle*/
+
+# Local settings and secrets
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.vscode/

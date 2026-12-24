@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot name="patrol_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="dimensions" default="$(find patrol_robot_description)/config/robot_dimensions.yaml"/>
+  <xacro:property name="d" value="${xacro.load_yaml('$(arg dimensions)')}"/>
+  <!-- base_link: on the floor, at the point the robot turns around -->
+  <link name="base_link">
+    <visual><origin xyz="0 0 ${d['height']/2}"/>
+      <geometry><box size="${d['length']} ${d['width']} ${d['height']}"/></geometry>
+      <material name="body"><color rgba="0.25 0.4 0.6 1"/></material></visual>
+    <collision><origin xyz="0 0 ${d['height']/2}"/>
+      <geometry><box size="${d['length']} ${d['width']} ${d['height']}"/></geometry></collision>
+  </link>
+  <link name="laser">
+    <visual><geometry><cylinder radius="0.038" length="0.04"/></geometry>
+      <material name="dark"><color rgba="0.1 0.1 0.1 1"/></material></visual>
+  </link>
+  <joint name="laser_joint" type="fixed"><parent link="base_link"/><child link="laser"/>
+    <origin xyz="${d['lidar_x']} ${d['lidar_y']} ${d['lidar_z']}" rpy="0 0 ${d['lidar_yaw']}"/></joint>
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="${d['imu_x']} ${d['imu_y']} ${d['imu_z']}"/></joint>
+</robot>

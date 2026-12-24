@@ -1,0 +1,16 @@
+# Installed and enabled by install.sh, which fills in the user name. See start_robot.sh.
+# The robot always starts INHIBITED: an operator must enable AUTO.
+[Unit]
+Description=Patrol robot
+After=network.target chrony.service
+
+[Service]
+User=robot
+ExecStart=/bin/bash -c 'exec ~/patrol_ws/deploy/start_robot.sh'
+KillMode=control-group
+TimeoutStopSec=8
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
