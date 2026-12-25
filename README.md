@@ -19,6 +19,8 @@ Free disk space needed, besides ZIP and folder: 9 GB on the laptop, 7 GB on the 
 | `docs/3_TEST_REPORT.md` | What was tested, results, estimates for the real robot, limits |
 | `docs/4_ROS_USAGE.md` | Everyone: daily ROS 2 commands for this robot |
 | `docs/5_ADAPTING.md` | Developers: other robots, sensors, tasks; decisions and their alternatives |
+| **`docs/6_COMPLETE_GUIDE.pdf`** | Everyone: the complete book. Understand, build, install, operate, change, second robot, troubleshooting, reference. Source: `docs/guide`, made by `scripts/build_guide.sh` |
+| `docs/7_RVIZ_AND_SIMULATOR.md` | Everyone: RViz colours, goals, several points, obstacles, first checks on the Pi |
 | `docs/manuals/index.html` | Complete ROS 2 Jazzy and Nav2 manuals, offline. Open in a browser |
 
 ## Data flow
@@ -41,6 +43,7 @@ remote --Zigbee--> STM32   (does not pass through the Pi)
 | patrol_robot_navigation | SLAM Toolbox and Nav2 settings, simulator map, `import_old_map`, `patrol_route` |
 | patrol_robot_bringup | Launch file, `robot.yaml`, udev rules |
 | patrol_robot_simulation | Simulator, simulated operator, automatic evaluation |
+| patrol_example_robot | **Example of another robot:** board that accepts wheel speeds (bridge and Arduino program), wheel odometry, own node, mission |
 | third_party/sllidar_ros2 | SLAMTEC driver 1.0.1, commit 34300099 (BSD), unmodified |
 
 ## Assumptions to replace

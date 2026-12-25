@@ -31,7 +31,8 @@ IMU driver ---/imu/data--->        |                                            
 | Another task at the points (photo, door check) | Add it after "point reached" | `scripts/patrol_route` in `patrol_robot_navigation` |
 
 ## 2. Another motor controller
-The bridge is the only program that knows the hardware. Copy `bridge_node.py` and keep these rules:
+The bridge is the only program that knows the hardware. A complete, simulator-tested example for a board that accepts speeds
+is the package `patrol_example_robot` (bridge, board program, simulator: `bridge:=patrol_example_robot/speed_bridge`). Rules:
 
 | Rule | Why |
 |---|---|

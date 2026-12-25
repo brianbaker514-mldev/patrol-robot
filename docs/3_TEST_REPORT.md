@@ -11,7 +11,7 @@ Simulated robot: 0.40 x 0.30 m, 0.30 m/s, motor lag 150 ms, STM32 delay 30 ms, S
 ## Results with the messages of the existing robot
 | Test | Result |
 |---|---|
-| Unit tests | 38 passed. One compares our bytes with a copy of the old program's send function |
+| Unit tests | 41 passed. One compares our bytes with a copy of the old program's send function |
 | Straight driving | 0.30 m/s as commanded; the target runs about 0.16 m ahead |
 | Navigation, 3 STM32 variants (normal; fast and inexact; large wheel errors) | 19 / 19 goals, 0 contacts, position error max 8 cm, heading max 4.5 deg |
 | STM32 that ignores the target heading | Goals **not** reached; stops safely with FAULT "commanded but not moving". `stm_test left` finds this |
@@ -62,6 +62,17 @@ Nav2 26 %, supervisor 12 %, bridge 6 %, odometry 6 %, IMU 4 %: together 54 %. A 
 slower, so expect 2-3 of its 4 cores busy. **This is the largest software risk.** If idle falls below 25 %:
 reduce costmap and controller rates, or use a Pi 5.
 
+## Second robot type (package `patrol_example_robot`, 25 December)
+Board that accepts wheel speeds; board, encoders and motors simulated. The Arduino program compiles and ran on a PC against two
+simulated motors (speed control, watchdog, E-stop, wrongly connected encoder). It has never driven a real motor.
+| Test | Result |
+|---|---|
+| Navigation, 0.40 x 0.30 m, LiDAR + gyro odometry | 8 / 8 goals, 0 contacts, position max 7.1 cm, heading max 8.0 deg |
+| The same with wheel + gyro odometry (`odometry:=wheels`) | 5 / 5 goals, 0 contacts, position max 8.0 cm, heading max 7.5 deg |
+| "Robot B" of the guide, 0.46 x 0.40 m, LiDAR 12 cm in front | 12 / 12 goals, 0 contacts, position max 8.0 cm, heading max 8.4 deg |
+| Robot B, object appears 0.60 m ahead (4x) | 0 contacts, smallest gap 21 cm |
+| Faults: LiDAR, cable, motor power, IMU, operator stop, remote | Stops every time and stays stopped; at most 0.15 m after a fault |
+
 ## Installation
 Tested in clean containers without any network; `scripts/verify_zip.sh` repeats the first test.
 | Test | Result |
@@ -71,10 +82,11 @@ Tested in clean containers without any network; `scripts/verify_zip.sh` repeats 
 | Ctrl+C, closing the terminal, closing RViz | All programs stop |
 | Installing a second time, from a folder with spaces in its name | Passed; settings kept |
 | `sudo bash /opt/patrol/uninstall` | Everything removed; project and settings kept |
+| Real VMware virtual machine, Ubuntu 22.04 Desktop (done by the user) | Installation, goals, 8 waypoints and an obstacle worked |
 | Debian 12 (base of Raspberry Pi OS), role `pi`, on an Intel processor | Passed |
 | C++ programs for the Pi (ARM) | Compiled; both start in an emulator |
 
 
 ## Not tested
 Real hardware of any kind; the installation on a real Pi (ARM); the real speed, precision and turning of the STM32; remote priority on
-the real robot; a real VMware desktop; moving people; glass; long corridors; stairs; the whole 296 m route.
+the real robot; moving people; glass; long corridors; stairs; the whole 296 m route.

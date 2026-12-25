@@ -21,6 +21,7 @@
   <exec_depend>patrol_imu_cmp10a</exec_depend>
   <exec_depend>patrol_laser_odometry</exec_depend>
   <exec_depend>patrol_safety</exec_depend>
+  <exec_depend>patrol_example_robot</exec_depend>
   <exec_depend>sllidar_ros2</exec_depend>
   <export><build_type>ament_cmake</build_type></export>
 </package>

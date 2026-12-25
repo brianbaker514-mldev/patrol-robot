@@ -10,7 +10,8 @@ The building is in world.py (walls as lines). Disturbances while it runs:
   ros2 topic pub --once /sim/fault std_msgs/msg/String "{data: '+stm'}"       cable pulled; '-stm' = plugged in again
                                                                                also: lidar, imu, motor
   ros2 topic pub --once /sim/obstacle geometry_msgs/msg/Point "{x: 5.0, y: 3.8, z: 0.15}"     round object, z = radius; 0 = away
-ANOTHER MOTOR CONTROLLER: replace messages(), answer() and firmware().
+ANOTHER MOTOR CONTROLLER: write a function like speed_firmware() and choose it with the parameter "protocol".
+  protocol: stm32 = the existing robot (default)     speed = the example board of patrol_example_robot
 """
 import collections
 import math
@@ -82,6 +83,11 @@ class Sim(Node):
         self.tau = p('motor_tau', 0.15).value                    # s, how slowly the motors follow
         self.dead = p('stm_delay', 0.03).value                   # s, reaction time of the STM32
         start = p('start', list(world.START)).value
+        self.protocol = p('protocol', 'stm32').value
+        if self.protocol not in ('stm32', 'speed'):
+            raise ValueError('protocol must be stm32 or speed')
+        self.separation = p('wheel_separation', 0.25).value      # m, only for protocol: speed
+        self.wheels, self.board_cmd, self.board_t = [0.0, 0.0], (0.0, 0.0), -1e9
         self.half = (p('length', 0.40).value / 2, p('width', 0.30).value / 2)
         self.lidar_x = p('lidar_x', 0.0).value
         self.lidar_yaw = p('lidar_yaw', 0.0).value
@@ -157,9 +163,7 @@ class Sim(Node):
             m.vector.y = math.remainder(tar[2] - cur[2], 2 * math.pi)
             m.vector.z = float(control)
             self.pub_rx.publish(m)
-        while self.air and self.air[0][0] <= now:
-            self.remote, self.remote_t = self.air.pop(0)[1], now
-        if now - self.remote_t < 0.5:                            # the remote always wins
+        if self.remote_drives(now):
             return self.remote
         if self.target is None:
             return 0.0, 0.0
@@ -179,13 +183,52 @@ class Sim(Node):
         self.arrived = True
         return 0.0, 0.0
 
+    def remote_drives(self, now):
+        while self.air and self.air[0][0] <= now:
+            self.remote, self.remote_t = self.air.pop(0)[1], now
+        return now - self.remote_t < 0.5                         # the remote always wins
+
+    def speed_firmware(self, now):
+        """The example board (patrol_example_robot): "$V,left,right*sum" in mm/s, stops after 0.3 s without a message."""
+        b, dt = self.separation, 0.005                           # called once per physics step
+        self.wheels[0] += (self.v * self.enc_v - self.w * self.enc_w * b / 2) * dt
+        self.wheels[1] += (self.v * self.enc_v + self.w * self.enc_w * b / 2) * dt
+        self.buf += self.stm.read()
+        remote = self.remote_drives(now)
+        while b'\n' in self.buf:
+            line, self.buf = self.buf.split(b'\n', 1)
+            if 'stm' in self.flags:                              # cable unplugged
+                continue
+            body, _, total = line.strip().lstrip(b'$').partition(b'*')
+            x = 0
+            for c in body:
+                x ^= c
+            part = body.split(b',')
+            if b'%02X' % x != total or part[0] != b'V' or len(part) != 3:
+                continue
+            left, right = int(part[1]) / 1000, int(part[2]) / 1000
+            self.board_cmd, self.board_t = ((left + right) / 2, (right - left) / b), now
+            text = 'S,%d,%d,24100,%d' % (self.wheels[0] * 1000, self.wheels[1] * 1000, remote)
+            x = 0
+            for c in text.encode():
+                x ^= c
+            self.stm.write(f'${text}*{x:02X}\n'.encode())
+            m = Vector3Stamped()
+            m.header.stamp = self.get_clock().now().to_msg()
+            m.vector.x, m.vector.y = self.board_cmd
+            self.pub_rx.publish(m)
+        if remote:
+            return self.remote
+        return self.board_cmd if now - self.board_t < 0.3 else (0.0, 0.0)
+
     def physics(self):
+        board = self.speed_firmware if self.protocol == 'speed' else self.firmware
         dt, nxt, n, last = 0.005, time.monotonic(), 0, 0
         while rclpy.ok():
             nxt += dt
             time.sleep(max(0.0, nxt - time.monotonic()))
             now, n = time.monotonic(), n + 1
-            target = self.firmware(now)
+            target = board(now)
             self.queue.append((now + self.dead, target))
             while self.queue and self.queue[0][0] <= now:
                 last = self.queue.popleft()[1]

@@ -1,0 +1,27 @@
+# Odometry from wheel encoders + gyro instead of LiDAR + gyro. Used with the launch argument  odometry:=wheels
+# Program: robot_localization, an extended Kalman filter ("EKF"): it combines several inexact sources into one estimate.
+# All parameters: https://docs.ros.org/en/jazzy/p/robot_localization/   (needs internet; this file explains the used ones)
+/ekf_odometry:
+  ros__parameters:
+    frequency: 50.0               # /odom messages per second
+    sensor_timeout: 0.1
+    two_d_mode: true              # flat floor: height, roll and pitch stay 0
+    publish_tf: true              # odom -> base_link
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom             # the filter works in odom; map -> odom comes from AMCL or SLAM Toolbox
+    # Each table says which values of a source are used, in this order:
+    #   x y z,  roll pitch yaw,  vx vy vz,  vroll vpitch vyaw,  ax ay az
+    odom0: /wheel/odom            # from the bridge. Only speeds: the filter adds them up itself
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,       # vy is always 0: "this robot cannot slide sideways". Omni robot: real vy
+                   false, false, true,
+                   false, false, false]
+    imu0: /imu/data               # only the turning speed; the compass is useless indoors
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]

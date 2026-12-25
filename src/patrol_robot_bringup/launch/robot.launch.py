@@ -12,6 +12,10 @@ Arguments (name:=value)
   start_at_origin   true = the robot stands where mapping began (0, 0), so no "2D Pose Estimate" is necessary
   rviz              true = open RViz too (laptop only; the Pi has no RViz)
   drive             true = simulator only: a simulated operator drives through the whole building (for making a map)
+  bridge            package/program that talks to the motor controller. Default: patrol_stm_bridge/bridge_node (the STM32).
+                    patrol_example_robot/speed_bridge = example for a board that accepts speeds
+  odometry          laser  = position between two map corrections from LiDAR + gyro (default)
+                    wheels = from wheel encoders + gyro; needs a bridge that publishes /wheel/odom (the example does)
   robot_config      another file instead of config/robot.yaml, for example for a second robot
   sim_params        values of the simulator, e.g. sim_params:='{stm_speed: 0.8, stm_tolerance: 0.05}'; all names: sim_node.py
 
@@ -82,17 +86,26 @@ def setup(ctx):
         return Node(package=pkg, executable=exe, name=name, output='screen',
                     parameters=conf_of(name) if params is None else params, **kw)
 
-    bridge = node('patrol_stm_bridge', 'bridge_node', 'stm_bridge',
+    pkg, _, exe = arg['bridge'].partition('/')
+    bridge = node(pkg, exe, 'stm_bridge',
                   conf_of('stm_bridge') + ([{'port': ports + '/stm32'}] if sim else []), respawn=True)
     out = [
         node('robot_state_publisher', 'robot_state_publisher', params=[{'robot_description': urdf}]),
         bridge,
         node('patrol_imu_cmp10a', 'imu_node', 'imu_cmp10a',
              conf_of('imu_cmp10a') + ([{'port': ports + '/imu', 'baud': 115200}] if sim else []), respawn=True),
-        node('patrol_laser_odometry', 'laser_odometry_node', 'laser_odometry',
-             conf_of('laser_odometry') + [{k: float(d[k]) for k in ('lidar_x', 'lidar_y', 'lidar_yaw')}], respawn=True),
         node('patrol_safety', 'supervisor_node', 'patrol_supervisor', respawn=True),  # back INHIBITED
     ]
+    if arg['odometry'] == 'laser':
+        scan_topic = '/scan_raw'               # laser_odometry corrects it for the robot's motion and publishes /scan
+        out.append(node('patrol_laser_odometry', 'laser_odometry_node', 'laser_odometry',
+                        conf_of('laser_odometry') + [{k: float(d[k]) for k in ('lidar_x', 'lidar_y', 'lidar_yaw')}],
+                        respawn=True))
+    else:
+        scan_topic = '/scan'                   # straight from the LiDAR; there is no /odom/health, the supervisor accepts that
+        out.append(node('robot_localization', 'ekf_node', 'ekf_odometry',
+                        [share('patrol_example_robot') + '/config/wheel_odometry.yaml'], respawn=True,
+                        remappings=[('odometry/filtered', '/odom')]))
     if arg['stm'] == 'false':                  # wiring or byte format not confirmed: send nothing
         out = [n for n in out if n is not bridge]
     if sim:
@@ -100,12 +113,12 @@ def setup(ctx):
             {'length': d['length'], 'width': d['width'], 'lidar_x': d['lidar_x'],
              'lidar_yaw': float(d['lidar_yaw']),
              'port_dir': ports},
-            yaml.safe_load(arg['sim_params'])]))
+            yaml.safe_load(arg['sim_params'])], remappings=[('/scan_raw', scan_topic)]))
         if arg['drive'] == 'true':             # the simulated operator; waits until the map software is ready
             out.append(TimerAction(period=8.0, actions=[node('patrol_robot_simulation', 'drive_mapping', params=[])]))
     else:
         out.append(node('sllidar_ros2', 'sllidar_node', 'sllidar_node', respawn=True,
-                        respawn_delay=2.0, remappings=[('scan', '/scan_raw')]))
+                        respawn_delay=2.0, remappings=[('scan', scan_topic)]))
     if arg['rviz'] == 'true':
         out.append(IncludeLaunchDescription(PythonLaunchDescriptionSource(
             share('patrol_robot_bringup') + '/launch/view.launch.py')))
@@ -170,6 +183,8 @@ def generate_launch_description():
         a('sim', default_value='false', choices=['true', 'false']),
         a('stm', default_value='true', choices=['true', 'false'],
           description='false: do not open the STM32 port at all'),
+        a('bridge', default_value='patrol_stm_bridge/bridge_node', description='package/program for the motor controller'),
+        a('odometry', default_value='laser', choices=['laser', 'wheels']),
         a('mode', default_value='sensors'),
         a('map', default_value=''),
         a('robot_config', default_value='', description='alternative robot.yaml'),

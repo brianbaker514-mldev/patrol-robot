@@ -5,6 +5,8 @@ Before each test: `~/patrol_ws/scripts/record_test.sh NAME` in a second terminal
 Send the folder `~/patrol_reports` back to the developer if site rules allow it; otherwise fill in the
 results table at the end.
 
+RViz, simulator, and three checks for the Pi right after installing: `docs/7_RVIZ_AND_SIMULATOR.md`. Everything in detail: `docs/6_COMPLETE_GUIDE.pdf`.
+
 ## 0. Hardware check (power off)
 1. Read the LiDAR label. Expected S2 (model S2M1). If it is another model, set `model` in
    `~/patrol_config.ini` (step 1) and send a photo: only S2 data was simulated.
