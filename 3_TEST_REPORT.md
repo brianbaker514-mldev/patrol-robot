@@ -1,37 +1,41 @@
-# Test report - 23 December 2026
+# Test report - 25 December 2026
 
-**Scope: simulation only.** ROS 2 Jazzy, Nav2 1.3.14 and SLAM Toolbox 2.8.5 were run for real (RoboStack
-packages, Intel Xeon 2.1 GHz). The robot, sensors, STM32 firmware and Zigbee link were simulated. The STM32
-and IMU were emulated on virtual serial ports, so the real drivers were exercised. Nothing here proves
-behaviour on the physical robot.
+**Scope: simulation only. The real robot, its STM32, LiDAR, IMU, remote and Raspberry Pi were never available.**
+ROS 2 Jazzy, Nav2 and SLAM Toolbox ran for real. Robot, sensors, building, STM32 and remote were simulated. The STM32 and IMU
+were connected through virtual serial ports, so the real drivers and message bytes were exercised. The STM32 behaviour was
+rebuilt from the old Python program; its firmware source was not available. Guide steps 3-6 check these assumptions.
 
-Simulated robot: 0.40 x 0.30 m, 0.30 m/s, real speed 93 % and turning 80 % of command, motor lag 150 ms,
-STM32 delay 30 ms, S2 noise model, gyro bias 0.3 deg/s, building 12 x 8 m.
+Simulated robot: 0.40 x 0.30 m, 0.30 m/s, motor lag 150 ms, STM32 delay 30 ms, S2 noise model, gyro bias 0.3 deg/s, building
+12 x 8 m.
 
-## Results
+## Results with the messages of the existing robot
 | Test | Result |
 |---|---|
-| Unit tests | 30 passed |
+| Unit tests | 38 passed. One compares our bytes with a copy of the old program's send function |
+| Straight driving | 0.30 m/s as commanded; the target runs about 0.16 m ahead |
+| Navigation, 3 STM32 variants (normal; fast and inexact; large wheel errors) | 19 / 19 goals, 0 contacts, position error max 8 cm, heading max 4.5 deg |
+| STM32 that ignores the target heading | Goals **not** reached; stops safely with FAULT "commanded but not moving". `stm_test left` finds this |
+| IMU as delivered (10 Hz) | 4 / 4 goals, 0 contacts, but heading errors of 4-10 deg. On an overloaded PC up to 13.5 deg and one false "LiDAR scan is stale" stop. Do guide step 2 (100 Hz) |
+| Making a map by driving through the building | 181 s, 0 contacts, straight single walls, map saved |
+| Object appears 0.60 m ahead (6x) | 0 contacts, smallest gap 15.6 cm |
+| Object appears 0.25 m ahead (8x) | 0 contacts, smallest gap **5.4 cm**, standstill after 0.89-0.96 s and 17-20 cm |
+| Patrol route | 7 points driven, 0 contacts; refused when AUTO is off; ends when the remote takes over |
+
+| Fault while driving | Result |
+|---|---|
+| STM32 cable pulled | Stops after 0.13-0.15 m, at the last target (earlier design: 2.7 m) |
+| LiDAR data stops | Stops in 0.79 s, 0.15 m |
+| Motor power lost, operator stop, IMU data stops | Stops, no contact |
+| Remote takes over | Noticed after 1.4 s. After release the robot moved 0.20 m and stayed |
+
+## Earlier results (23 December, other STM32 messages, same odometry and mapping)
+| Test | Result |
+|---|---|
 | Odometry, 52 m survey, no wheel sensors | mean error 1.6 cm, max 3.3 cm, heading max 0.9 deg |
 | Map against true walls | 99.7 % of wall cells within 5 cm |
-| Navigation, normal | 35 / 35 goals, 0 contacts. Position error mean 3.4 cm, 95 % < 6.6 cm, max 7.1 cm. Heading mean 2.7 deg, max 4.0 deg |
-| Navigation, heavy slip and double lag | 6 / 6, 0 contacts, max 5.2 cm, but slower |
-| "Heading" vector firmware, text protocol | 3 / 4; one failed to finish the final turn. "Mix" is preferred |
-| Object appears 0.60 m ahead at 0.28 m/s (8x) | 0 contacts, smallest gap 19 cm |
-| Object appears 0.25 m ahead at 0.28 m/s (10x) | 0 contacts, first reaction 0.10 s mean / 0.15 s max, standstill 0.80 s, 13 cm |
 | Only door blocked | Gives up after 26 s, no contact; succeeds after the door opens |
 
-| Fault while driving | Stops in | Travel |
-|---|---|---|
-| LiDAR data stops | 0.8 s | 14 cm |
-| RS232 lost, STM32 watchdog present | 0.7 s | 12 cm |
-| **RS232 lost, NO STM32 watchdog** | **never** | **2.7 m, then hits the wall** |
-| Motor power lost | 0.4 s | 4 cm; stays stopped |
-| Operator stop service | 0.45 s | 5 cm |
-| IMU data stops | FAULT, no contact | - |
-| Remote takes over | Pi notices in 1.25 s (0.3 s with STM32 status) | remote drives |
-
-## Latency: obstacle appears -> robot reacts
+## Latency: obstacle appears -> robot reacts (measured 23 December)
 | Stage | Measured here | Estimate on Pi 4 |
 |---|---|---|
 | LiDAR turn (10 Hz) | 0-100 ms | same |
@@ -41,7 +45,7 @@ STM32 delay 30 ms, S2 noise model, gyro bias 0.3 deg/s, building 12 x 8 m.
 | STM32 control delay | 30 ms (assumed) | UNKNOWN |
 | Motor response | 150 ms (assumed) | UNKNOWN |
 | **First STM32 command change** | **100 ms mean, 150 ms max** | **150-300 ms** |
-| **Standstill from 0.28 m/s** | **0.8 s, 13 cm** | **1.0-1.5 s, 15-30 cm** |
+| **Standstill from 0.3 m/s (25 December)** | **0.9 s, 19 cm** | **1.0-1.5 s, 20-35 cm** |
 
 Remote -> STM32 over Zigbee: 20-50 ms expected on a direct link; more with interference or mesh hops.
 
@@ -58,14 +62,19 @@ Nav2 26 %, supervisor 12 %, bridge 6 %, odometry 6 %, IMU 4 %: together 54 %. A 
 slower, so expect 2-3 of its 4 cores busy. **This is the largest software risk.** If idle falls below 25 %:
 reduce costmap and controller rates, or use a Pi 5.
 
-## Defects found and fixed during testing
-1. Supervisor crashed when reporting a fault (robot still stopped through the bridge timeout).
-2. Default SLAM settings created false loop closures and a badly smeared map.
-3. "Heading" mode sent zero when asked to turn on the spot.
-4. Two copies of the software could run together; the second start is now refused.
-5. Robot could resume by itself if motor power returned within 2-3 s; reduced to about 1.2 s. STM32 rule A4 removes it fully.
+## Installation
+Tested in clean containers without any network; `scripts/verify_zip.sh` repeats the first test.
+| Test | Result |
+|---|---|
+| Extract ZIP, `bash install.sh` on Ubuntu 22.04 | Passed, about 5 minutes; the system's own packages unchanged |
+| `bash run.sh`, AUTO, goal set with the mouse in RViz | Goal reached |
+| Ctrl+C, closing the terminal, closing RViz | All programs stop |
+| Installing a second time, from a folder with spaces in its name | Passed; settings kept |
+| `sudo bash /opt/patrol/uninstall` | Everything removed; project and settings kept |
+| Debian 12 (base of Raspberry Pi OS), role `pi`, on an Intel processor | Passed |
+| C++ programs for the Pi (ARM) | Compiled; both start in an emulator |
+
 
 ## Not tested
-Real hardware of any kind; ARM64 build; the offline bundle with ROS packages (the ROS package server was not
-reachable here; only the local-repository mechanism was tested, with ordinary Ubuntu packages); VMware networking;
-RViz; moving people; glass; long corridors; patrol waypoints; stairs; Orange Pi.
+Real hardware of any kind; the installation on a real Pi (ARM); the real speed, precision and turning of the STM32; remote priority on
+the real robot; a real VMware desktop; moving people; glass; long corridors; stairs; the whole 296 m route.

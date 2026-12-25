@@ -2,7 +2,7 @@
 <package format="3">
   <name>patrol_stm_bridge</name>
   <version>0.9.0</version>
-  <description>RS232 bridge from cmd_vel to the STM32 X/Y vector</description>
+  <description>Serial link to the STM32: position and target messages</description>
   <maintainer email="dev@krondev.com">KronDev</maintainer>
   <license>Proprietary</license>
   <exec_depend>rclpy</exec_depend>

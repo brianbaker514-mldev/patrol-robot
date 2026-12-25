@@ -1,6 +1,23 @@
 // LiDAR + gyro odometry.
 //   in : /scan_raw (driver), /imu/data
 //   out: odom->base_link TF and /odom at IMU rate, /scan (de-skewed, stamped mid-sweep), /odom/health
+//
+// WHY: the robot has no wheel data that ROS could use while driving (the STM32 position is overwritten by every message).
+// Between two scans (0.1 s) the gyro gives the turning; each scan is then matched with the last 12 stored scans.
+//
+// ANOTHER ROBOT WITH GOOD WHEEL ENCODERS: this package can be left out. Then something else has to publish /odom and the
+// transform odom->base_link (for example robot_localization, which fuses wheels and IMU), and /scan must come directly from
+// the LiDAR driver. The supervisor also wants /odom/health: publish it, or remove that check in patrol_safety/rules.py.
+//
+// PARAMETERS (set in robot.yaml or ~/patrol_config.ini, read once at the start)
+//   lidar_x, lidar_y, lidar_yaw   place of the LiDAR on the robot; robot.launch.py takes them from [robot]
+//   gyro_z_sign         1 or -1: turning left must be positive
+//   max_rate            highest rate of /odom in Hz
+//   output_beams        beams per turn in /scan. 720 = 0.5 degrees. The S2 has 3240; fewer save much CPU in Nav2 and SLAM
+//   beam_time_reversed  order in which the driver stores the beams. Wrong value = walls smear while turning
+//   view_degrees        360 = all round, 180 = front half only (when the robot itself hides the rear)
+//   range_min/range_max m; points nearer or further are ignored. Raise range_min if the LiDAR sees parts of the robot
+//   odom_frame, base_frame   names of the coordinate systems
 #include <diagnostic_msgs/msg/diagnostic_status.hpp>
 #include <geometry_msgs/msg/transform_stamped.hpp>
 #include <nav_msgs/msg/odometry.hpp>
@@ -35,6 +52,7 @@ public:
     // REPLACE-WITH-REAL check: scan order, 720 beams and the range limits assume an RPLIDAR S2 (robot.yaml).
     // sllidar_ros2 (inverted=false) fills ranges backwards in time although time_increment > 0.
     reversed_ = declare_parameter("beam_time_reversed", true);
+    view_ = declare_parameter("view_degrees", 360.0) * M_PI / 360.0;     // half of it, to each side of the front
     range_min_ = declare_parameter("range_min", 0.15);
     range_max_ = declare_parameter("range_max", 16.0);
     odom_frame_ = declare_parameter("odom_frame", "odom");
@@ -51,6 +69,7 @@ public:
 private:
   struct Gyro {double t, w;};
 
+  // Without IMU everything still works, from the last measured turning speed, but less exactly in fast turns.
   // Yaw turned between two times, from the gyro (or the last matched rate if the IMU is silent).
   double turn(double t0, double t1) const
   {
@@ -100,7 +119,8 @@ private:
     const double mid = t0 + 0.5 * dt * static_cast<double>(n);
     if (mid <= pose_t_) {return;}
     if (!started_) {
-      if (still_n_ < 50 && ++waited_ < 30) {return;}    // up to 3 s to average the gyro bias
+      // The robot must stand still during the first 3 s: the average gyro value is its zero error (bias).
+      if (still_n_ < 50 && ++waited_ < 30) {return;}
       bias_ = still_n_ ? still_sum_ / still_n_ : 0.0;
       if (!still_n_) {RCLCPP_WARN(get_logger(), "no IMU data: LiDAR-only odometry, expect more drift");}
       pose_t_ = mid;
@@ -116,6 +136,7 @@ private:
       if (!std::isfinite(r) || r < std::max<double>(range_min_, m.range_min) ||
         r > std::min<double>(range_max_, m.range_max)) {continue;}
       const double a = m.angle_min + static_cast<double>(i) * m.angle_increment;
+      if (view_ < M_PI && std::abs(std::remainder(a + lidar_.a, 2 * M_PI)) > view_) {continue;}
       double s = 0;
       if (T > 0) {
         const double k = static_cast<double>(reversed_ ? n - 1 - i : i);
@@ -165,7 +186,7 @@ private:
         lost_ = 0;
         const Pose2 d = between(pose_, next);
         const double gyro_yaw = turn(pose_t_, mid);
-        v_ += 0.6 * (d.x / step - v_);
+        v_ += 0.6 * (d.x / step - v_);          // smoothed a little: 1.0 = no smoothing, more noise
         w_ = d.a / step;
         if (!gyro_.empty()) {bias_ += 0.01 * (gyro_yaw - d.a) / step;}
       } else {
@@ -189,6 +210,7 @@ private:
 
     diagnostic_msgs::msg::DiagnosticStatus h;
     h.name = "laser_odometry";
+    // ERROR makes the supervisor stop the robot. weakest_axis near 0 = long corridor: no information along it.
     h.level = lost_ > 3 ? h.ERROR : (res.weakest < 0.03 || lost_ > 0 ? h.WARN : h.OK);
     auto kv = [&h](const char * k, double v) {
         diagnostic_msgs::msg::KeyValue x;
@@ -240,7 +262,7 @@ private:
   std::deque<Gyro> gyro_;
   std::string odom_frame_, base_frame_;
   double pose_t_{0}, pub_t_{0}, v_{0}, w_{0}, bias_{0}, gyro_sign_{1}, still_sum_{0};
-  double range_min_, range_max_, min_period_{0};
+  double view_, range_min_, range_max_, min_period_{0};
   int64_t beams_;
   int still_n_{0}, waited_{0}, lost_{0};
   bool reversed_, started_{false};

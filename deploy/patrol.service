@@ -1,14 +1,18 @@
 # Installed and enabled by install.sh, which fills in the user name. See start_robot.sh.
 # The robot always starts INHIBITED: an operator must enable AUTO.
+# No automatic start wanted:  sudo systemctl disable patrol      Messages:  journalctl -u patrol -f
 [Unit]
 Description=Patrol robot
-After=network.target chrony.service
+After=network.target patrol-clock.service
 
 [Service]
-User=robot
-ExecStart=/bin/bash -c 'exec ~/patrol_ws/deploy/start_robot.sh'
+# install.sh replaces this line: /opt/patrol/enter USER HOME/patrol_ws/deploy/start_robot.sh. No "User=" here: "enter" needs
+# root to mount the private Ubuntu, and then runs the robot software as the normal user USER.
+ExecStart=/opt/patrol/enter USER /home/USER/patrol_ws/deploy/start_robot.sh
+# Stop all programs together; the bridge sends "stop" to the STM32 when it ends. After 8 s they are ended by force.
 KillMode=control-group
 TimeoutStopSec=8
+# Started again after a crash, but INHIBITED, so the robot stays still.
 Restart=on-failure
 RestartSec=5
 

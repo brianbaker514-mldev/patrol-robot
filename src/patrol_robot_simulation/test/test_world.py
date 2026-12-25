@@ -2,7 +2,6 @@ import math
 
 import numpy as np
 from patrol_robot_simulation import world
-from patrol_robot_simulation.sim_node import crc8
 
 
 def test_raycast_distance():
@@ -19,7 +18,3 @@ def test_distance_to_segments():
 def test_goals_and_route_are_clear_of_walls():
     p = np.array(world.GOALS + world.SURVEY)
     assert world.distance_to_segments(p[:, 0], p[:, 1], world.WALLS).min() > 0.3
-
-
-def test_emulator_crc_is_standard():
-    assert crc8(b'123456789') == 0xF4

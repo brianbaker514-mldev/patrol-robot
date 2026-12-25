@@ -2,22 +2,28 @@
 from dataclasses import dataclass
 
 
-# REPLACE-WITH-REAL values: tuned in simulation only. Set them again from the measured robot (speed, coasting,
-# reaction time); every limit can be overridden under /patrol_supervisor in robot.yaml.
+# REPLACE-WITH-REAL values: found in simulation only. Every one can be set without changing this file, in robot.yaml:
+#   /patrol_supervisor:
+#     ros__parameters:
+#       disagree_time: 2.5
+# Smaller times stop earlier, but also for no reason (for example when the Pi is busy). Units: s, m/s, rad/s.
 @dataclass
 class Limits:
-    scan_age: float = 0.35
-    odom_age: float = 0.25
-    cmd_age: float = 0.30
-    localization_age: float = 1.5
-    bridge_age: float = 0.5
-    max_speed: float = 0.35
+    scan_age: float = 0.35             # LiDAR sends every 0.1 s: three missing scans = FAULT
+    odom_age: float = 0.25             # with a 10 Hz IMU this is two missing messages
+    cmd_age: float = 0.30              # Nav2 sends every 0.05 s; older = stop, but no FAULT
+    localization_age: float = 1.5      # AMCL position on the map
+    bridge_age: float = 0.5            # the STM32 answers every 0.1 s
+    max_speed: float = 0.35            # hard limit for every command, whatever Nav2 wants
     max_yaw_rate: float = 1.2
-    unexpected_speed: float = 0.08     # moving although nothing was commanded
+    # "Somebody else drives": movement although nothing was commanded. The remote goes directly to the STM32, so this is
+    # the only way the Pi can notice it. -> MANUAL
+    unexpected_speed: float = 0.08
     unexpected_yaw: float = 0.25
     unexpected_time: float = 0.6
-    disagree_time: float = 1.2         # commanded but not moving, or moving the wrong way
-    settle_time: float = 0.8           # normal coasting after a stop
+    # "Commanded but not moving", or moving the wrong way -> FAULT. Raise it if the STM32 starts slowly.
+    disagree_time: float = 1.2
+    settle_time: float = 0.8           # normal rolling after a stop is not "somebody else"
 
 
 @dataclass
@@ -29,9 +35,6 @@ class Inputs:
     localization: float = -1e9
     bridge: float = -1e9
     bridge_ok: bool = False
-    # REPLACE-WITH-REAL protocol: 1 = remote active, fault 0 = no fault
-    stm_mode: int = -1                 # -1: firmware sends no status
-    stm_fault: int = 0
     v: float = 0.0
     w: float = 0.0
 
@@ -43,8 +46,7 @@ def health(i, lim):
         (i.now - i.odom > lim.odom_age, 'odometry is stale'),
         (not i.odom_ok, 'scan matching lost'),
         (i.now - i.localization > lim.localization_age, 'no localization (map->odom)'),
-        (not i.bridge_ok or i.now - i.bridge > lim.bridge_age, 'STM32 link is down'),
-        (i.stm_fault != 0, f'STM32 reports fault {i.stm_fault}'),
+        (not i.bridge_ok or i.now - i.bridge > lim.bridge_age, 'STM32 does not answer'),
     )
     return next((msg for bad, msg in checks if bad), '')
 
@@ -53,7 +55,7 @@ class MotionCheck:
     """Compares measured motion with what was commanded.
 
     Needed because the remote talks to the STM32 directly: the Pi cannot see the operator
-    take over, except through STM32 status or through motion nobody on the Pi asked for.
+    take over, except through motion nobody on the Pi asked for.
     """
 
     def __init__(self, lim):

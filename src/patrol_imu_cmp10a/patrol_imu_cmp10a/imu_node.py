@@ -17,8 +17,8 @@ class ImuNode(Node):
     def __init__(self):
         super().__init__('imu_cmp10a')
         p = self.declare_parameter
-        self.port = p('port', '/dev/patrol_imu').value
-        self.baud = p('baud', 115200).value
+        self.port = p('port', '/dev/ttyUSB2').value
+        self.baud = p('baud', 9600).value
         self.frame = p('frame_id', 'imu_link').value
         self.sign = -1.0 if p('upside_down', False).value else 1.0
         self.pub = self.create_publisher(Imu, '/imu/data', 10)

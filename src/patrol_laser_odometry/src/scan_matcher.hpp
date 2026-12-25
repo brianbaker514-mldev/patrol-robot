@@ -35,7 +35,12 @@ struct MatchResult
 class ScanMatcher
 {
 public:
+  // Stored scans that form the local map. A new one is stored every 0.25 m or 20 degrees (laser_odometry_node.cpp).
+  // More = more exact in open space, more CPU.
   size_t max_keyframes{12};
+  // max_dist  m: a point may be this far from its wall at the first step; must exceed the prediction error of 0.1 s
+  // sigma     m: noise of the LiDAR. 0.02 suits S2/S3/A3; for an A1 about 0.03
+  // prior_xy, prior_yaw   m, rad: how much the prediction (last speed, gyro) can be wrong. Without IMU use prior_yaw 0.05
   double max_dist{0.25}, sigma{0.02}, prior_xy{0.05}, prior_yaw{0.01};
 
   // Points must be in angular order. Points without a clear surface direction are dropped.
@@ -121,6 +126,7 @@ public:
       res.pose = {res.pose.x + d(0), res.pose.y + d(1), wrap(res.pose.a + d(2))};
       if (it > 4 && d.head<2>().norm() < 1e-4 && std::abs(d(2)) < 1e-4) {break;}
     }
+    // Accepted if at least 35 % of the points lie on known walls, 8 cm off at most on average.
     res.ok = res.inliers > 0.35 && res.rms < 0.08;
     return res;
   }

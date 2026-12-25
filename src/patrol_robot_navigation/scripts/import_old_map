@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Converts the map of the old program (floor4_lidarMap.bmp) into a ROS map. The original is only read.
+
+  ros2 run patrol_robot_navigation import_old_map ~/PiCounter/floor4_lidarMap.bmp ~/maps/site
+
+Writes ~/maps/site.pgm and ~/maps/site.yaml. 1 pixel = 5 cm, black (0) = wall, as in main_.py.
+"""
+import os
+import struct
+import sys
+
+import numpy as np
+
+RESOLUTION = 0.05
+
+
+def read_bmp(path):
+    """-> grey image, row 0 = top row as main_.py sees it."""
+    with open(path, 'rb') as f:
+        b = f.read()
+    if b[:2] != b'BM':
+        raise SystemExit(f'{path} is not a BMP file')
+    start, head, w, h, _, bits, packed = struct.unpack('<I I i i H H I', b[10:34])
+    if packed not in (0, 3) or bits not in (1, 8, 24, 32):
+        raise SystemExit(f'this kind of BMP is not supported ({bits} bits, compression {packed})')
+    stride = (w * bits + 31) // 32 * 4
+    rows = np.frombuffer(b, np.uint8, stride * abs(h), start).reshape(abs(h), stride)
+    if bits <= 8:
+        n = struct.unpack('<I', b[46:50])[0] or 1 << bits
+        table = np.frombuffer(b, np.uint8, 4 * n, 14 + head).reshape(n, 4)[:, 0]
+        index = np.unpackbits(rows, axis=1)[:, :w] if bits == 1 else rows[:, :w]
+        im = table[index]
+    else:
+        im = rows[:, :w * bits // 8].reshape(abs(h), w, bits // 8)[:, :, 0]      # channel 0, as in main_.py
+    return im[::-1] if h > 0 else im
+
+
+def convert(im):
+    """main_.py: y grows with the row number. ROS: the first row of the image is the largest y. So: upside down."""
+    out = np.where(im == 0, 0, np.where(im >= 200, 254, 205)).astype(np.uint8)
+    return out[::-1]
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise SystemExit(__doc__)
+    src, dst = sys.argv[1], os.path.expanduser(sys.argv[2]).removesuffix('.yaml')
+    for end in ('.pgm', '.yaml'):
+        if os.path.exists(dst + end):
+            raise SystemExit(f'{dst + end} already exists. Choose another name or move it away first.')
+    m = convert(read_bmp(src))
+    os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
+    with open(dst + '.pgm', 'wb') as f:
+        f.write(b'P5\n%d %d\n255\n' % (m.shape[1], m.shape[0]) + m.tobytes())
+    with open(dst + '.yaml', 'w') as f:
+        f.write(f'image: {os.path.basename(dst)}.pgm\nmode: trinary\nresolution: {RESOLUTION}\n'
+                'origin: [0.0, 0.0, 0.0]\nnegate: 0\noccupied_thresh: 0.65\nfree_thresh: 0.25\n')
+    print(f'{dst}.yaml: {m.shape[1] * RESOLUTION:.1f} x {m.shape[0] * RESOLUTION:.1f} m, walls '
+          f'{100 * (m == 0).mean():.1f} %, free {100 * (m == 254).mean():.1f} %, unknown {100 * (m == 205).mean():.1f} %')
+    print('Compare it with the building in RViz before driving.')
+
+
+if __name__ == '__main__':
+    main()

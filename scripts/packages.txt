@@ -1,4 +1,4 @@
-# Installed on BOTH the Pi (arm64) and the laptop VM (amd64)
+# Installed on BOTH the Pi (arm64) and the laptop (amd64). One name per line; needed libraries come along by themselves.
 sudo
 ros-jazzy-ros-base
 ros-jazzy-navigation2

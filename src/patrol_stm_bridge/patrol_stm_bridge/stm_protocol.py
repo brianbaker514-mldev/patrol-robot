@@ -1,147 +1,125 @@
-"""STM32 link: velocity -> X/Y vector mapping, and byte codecs. No ROS here.
+"""STM32 link of the existing robot, taken from its working program main_.py (pages 24-29). No ROS here.
 
-REPLACE-WITH-REAL protocol: NOTHING in this file is confirmed by the STM32 team yet. The byte layout, the
-checksum, the units and the meaning of X/Y are our own proposal (1_STM32_INTERFACE_REQUEST.md).
-Assumed: the vector is in the robot frame, its length is the speed and its angle is the direction.
-+X is forward, +Y is left.
-When the real protocol is known: change it here, in robot.yaml, in the simulator (sim_node.py,
-decode/firmware) and in test/test_stm_protocol.py.
+The Pi never sends a speed. It sends "you are HERE, drive THERE" and the STM32 drives to that point by itself.
+19200 baud, 8N1, no checksum, one reply for every message. All numbers: 2 bytes, high byte first, never negative.
+
+Pi -> STM32, 16 bytes:   55  X Y heading (now)  X Y heading (target)  control  light  AA
+STM32 -> Pi, 22 bytes:   55  ?  X X  ?  Y Y  heading heading  stopped  battery  ? x 10  AA
+X and Y in cm, heading in 0.001 rad from 0 to 2 pi, counter-clockwise.
+
+NOT in the old program, worked out here (guide step 4 checks each of them on the robot):
+  - meaning of control: 0 = only ask, 1 = new target, 2 = same target, corrected position (from the way it is used)
+  - stop: there is no stop command, so "stop" is a new target at the place where the robot is
+  - the reply bytes marked ? are not used; they are shown in /stm/status
 """
 import math
 import struct
 from dataclasses import dataclass
 
-# REPLACE-WITH-REAL protocol: mode numbers the real firmware reports (rules.py/supervisor_node.py use 1 = remote)
-REMOTE, AUTO, FAULT = 1, 2, 3   # status.mode; 0 = idle
+ASK, NEW_TARGET, SAME_TARGET = 0, 1, 2
+CENTRE = 150.0                   # m. Our (0, 0) is sent as (150, 150), because the numbers cannot be negative
+LIMIT = 327.0                    # m. Stays below 32768 cm
 
 
-# REPLACE-WITH-REAL values: these defaults are guesses. Set the real ones in robot.yaml, not here.
-@dataclass
-class VectorConfig:
-    mode: str = 'mix'            # 'mix' or 'heading'
-    turn_gain_m: float = 0.30    # mix: Y [m/s] that produces 1 rad/s of turning
-    heading_gain: float = 1.5    # heading: rad/s the STM32 produces per rad of vector angle
-    max_heading: float = 1.0     # heading: largest vector angle used while driving [rad]
-    turn_speed: float = 0.03     # heading: small vector length used to turn (almost) on the spot
-    max_speed: float = 0.35      # vector length limit [m/s]
-    units_per_mps: float = 1000.0
-    swap_xy: bool = False
-    invert_x: bool = False
-    invert_y: bool = False
-    min_magnitude: float = 0.0   # motor dead-band compensation [m/s]
+def wrap(a):
+    return math.atan2(math.sin(a), math.cos(a))
 
 
-def twist_to_vector(v, w, c):
-    """Forward speed v [m/s] and yaw rate w [rad/s] -> integer (X, Y) in STM32 units."""
-    if not (math.isfinite(v) and math.isfinite(w)):
-        return 0, 0
-    # REPLACE-WITH-REAL protocol: how the STM32 turns X/Y into motion. 'mix' and 'heading' are two guesses;
-    # if the firmware does something else, add a third branch with its real formula.
-    if c.mode == 'mix':
-        x, y = v, w * c.turn_gain_m
-    elif c.mode == 'heading':
-        a = max(-c.max_heading, min(c.max_heading, w / c.heading_gain))
-        if abs(v) < c.turn_speed and abs(w) > 0.05:      # turning on the spot needs some length
-            x, y = c.turn_speed * math.cos(a), c.turn_speed * math.sin(a)
-        else:
-            x, y = v, abs(v) * math.tan(a)
-    else:
-        raise ValueError(f'unknown vector mode {c.mode!r}')
-    mag = math.hypot(x, y)
-    if mag < 1e-3:
-        return 0, 0
-    k = 1.0
-    if mag > c.max_speed:            # scale both, so the curve radius is kept
-        k = c.max_speed / mag
-    elif mag < c.min_magnitude:
-        k = c.min_magnitude / mag
-    x, y = x * k * c.units_per_mps, y * k * c.units_per_mps
-    if c.invert_x:
-        x = -x
-    if c.invert_y:
-        y = -y
-    if c.swap_xy:
-        x, y = y, x
-    return int(round(x)), int(round(y))
+def compose(p, d):
+    """Pose p moved by d, where d is given in the direction of p."""
+    c, s = math.cos(p[2]), math.sin(p[2])
+    return p[0] + c * d[0] - s * d[1], p[1] + s * d[0] + c * d[1], p[2] + d[2]
 
 
-# REPLACE-WITH-REAL protocol: the real checksum may be another CRC, a plain sum, or none.
-def crc8(data):
-    """CRC-8, polynomial 0x07, initial value 0."""
-    crc = 0
-    for b in data:
-        crc ^= b
-        for _ in range(8):
-            crc = ((crc << 1) ^ 0x07) & 0xFF if crc & 0x80 else (crc << 1) & 0xFF
-    return crc
+def to_units(pose):
+    """(x m, y m, heading rad) -> the three numbers in a message."""
+    x, y, a = pose
+    if not all(map(math.isfinite, pose)) or not (0 <= x <= LIMIT and 0 <= y <= LIMIT):
+        raise ValueError(f'position cannot be sent: {pose}')
+    return round(x * 100), round(y * 100), round((a % (2 * math.pi)) * 1000) % 6283
+
+
+def encode(cur, tar, control, light=0):
+    """cur, tar: numbers from to_units()."""
+    return struct.pack('>B6HBBB', 0x55, *cur, *tar, control, light, 0xAA)
 
 
 @dataclass
-class Status:
-    seq: int
-    mode: int
-    fault: int
-    v: float
-    w: float
-    battery: float
+class Reply:
+    x: float
+    y: float
+    heading: float
+    stopped: int                 # 0 = driving, 1 = stopped / arrived
+    battery: int                 # unit unknown
+    units: tuple                 # x, y, heading exactly as received
+    raw: bytes
 
 
-def clamp16(n):
-    return max(-32768, min(32767, int(n)))
+class ReplyParser:
+    SIZE = 22
 
-
-# REPLACE-WITH-REAL protocol: header AA 55, IDs 01/81, field order, sizes, byte order and units are invented.
-# Put the real command bytes in encode() and the real status bytes in feed().
-class BinaryCodec:
-    """Proposed frame. Command: AA 55 01 seq X(i16) Y(i16) flags crc8 (10 bytes, little endian).
-    Status:  AA 55 81 seq mode fault v(i16 mm/s) w(i16 mrad/s) battery(u16 mV) crc8 (13 bytes)."""
-    STATUS_LEN = 13
-
-    def __init__(self, **_):
-        self.seq = 0
+    def __init__(self):
         self.buf = bytearray()
         self.bad = 0
-
-    def encode(self, x, y, enable=True):
-        self.seq = (self.seq + 1) & 0xFF
-        body = struct.pack('<BBhhB', 0x01, self.seq, clamp16(x), clamp16(y), int(enable))
-        return b'\xAA\x55' + body + bytes([crc8(body)])
 
     def feed(self, data):
         self.buf += data
         out = []
         while True:
-            i = self.buf.find(b'\xAA\x55')
+            i = self.buf.find(0x55)
             if i < 0:
-                del self.buf[:-1]
+                self.buf.clear()
                 return out
             del self.buf[:i]
-            if len(self.buf) < self.STATUS_LEN:
+            if len(self.buf) < self.SIZE:
                 return out
-            f = bytes(self.buf[:self.STATUS_LEN])
-            if f[2] != 0x81 or crc8(f[2:-1]) != f[-1]:
+            f = bytes(self.buf[:self.SIZE])
+            u = struct.unpack('>HxHH', f[2:9])
+            # There is no checksum: the end byte and a possible heading are the only checks.
+            if f[21] != 0xAA or u[2] > 6300:
                 self.bad += 1
-                del self.buf[:2]
+                del self.buf[:1]
                 continue
-            seq, mode, fault, v, w, mv = struct.unpack('<BBBhhH', f[3:-1])
-            out.append(Status(seq, mode, fault, v / 1000, w / 1000, mv / 1000))
-            del self.buf[:self.STATUS_LEN]
+            out.append(Reply(u[0] / 100, u[1] / 100, u[2] / 1000, f[9], f[10], u, f))
+            del self.buf[:self.SIZE]
 
 
-# REPLACE-WITH-REAL protocol: only for firmware that reads text. Set the real text in robot.yaml: ascii_template.
-class AsciiCodec:
-    """Plain text vector, e.g. template '{x},{y}\\r\\n'. No feedback is decoded."""
+class Lead:
+    """Speed command -> a target a short way ahead of the robot.
 
-    def __init__(self, template='{x},{y}\r\n', **_):
-        self.template = template
-        self.bad = 0
+    The STM32 chooses its own speed, so the target runs ahead at the commanded speed instead. The robot can then not be
+    faster than that on average, and if the Pi or the cable fails it stops after at most max_lead metres.
+    """
 
-    def encode(self, x, y, enable=True):
-        return self.template.format(x=clamp16(x), y=clamp16(y), en=int(enable)).encode('ascii')
+    def __init__(self, max_lead=0.5, max_turn=0.6):
+        self.max_lead, self.max_turn = max_lead, max_turn
+        self.reset()
 
-    def feed(self, data):
-        return []
+    def reset(self):
+        self.dist = self.turn = 0.0
 
+    def update(self, v, w, dt, moved, turned):
+        """v m/s, w rad/s; moved/turned: what the robot did in dt. -> target relative to the robot, or None = stop.
 
-def make_codec(name, **kw):
-    return {'binary': BinaryCodec, 'ascii': AsciiCodec}[name](**kw)
+        Backwards is refused: a target behind the robot could make the STM32 turn round first.
+        """
+        if not (math.isfinite(v) and math.isfinite(w)) or v < -0.01 or (abs(v) <= 0.01 and abs(w) <= 0.02):
+            self.reset()
+            return None
+        if v <= 0.01:                                             # turn on the spot
+            self.dist = 0.0
+            s = math.copysign(1.0, w)
+            if self.turn * s < 0:
+                self.turn = 0.0
+            self.turn = s * min(self.max_turn, max(0.0, abs(self.turn) + abs(w) * dt - s * turned))
+            return 0.0, 0.0, self.turn
+        self.turn = 0.0
+        self.dist = min(self.max_lead, max(0.0, self.dist + v * dt - moved))
+        k, d = w / v, self.dist
+        a = d * k
+        if abs(a) > self.max_turn:
+            a = math.copysign(self.max_turn, a)
+            d = a / k
+        if abs(a) < 1e-3:
+            return d, 0.0, a
+        return math.sin(a) / k, (1 - math.cos(a)) / k, a

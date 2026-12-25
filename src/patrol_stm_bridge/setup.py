@@ -12,5 +12,5 @@ setup(
     install_requires=['setuptools'], zip_safe=True,
     maintainer='KronDev', maintainer_email='dev@krondev.com',
     description=NAME, license='Proprietary',
-    entry_points={'console_scripts': ['bridge_node = patrol_stm_bridge.bridge_node:main', 'motion_test = patrol_stm_bridge.motion_test:main', 'vector_probe = patrol_stm_bridge.vector_probe:main']},
+    entry_points={'console_scripts': ['check_config = patrol_stm_bridge.site_config:main', 'bridge_node = patrol_stm_bridge.bridge_node:main', 'stm_test = patrol_stm_bridge.stm_test:main']},
 )

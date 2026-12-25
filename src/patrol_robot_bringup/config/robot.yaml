@@ -1,43 +1,38 @@
-# Settings for the REAL robot. Every REPLACE-WITH-REAL line is an assumption until confirmed:
-#   protocol = ask the STM32 team    values = measure on the robot    check = compare with the device label/manual
+# Defaults of our own programs and drivers. For your robot edit ~/patrol_config.ini, which wins over this file and explains
+# every value and its options. Here you can also set parameters that are not in that file: write them under the program's
+# name. All parameters of a running program:  ros2 param list /laser_odometry
+# Every REPLACE-WITH-REAL line is an assumption until confirmed:
+#   values = measure on the robot    check = try it on the robot or read the label
 /stm_bridge:
   ros__parameters:
-    port: /dev/patrol_stm32
-    baud: 115200                 # REPLACE-WITH-REAL protocol
-    codec: binary                # REPLACE-WITH-REAL protocol: 'binary' (proposed frame) or 'ascii'
-    ascii_template: '{x},{y}\r\n'   # REPLACE-WITH-REAL protocol: only used with codec: ascii
-    command_timeout: 0.25        # REPLACE-WITH-REAL protocol: must be shorter than the STM32 watchdog
-    vector:
-      mode: mix                  # REPLACE-WITH-REAL protocol: 'mix' or 'heading'
-      turn_gain_m: 0.30          # REPLACE-WITH-REAL values (guide step 6)
-      heading_gain: 1.5          # only for 'heading'
-      turn_speed: 0.03           # only for 'heading'
-      units_per_mps: 1000.0      # REPLACE-WITH-REAL protocol: vector units per 1 m/s
-      max_speed: 0.35            # REPLACE-WITH-REAL values: safe limit of the real robot, m/s
-      swap_xy: false             # REPLACE-WITH-REAL protocol: true if Y is forward
-      invert_x: false            # REPLACE-WITH-REAL protocol: true if +X drives backwards
-      invert_y: false            # REPLACE-WITH-REAL protocol: true if +Y turns right
-      min_magnitude: 0.0         # REPLACE-WITH-REAL values: slowest vector that really moves the robot
+    port: /dev/SGUTTL
+    baud: 19200
+    rate: 10.0                   # messages per second
+    max_lead: 0.5                # m, how far the target may be ahead; also the way driven if the cable fails
+    max_turn: 0.6                # rad, the same for turning
+    command_timeout: 0.25        # s without a new command = stop
+    hold_in_manual: true         # REPLACE-WITH-REAL check: guide step 5
 /imu_cmp10a:
   ros__parameters:
-    port: /dev/patrol_imu
-    baud: 115200
+    port: /dev/ttyUSB2
+    baud: 9600                   # 115200 after imu_configure
     upside_down: false           # REPLACE-WITH-REAL check: how the IMU is mounted
 /sllidar_node:
   ros__parameters:
     channel_type: serial
-    serial_port: /dev/patrol_lidar
+    serial_port: /dev/SGULIDAR
     serial_baudrate: 1000000     # REPLACE-WITH-REAL check: S2/S2L/S2P. Wrong for other models: check the label
-    frame_id: laser
-    inverted: false
-    angle_compensate: true
+    frame_id: laser              # name used in the robot model
+    inverted: false              # true = LiDAR mounted upside down; then beam_time_reversed must be false
+    angle_compensate: true       # evenly spaced angles; laser_odometry needs it
     scan_mode: DenseBoost        # REPLACE-WITH-REAL check: S2 mode name
 /laser_odometry:
   ros__parameters:
     gyro_z_sign: 1.0             # REPLACE-WITH-REAL check: guide step 3
     beam_time_reversed: true     # matches sllidar_ros2 with inverted: false
-    output_beams: 720
+    view_degrees: 360.0          # REPLACE-WITH-REAL check: 180.0 if the robot itself blocks the rear view
+    output_beams: 720            # points in /scan. 360 = less CPU, 1440 = finer
 /patrol_supervisor:
   ros__parameters:
-    max_speed: 0.35
-    max_yaw_rate: 1.2
+    max_speed: 0.35              # m/s, last limit before the bridge; normal speed is set in nav2.yaml
+    max_yaw_rate: 1.2            # rad/s

@@ -1,7 +1,10 @@
 """WIT serial protocol used by the CMP10A: 11-byte frames 55 TYPE d0..d7 SUM. No ROS here.
 
-REPLACE-WITH-REAL check: written from the WIT manual, never tried on the real CMP10A. Compare the frame
-types, the scales (16 g, 2000 deg/s, 180 deg) and the register values below with the manual of YOUR unit.
+Frame types, checksum and scales (16 g, 2000 deg/s, 180 deg) are the same as in the robot's old program (main_.py, pages
+18-19). REPLACE-WITH-REAL check: the register values at the end, for changing rate and baud, are from the WIT manual.
+
+ANOTHER IMU: write a node that publishes sensor_msgs/Imu on /imu/data (angular_velocity.z in rad/s, left = positive); only
+the turning speed is used. Many IMUs already have a ROS driver. Then remove imu_cmp10a from robot.launch.py.
 """
 import math
 import struct

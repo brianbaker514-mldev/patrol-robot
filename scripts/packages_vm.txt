@@ -1,10 +1,6 @@
-# Laptop VM only
-ros-jazzy-desktop
+# Laptop only: the programs with windows. (Gazebo and the ROS demos are left out: they double the size and the
+# project's own simulator does not need them. To add them: write the names here, then run scripts/make_offline_bundle.sh.)
 ros-jazzy-rviz2
-ros-jazzy-nav2-bringup
-# Light desktop. NOT ubuntu-desktop: it pulls in a Firefox package that needs the internet to install
-xfce4
-xfce4-terminal
-lightdm
-lightdm-gtk-greeter
-open-vm-tools-desktop
+ros-jazzy-nav2-rviz-plugins
+ros-jazzy-rqt-graph
+ros-jazzy-rqt-common-plugins

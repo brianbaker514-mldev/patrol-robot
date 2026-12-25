@@ -1,9 +1,24 @@
-"""One launch file for the real robot and the simulator.
+"""The one launch file of the robot. It starts all programs, for the real robot and for the simulator.
 
-  ros2 launch patrol_robot_bringup robot.launch.py mode:=mapping
-  ros2 launch patrol_robot_bringup robot.launch.py mode:=navigation map:=/path/map.yaml
-  add sim:=true to use the simulator instead of hardware
-  mode:=sensors starts only drivers and odometry (first bench test)
+  ros2 launch patrol_robot_bringup robot.launch.py mode:=navigation map:=/home/me/maps/site.yaml
+
+Arguments (name:=value)
+  mode              sensors     drivers and odometry only (default; first tests, nothing plans a movement)
+                    mapping     sensors + SLAM Toolbox: makes a map while somebody drives with the remote
+                    navigation  sensors + Nav2: localisation on a finished map, path planning, obstacle avoidance
+  map               the .yaml file of a map; needed for mode:=navigation
+  sim               true = simulated LiDAR, IMU, STM32 and building; no robot needed
+  stm               false = the STM32 port is not even opened. For first tests, and for mapping by remote
+  start_at_origin   true = the robot stands where mapping began (0, 0), so no "2D Pose Estimate" is necessary
+  rviz              true = open RViz too (laptop only; the Pi has no RViz)
+  drive             true = simulator only: a simulated operator drives through the whole building (for making a map)
+  robot_config      another file instead of config/robot.yaml, for example for a second robot
+  sim_params        values of the simulator, e.g. sim_params:='{stm_speed: 0.8, stm_tolerance: 0.05}'; all names: sim_node.py
+
+Where settings come from, the last one wins:
+  1. the default in each program   2. config/robot.yaml, config/nav2.yaml ...   3. ~/patrol_config.ini   4. simulator values
+
+Using it for ANOTHER ROBOT: README.md, section "Another robot".
 """
 import fcntl
 import os
@@ -13,9 +28,11 @@ import xacro
 import yaml
 from ament_index_python.packages import get_package_share_directory as share
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, TimerAction
+from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import ComposableNodeContainer, Node
 from launch_ros.descriptions import ComposableNode, ParameterFile
+from patrol_stm_bridge import site_config
 
 
 LOCK = []        # keeps the lock file open for as long as this launch runs
@@ -27,7 +44,7 @@ def single_instance():
     try:
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
-        raise RuntimeError('the patrol software is already running (check: systemctl status patrol)')
+        raise RuntimeError('the patrol software is already running: stop it in its terminal with Ctrl+C, or "sudo systemctl stop patrol"')
     LOCK.append(f)
 
 
@@ -42,25 +59,38 @@ def setup(ctx):
     dims_file = share('patrol_robot_description') + '/config/robot_dimensions.yaml'
     with open(dims_file) as f:
         d = yaml.safe_load(f)
+    site = site_config.load()                  # ~/patrol_config.ini wins over the YAML files; a mistake stops here
+    d.update(site_config.dimensions(site))
+    if sim:                                    # the simulator has its own LiDAR, IMU and STM32
+        site = {k: v for k, v in site.items() if k == 'robot'}
+    over = site_config.ros_params(site)
     cfg = share('patrol_robot_bringup') + '/config/'
     conf = [arg['robot_config'] or cfg + 'robot.yaml']
-    ports = f"/tmp/patrol_sim_{os.environ.get('ROS_DOMAIN_ID', '0')}"      # virtual serial ports
-    urdf = xacro.process_file(share('patrol_robot_description') + '/urdf/patrol_robot.urdf.xacro',
-                              mappings={'dimensions': dims_file}).toxml()
 
+    def conf_of(name):
+        return conf + ([over[name]] if over.get(name) else [])
+    ports = f"/tmp/patrol_sim_{os.environ.get('ROS_DOMAIN_ID', '0')}"      # virtual serial ports
+    fd, used_dims = tempfile.mkstemp(prefix='patrol_dimensions_', suffix='.yaml')
+    with os.fdopen(fd, 'w') as f:
+        yaml.safe_dump(d, f)
+    urdf = xacro.process_file(share('patrol_robot_description') + '/urdf/patrol_robot.urdf.xacro',
+                              mappings={'dimensions': used_dims}).toxml()
+
+    # respawn=True: a program that crashes is started again. That is safe here, because the supervisor always comes back
+    # INHIBITED (no movement) and the bridge sends "stop" first. Do not use it for programs that move something on their own.
     def node(pkg, exe, name=None, params=None, **kw):
         return Node(package=pkg, executable=exe, name=name, output='screen',
-                    parameters=conf if params is None else params, **kw)
+                    parameters=conf_of(name) if params is None else params, **kw)
 
     bridge = node('patrol_stm_bridge', 'bridge_node', 'stm_bridge',
-                  conf + ([{'port': ports + '/stm32'}] if sim else []), respawn=True)
+                  conf_of('stm_bridge') + ([{'port': ports + '/stm32'}] if sim else []), respawn=True)
     out = [
         node('robot_state_publisher', 'robot_state_publisher', params=[{'robot_description': urdf}]),
         bridge,
         node('patrol_imu_cmp10a', 'imu_node', 'imu_cmp10a',
-             conf + ([{'port': ports + '/imu'}] if sim else []), respawn=True),
+             conf_of('imu_cmp10a') + ([{'port': ports + '/imu', 'baud': 115200}] if sim else []), respawn=True),
         node('patrol_laser_odometry', 'laser_odometry_node', 'laser_odometry',
-             conf + [{k: float(d[k]) for k in ('lidar_x', 'lidar_y', 'lidar_yaw')}], respawn=True),
+             conf_of('laser_odometry') + [{k: float(d[k]) for k in ('lidar_x', 'lidar_y', 'lidar_yaw')}], respawn=True),
         node('patrol_safety', 'supervisor_node', 'patrol_supervisor', respawn=True),  # back INHIBITED
     ]
     if arg['stm'] == 'false':                  # wiring or byte format not confirmed: send nothing
@@ -68,11 +98,17 @@ def setup(ctx):
     if sim:
         out.append(node('patrol_robot_simulation', 'sim_node', 'patrol_sim', [
             {'length': d['length'], 'width': d['width'], 'lidar_x': d['lidar_x'],
+             'lidar_yaw': float(d['lidar_yaw']),
              'port_dir': ports},
             yaml.safe_load(arg['sim_params'])]))
+        if arg['drive'] == 'true':             # the simulated operator; waits until the map software is ready
+            out.append(TimerAction(period=8.0, actions=[node('patrol_robot_simulation', 'drive_mapping', params=[])]))
     else:
         out.append(node('sllidar_ros2', 'sllidar_node', 'sllidar_node', respawn=True,
                         respawn_delay=2.0, remappings=[('scan', '/scan_raw')]))
+    if arg['rviz'] == 'true':
+        out.append(IncludeLaunchDescription(PythonLaunchDescriptionSource(
+            share('patrol_robot_bringup') + '/launch/view.launch.py')))
     nav = share('patrol_robot_navigation') + '/config/'
     if mode == 'mapping':
         out.append(node('slam_toolbox', 'async_slam_toolbox_node', 'slam_toolbox',
@@ -83,6 +119,7 @@ def setup(ctx):
         x, y = d['length'] / 2 + 0.01, d['width'] / 2 + 0.01
         with open(nav + 'nav2.yaml') as f:
             text = f.read().replace('$FOOTPRINT', f'[[{x},{y}],[{x},{-y}],[{-x},{-y}],[{-x},{y}]]')
+        # The footprint is the robot's outline plus 1 cm. Obstacles inside it stop the robot, so measure length and width.
         # Rewritten without YAML anchors: the ROS parameter parser does not support them.
         class Plain(yaml.SafeDumper):
             def ignore_aliases(self, data):
@@ -91,6 +128,8 @@ def setup(ctx):
         with os.fdopen(fd, 'w') as f:
             yaml.dump(yaml.safe_load(text), f, Dumper=Plain)
         params = [ParameterFile(path, allow_substs=False)]
+        # Way of a speed command:  controller/behaviors --cmd_vel_nav--> velocity_smoother --cmd_vel_smoothed-->
+        #   collision_monitor --cmd_vel--> patrol_supervisor --cmd_vel_safe--> stm_bridge.   Nothing may skip a station.
         raw = [('cmd_vel', 'cmd_vel_nav')]
         parts = [
             ('nav2_map_server', 'nav2_map_server::MapServer', 'map_server', []),
@@ -113,8 +152,11 @@ def setup(ctx):
             for p, c, n, r in parts]
         comps.append(ComposableNode(
             package='nav2_lifecycle_manager', plugin='nav2_lifecycle_manager::LifecycleManager',
-            name='lifecycle_manager', parameters=[{
+            name='lifecycle_manager_navigation', parameters=[{         # the RViz panel looks for this name
                 'autostart': True, 'bond_timeout': 8.0, 'node_names': [n for _, _, n, _ in parts]}]))
+        # All Nav2 parts run in one process: scans and maps are then not copied between programs, which saves the Pi's CPU.
+        # "isolated" = each part has its own thread, so a slow planner does not delay the controller.
+        # Low on memory or debugging one part? They can also run as separate programs, as in nav2_bringup/navigation_launch.py.
         out.append(ComposableNodeContainer(
             name='nav2_container', namespace='', package='rclcpp_components',
             executable='component_container_isolated', output='screen', parameters=params,
@@ -133,5 +175,8 @@ def generate_launch_description():
         a('robot_config', default_value='', description='alternative robot.yaml'),
         a('start_at_origin', default_value='false',
           description='robot stands where mapping started: skip the initial pose click'),
-        a('sim_params', default_value='{}', description="simulator overrides, e.g. '{gain_w: 0.6}'"),
+        a('rviz', default_value='false', choices=['true', 'false'], description='also open RViz (laptop only)'),
+        a('drive', default_value='false', choices=['true', 'false'],
+          description='simulator only: a simulated operator drives through the whole building'),
+        a('sim_params', default_value='{}', description="simulator overrides, e.g. '{stm_speed: 0.8}'"),
         OpaqueFunction(function=setup)])

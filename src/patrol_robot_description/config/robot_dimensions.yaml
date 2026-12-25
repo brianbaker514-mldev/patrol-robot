@@ -1,11 +1,12 @@
+# Defaults only: ~/patrol_config.ini, section [robot], wins over this file.
 # REPLACE-WITH-REAL values: every number below is a placeholder. The researcher measures these on the real robot (metres, radians).
 length: 0.40        # including bumpers
 width: 0.30         # including wheels
 height: 0.25
-lidar_x: 0.08       # LiDAR centre, forward of the robot's turning centre
+lidar_x: 0.0        # LiDAR centre, forward of the robot's turning centre
 lidar_y: 0.0
 lidar_z: 0.22       # height of the scan plane above the floor
-lidar_yaw: 0.0      # see "LiDAR direction check" in the researcher guide
+lidar_yaw: 3.1416      # see "LiDAR direction check" in the researcher guide
 imu_x: 0.0
 imu_y: 0.0
 imu_z: 0.10

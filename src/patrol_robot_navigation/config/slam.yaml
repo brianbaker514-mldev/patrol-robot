@@ -1,8 +1,21 @@
-# Tuned by replaying one recorded survey: stock loop matching produced false loop closures.
-# Odometry is trusted strongly (LiDAR+gyro), so penalties are tight.
+# SLAM TOOLBOX SETTINGS: making a map. Loaded by robot.launch.py with mode:=mapping.
+#
+# HOW IT WORKS: every 0.4 m or 23 degrees one scan is stored. It is matched with the scans before it (correlation_search_*),
+# and when the robot returns to a known place, with the old scans there (loop_*); then the whole map is corrected.
+# These values were found by replaying one recorded drive again and again. With the standard values, similar looking rooms
+# were joined wrongly ("false loop closure"). Our odometry (LiDAR + gyro) is good, so it is trusted strongly.
+#
+# IF YOUR MAP IS BAD, in this order:
+#   walls smeared while turning   first check beam_time_reversed and lidar_yaw (guide step 3), then drive slower
+#   the end does not meet the start   loop_search_maximum_distance 3 -> 6, loop_match_minimum_response_fine 0.55 -> 0.45
+#   different rooms on top of each other   the opposite: raise loop_match_minimum_response_*
+#   wheel encoders instead of LiDAR odometry   correlation_search_space_dimension 0.5, minimum_*_penalty as in the manual
+# Every parameter: docs/manuals/index.html -> SLAM Toolbox.
 slam_toolbox:
   ros__parameters:
+    # mapping = new map. localization = only find the position on a saved SLAM map (we use AMCL for that).
     mode: mapping
+    # Solver for the correction. Ceres is the only one delivered with it; the 4 lines below are its usual values.
     solver_plugin: solver_plugins::CeresSolver
     ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
     ceres_preconditioner: SCHUR_JACOBI
@@ -11,43 +24,60 @@ slam_toolbox:
     ceres_loss_function: None
     odom_frame: odom
     map_frame: map
+    # Names of the coordinate systems: map -> odom (this program) -> base_link (laser_odometry).
     base_frame: base_link
     scan_topic: /scan
+    # Use every n-th scan. 1 = all. On a weak computer 2-3.
     throttle_scans: 1
     transform_publish_period: 0.05
+    # Seconds between two pictures of the map. Smaller = more CPU.
     map_update_interval: 3.0
+    # Size of a map cell, m. 0.05 is usual. 0.025 for narrow passages: 4 x the memory. nav2.yaml uses the size of the map.
     resolution: 0.05
     min_laser_range: 0.15
+    # Beams longer than this are not drawn. Very large halls: up to 25 for an S2.
     max_laser_range: 16.0
     minimum_time_interval: 0.3
     transform_timeout: 0.2
     tf_buffer_duration: 30.0
+    # Bytes. Needed to save large maps with the SLAM Toolbox format.
     stack_size_to_use: 40000000
     use_scan_matching: true
     use_scan_barycenter: true
+    # A new scan is stored after this movement (m / rad). Smaller = denser and more CPU.
     minimum_travel_distance: 0.4
     minimum_travel_heading: 0.4
     scan_buffer_size: 10
     scan_buffer_maximum_scan_distance: 10.0
     link_match_minimum_response_fine: 0.1
+    # Scans further apart than this (m) are not connected directly.
     link_scan_maximum_distance: 1.5
+    # How far away (m) an old place may be to be recognised again. Must be larger than your drift after one round.
     loop_search_maximum_distance: 3.0
+    # false = never correct by recognising places. Only for very small areas.
     do_loop_closing: true
+    # At least this many old scans must be there: prevents wrong recognitions.
     loop_match_minimum_chain_size: 10
     loop_match_maximum_variance_coarse: 3.0
+    # How similar (0 to 1) the place must look: first quickly, then exactly.
     loop_match_minimum_response_coarse: 0.45
     loop_match_minimum_response_fine: 0.55
+    # Search window for the next scan, m. It must be larger than the odometry error between two scans.
     correlation_search_space_dimension: 0.3
     correlation_search_space_resolution: 0.01
     correlation_search_space_smear_deviation: 0.03
+    # Search window for recognising a place, m.
     loop_search_space_dimension: 8.0
     loop_search_space_resolution: 0.05
     loop_search_space_smear_deviation: 0.03
+    # Distance / angle: smaller = the odometry is trusted more.
     distance_variance_penalty: 0.1
     angle_variance_penalty: 0.2
     fine_search_angle_offset: 0.00349
+    # Angles searched to both sides (rad), and the step.
     coarse_search_angle_offset: 0.349
     coarse_angle_resolution: 0.0349
     minimum_angle_penalty: 0.9
     minimum_distance_penalty: 0.5
+    # If nothing was found, search once more in a larger window.
     use_response_expansion: true

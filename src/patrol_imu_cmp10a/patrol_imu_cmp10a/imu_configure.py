@@ -1,6 +1,6 @@
 """One-time set-up: CMP10A leaves the factory at 9600 baud / 10 Hz. Sets 115200 / 100 Hz.
 
-  ros2 run patrol_imu_cmp10a imu_configure --port /dev/patrol_imu
+  ros2 run patrol_imu_cmp10a imu_configure --port /dev/ttyUSB2
 """
 import argparse
 import time

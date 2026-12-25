@@ -13,8 +13,8 @@ def test_healthy():
 
 @pytest.mark.parametrize('change,word', [
     ({'scan': 99.0}, 'LiDAR'), ({'odom': 99.0}, 'odometry'), ({'odom_ok': False}, 'matching'),
-    ({'localization': 90.0}, 'localization'), ({'bridge': 99.0}, 'link'),
-    ({'bridge_ok': False}, 'link'), ({'stm_fault': 3}, 'fault 3')])
+    ({'localization': 90.0}, 'localization'), ({'bridge': 99.0}, 'STM32'),
+    ({'bridge_ok': False}, 'STM32')])
 def test_every_failure_blocks_motion(change, word):
     assert word in health(replace(OK, **change), L)
 

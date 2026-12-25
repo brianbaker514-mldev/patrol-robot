@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Drives a list of points one after the other with Nav2, which avoids obstacles on the way.
+
+  ros2 run patrol_robot_navigation patrol_route --set-start          tell the robot it stands at the start of the route
+  ros2 run patrol_robot_navigation patrol_route                      one round, from the nearest point
+  ros2 run patrol_robot_navigation patrol_route --rounds 0           until stopped
+  ros2 run patrol_robot_navigation patrol_route --record my.csv      make a route: drive by remote, Enter = save point
+  ros2 run patrol_robot_navigation patrol_route --route my.csv
+
+AUTO must be enabled first. /patrol/stop, a fault or the remote also ends the route. The points are metres on the
+map; the shipped route floor4.csv fits only the converted map of the old program (import_old_map).
+"""
+import argparse
+import math
+import os
+import time
+
+import rclpy
+from ament_index_python.packages import get_package_share_directory
+from geometry_msgs.msg import PoseWithCovarianceStamped
+from nav2_msgs.action import NavigateToPose
+from rclpy.action import ActionClient
+from rclpy.duration import Duration
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from std_msgs.msg import String
+from tf2_ros import Buffer, TransformException, TransformListener
+
+NEAR = 1.0            # m: closer than this, the next point is sent without stopping (as in main_.py)
+
+
+def load(path):
+    out = []
+    with open(path) as f:
+        for n, line in enumerate(f, 1):
+            line = line.split('#')[0].strip()
+            if line:
+                try:
+                    x, y, a = map(float, line.split(','))
+                except ValueError:
+                    raise SystemExit(f'{path} line {n}: expected x, y, degrees')
+                out.append((x, y, math.radians(a)))
+    if len(out) < 2:
+        raise SystemExit(f'{path}: needs at least 2 points')
+    return out
+
+
+class Route:
+    def __init__(self):
+        rclpy.init()
+        self.n = rclpy.create_node('patrol_route')
+        self.tf = Buffer()
+        self.listener = TransformListener(self.tf, self.n)
+        self.nav = ActionClient(self.n, NavigateToPose, 'navigate_to_pose')
+        self.mode = ''
+        self.n.create_subscription(String, '/patrol/mode', lambda m: setattr(self, 'mode', m.data),
+                                   QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+
+    def spin(self, seconds, until=lambda: False):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end and not until():
+            rclpy.spin_once(self.n, timeout_sec=0.05)
+        return until()
+
+    def pose(self):
+        try:
+            t = self.tf.lookup_transform('map', 'base_link', rclpy.time.Time(), Duration(seconds=0)).transform
+        except TransformException:
+            return None
+        return t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+
+    def need_pose(self):
+        if not self.spin(5, lambda: self.pose() is not None):
+            raise SystemExit('The position on the map is not known: use --set-start or 2D Pose Estimate in RViz.')
+        return self.pose()
+
+    def set_start(self, p):
+        pub = self.n.create_publisher(PoseWithCovarianceStamped, '/initialpose', 1)
+        if not self.spin(5, lambda: pub.get_subscription_count() > 0):
+            raise SystemExit('Navigation is not running.')
+        m = PoseWithCovarianceStamped()
+        m.header.frame_id = 'map'
+        m.pose.pose.position.x, m.pose.pose.position.y = p[0], p[1]
+        m.pose.pose.orientation.z, m.pose.pose.orientation.w = math.sin(p[2] / 2), math.cos(p[2] / 2)
+        m.pose.covariance[0] = m.pose.covariance[7] = 0.25
+        m.pose.covariance[35] = 0.07
+        pub.publish(m)
+        self.spin(1)
+        print(f'start position sent: x {p[0]:.2f}  y {p[1]:.2f}  {math.degrees(p[2]):.0f} deg. Check it in RViz.')
+
+    def record(self, path):
+        with open(path, 'x') as f:
+            f.write('# x m, y m, heading degrees\n')
+            print('Drive to a point and press Enter. q + Enter = finished.')
+            k = 0
+            while input().strip().lower() != 'q':
+                self.spin(0.3)
+                x, y, a = self.need_pose()
+                f.write(f'{x:.2f}, {y:.2f}, {math.degrees(a) % 360:.0f}\n')
+                f.flush()
+                k += 1
+                print(f'point {k}: {x:.2f}, {y:.2f}')
+
+    def send(self, p):
+        g = NavigateToPose.Goal()
+        g.pose.header.frame_id = 'map'
+        g.pose.pose.position.x, g.pose.pose.position.y = p[0], p[1]
+        g.pose.pose.orientation.z, g.pose.pose.orientation.w = math.sin(p[2] / 2), math.cos(p[2] / 2)
+        f = self.nav.send_goal_async(g)
+        if not self.spin(10, f.done) or not f.result().accepted:
+            return None, None
+        return f.result(), f.result().get_result_async()
+
+    def drive(self, points, rounds):
+        if not self.nav.wait_for_server(10):
+            raise SystemExit('Navigation is not running.')
+        self.spin(2, lambda: self.mode != '')
+        if self.mode != 'AUTO':
+            raise SystemExit(f'Mode is {self.mode or "unknown"}: call /patrol/enable_auto first.')
+        here = self.need_pose()
+        first = min(range(len(points)), key=lambda i: math.dist(points[i][:2], here[:2]))
+        total = len(points) * rounds if rounds else math.inf
+        k = failed = 0
+        goal = None
+        try:
+            while k < total:
+                i = (first + k) % len(points)
+                p, last = points[i], k + 1 >= total
+                print(f'point {i + 1}/{len(points)}: x {p[0]:.2f}  y {p[1]:.2f}', flush=True)
+                goal, result = self.send(p)
+
+                def near():
+                    q = self.pose()
+                    return not last and q is not None and math.dist(q[:2], p[:2]) < NEAR
+                if goal:
+                    self.spin(math.inf, lambda: result.done() or near() or self.mode != 'AUTO')
+                if self.mode != 'AUTO':
+                    raise SystemExit(f'route ended: mode is now {self.mode}')
+                ok = goal is not None and (not result.done() or result.result().status == 4)
+                failed = 0 if ok else failed + 1
+                if not ok:
+                    print(f'  point {i + 1} cannot be reached, going on with the next one', flush=True)
+                if failed >= 3:
+                    raise SystemExit('route ended: 3 points in a row cannot be reached')
+                k += 1
+            goal = None
+            print('route finished')
+        finally:
+            if goal and rclpy.ok():
+                f = goal.cancel_goal_async()
+                self.spin(2, f.done)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    a.add_argument('--route', default=get_package_share_directory('patrol_robot_navigation') + '/routes/floor4.csv')
+    a.add_argument('--rounds', type=int, default=1, help='0 = until stopped')
+    a.add_argument('--set-start', action='store_true')
+    a.add_argument('--record', metavar='FILE')
+    o = a.parse_args()
+    points = [] if o.record else load(os.path.expanduser(o.route))
+    r = Route()
+    try:
+        if o.record:
+            r.record(os.path.expanduser(o.record))
+        elif o.set_start:
+            # main_.py page 28 starts at pixel 546, 1492, -120 degrees; other routes at their first point
+            r.set_start((27.30, 74.60, math.radians(-120)) if os.path.basename(o.route) == 'floor4.csv' else points[0])
+        else:
+            r.drive(points, max(0, o.rounds))
+    except KeyboardInterrupt:
+        print('stopped')
+    finally:
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

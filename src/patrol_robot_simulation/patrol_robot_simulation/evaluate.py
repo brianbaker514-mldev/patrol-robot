@@ -246,10 +246,8 @@ def obstacle(n, o):
         t_on, v0, x_on = time.monotonic(), t[3], t[0]
         n.spin(8, lambda: abs(n.true[3]) < 0.02)
         still = time.monotonic() - t_on
-        slow = next((r[0] - t_on for r in n.rx if r[1] < 0.93 * 1000 * o.speed), None)
-        zero = next((r[0] - t_on for r in n.rx if abs(r[1]) < 30), None)
-        rows.append({'speed': round(v0, 3), 'first_reaction_s': slow and round(slow, 3),
-                     'zero_command_s': zero and round(zero, 3), 'standstill_s': round(still, 3),
+        zero = next((r[0] - t_on for r in n.rx if r[1] < 0.015), None)
+        rows.append({'speed': round(v0, 3), 'zero_command_s': zero and round(zero, 3), 'standstill_s': round(still, 3),
                      'travel_m': round(abs(n.true[0] - x_on), 3),
                      'gap_left_m': round(o.distance - abs(n.true[0] - x_on), 3),
                      'contacts': n.contacts - c0})
@@ -260,7 +258,7 @@ def obstacle(n, o):
     ok = [r for r in rows if 'speed' in r]
     return {'contacts': sum(r['contacts'] for r in ok), 'rows': rows,
             **{k: stats([r[k] for r in ok if r[k] is not None]) for k in (
-                'first_reaction_s', 'zero_command_s', 'standstill_s', 'travel_m', 'gap_left_m')}}
+                'zero_command_s', 'standstill_s', 'travel_m', 'gap_left_m')}}
 
 
 def faults(n, o):
@@ -299,7 +297,7 @@ def faults(n, o):
     def flag(f):
         return lambda: n.fault.publish(String(data=f))
     measure('LiDAR data stops', flag('+lidar'), flag('-lidar'))
-    measure('RS232 commands lost (STM32 watchdog on)', flag('+stm'), flag('-stm'))
+    measure('STM32 cable pulled', flag('+stm'), flag('-stm'))
     measure('motor power lost', flag('+motor'), flag('-motor'))
     measure('operator stop service', lambda: n.call('/patrol/stop'), lambda: None)
 
@@ -353,7 +351,7 @@ def blocked(n, o):
 
 
 def runaway(n, o):
-    """RS232 cable pulled while driving. Run with an STM32 that has no command watchdog."""
+    """STM32 cable pulled while driving. The STM32 drives on to its last target."""
     n.auto()
     n.go(1.0, 3.8, 0.0)
     n.go(11.0, 3.8, 0.0, wait=0)

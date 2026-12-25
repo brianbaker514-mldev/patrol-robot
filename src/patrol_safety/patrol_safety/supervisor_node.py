@@ -1,9 +1,13 @@
 """The only node allowed to pass motion to the STM32 bridge.
 
-Modes: INHIBITED (start-up / after stop), MANUAL (Pi silent, remote drives),
+Modes: INHIBITED (start-up / after stop), MANUAL (remote drives),
 AUTO (Nav2 drives), FAULT (needs an operator to clear with /patrol/stop).
 Services (std_srvs/Trigger): /patrol/enable_auto /patrol/enable_manual /patrol/stop
 This is supplementary software, NOT a certified safety function.
+
+Every mode change comes from here, never from Nav2. "FAULT" is kept until a person has looked: call /patrol/stop, then
+/patrol/enable_auto. The limits are explained in rules.py. More conditions (battery, bumper, door contact): add a value to
+Inputs and one line to health() in rules.py, fill the value in a subscription here, and add a test in test_rules.py.
 """
 import time
 from dataclasses import fields
@@ -71,10 +75,6 @@ class Supervisor(Node):
         kv = {k.key: k.value for k in m.values}
         self.i.bridge = time.monotonic()
         self.i.bridge_ok = kv.get('connected') == '1'
-        if kv.get('has_feedback') == '1':
-            self.i.stm_mode, self.i.stm_fault = int(kv['stm_mode']), int(kv['fault'])
-            if float(kv['age']) > self.lim.bridge_age:
-                self.i.bridge_ok = False
 
     def on_cmd(self, m):
         self.cmd_t = time.monotonic()
@@ -107,8 +107,6 @@ class Supervisor(Node):
         why = health(self.i, self.lim)
         if self.mode == 'FAULT':
             why = f'clear the fault first with /patrol/stop ({self.reason})'
-        elif not why and self.i.stm_mode == 1:
-            why = 'the remote controller is active'
         elif not why and (abs(self.i.v) > 0.05 or abs(self.i.w) > 0.15):
             why = 'the robot is moving'
         if not why:
@@ -118,7 +116,7 @@ class Supervisor(Node):
 
     def srv_manual(self, _, res):
         self.set_mode('MANUAL', 'operator request')
-        res.success, res.message = True, 'MANUAL: the Pi is silent, drive with the remote'
+        res.success, res.message = True, 'MANUAL: drive with the remote'
         return res
 
     def srv_stop(self, _, res):
@@ -136,8 +134,6 @@ class Supervisor(Node):
         why = health(self.i, self.lim)
         if why:
             return self.set_mode('FAULT', why)
-        if self.i.stm_mode == 1:               # REPLACE-WITH-REAL protocol: 1 = remote active
-            return self.set_mode('MANUAL', 'STM32 reports the remote took over')
         verdict = self.check.update(now, *self.sent, self.i.v, self.i.w)
         if verdict == 'override':
             return self.set_mode('MANUAL', 'motion that was not commanded: remote took over')
@@ -145,7 +141,7 @@ class Supervisor(Node):
             return self.set_mode('FAULT', 'commanded but not moving (blocked, motor off or remote '
                                           'holding the STM32)')
         if verdict == 'wrong_way':
-            return self.set_mode('FAULT', 'moving opposite to the command: check X/Y mapping')
+            return self.set_mode('FAULT', 'moving opposite to the command: check lidar_yaw and gyro_z_sign')
         if now - self.cmd_t > self.lim.cmd_age:
             self.output(0.0, 0.0)
 
