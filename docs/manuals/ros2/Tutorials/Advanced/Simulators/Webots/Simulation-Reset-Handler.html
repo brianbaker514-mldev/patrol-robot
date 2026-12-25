@@ -1,0 +1,340 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting up a Reset Handler &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Simulators/Webots/Simulation-Reset-Handler.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="The Ros2Supervisor Node" href="Simulation-Supervisor.html" />
+    <link rel="prev" title="Setting up a robot simulation (Advanced)" href="Setting-Up-Simulation-Webots-Advanced.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Advanced.html">Advanced</a></li>
+          <li class="breadcrumb-item"><a href="../Simulation-Main.html">Simulators</a></li>
+          <li class="breadcrumb-item"><a href="Simulation-Webots.html">Webots</a></li>
+      <li class="breadcrumb-item active">Setting up a Reset Handler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="setting-up-a-reset-handler">
+<h1>Setting up a Reset Handler<a class="headerlink" href="#setting-up-a-reset-handler" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Extend a robot simulation with a reset handler to restart nodes when the reset button of Webots is pressed.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#reset-handler-for-simple-cases-controllers-only" id="id3">Reset Handler for Simple Cases (Controllers Only)</a></p></li>
+<li><p><a class="reference internal" href="#reset-handler-for-multiple-nodes-no-shutdown-required" id="id4">Reset Handler for Multiple Nodes (No Shutdown Required)</a></p></li>
+<li><p><a class="reference internal" href="#reset-handler-requiring-node-shutdown" id="id5">Reset Handler Requiring Node Shutdown</a></p></li>
+<li><p><a class="reference internal" href="#summary" id="id6">Summary</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>In this tutorial, you will learn how to implement a reset handler in a robot simulation using Webots.
+The Webots reset button reverts the world to the initial state and restarts controllers.
+It is convenient as it quickly resets the simulation, but in the context of ROS 2, robot controllers are not started again making the simulation stop.
+The reset handler allows you to restart specific nodes or perform additional actions when the reset button in Webots is pressed.
+This can be useful for scenarios where you need to reset the state of your simulation or restart specific components without completely restarting the complete ROS system.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>Before proceeding with this tutorial, make sure you have completed the following:</p>
+<ul class="simple">
+<li><p>Understanding of ROS 2 nodes and topics covered in the beginner <a class="reference internal" href="../../../../Tutorials.html"><span class="doc">Tutorials</span></a>.</p></li>
+<li><p>Knowledge of Webots and ROS 2 and its interface package.</p></li>
+<li><p>Familiarity with <a class="reference internal" href="Setting-Up-Simulation-Webots-Basic.html"><span class="doc">Setting up a robot simulation (Basic)</span></a>.</p></li>
+</ul>
+</section>
+<section id="reset-handler-for-simple-cases-controllers-only">
+<h2>Reset Handler for Simple Cases (Controllers Only)<a class="headerlink" href="#reset-handler-for-simple-cases-controllers-only" title="Link to this heading"></a></h2>
+<p>In the launch file of your package, add the <code class="docutils literal notranslate"><span class="pre">respawn</span></code> parameter.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="n">robot_driver</span> <span class="o">=</span> <span class="n">WebotsController</span><span class="p">(</span>
+        <span class="n">robot_name</span><span class="o">=</span><span class="s1">&#39;my_robot&#39;</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span><span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="n">robot_description_path</span><span class="p">}</span>
+        <span class="p">],</span>
+
+        <span class="c1"># Every time one resets the simulation the controller is automatically respawned</span>
+        <span class="n">respawn</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Starts Webots</span>
+    <span class="n">webots</span> <span class="o">=</span> <span class="n">WebotsLauncher</span><span class="p">(</span><span class="n">world</span><span class="o">=</span><span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">package_dir</span><span class="p">,</span> <span class="s1">&#39;worlds&#39;</span><span class="p">,</span> <span class="n">world</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">webots</span><span class="p">,</span>
+        <span class="n">robot_driver</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+<p>On reset, Webots kills all driver nodes.
+Therefore, to start them again after reset, you should set the <code class="docutils literal notranslate"><span class="pre">respawn</span></code> property of the driver node to <code class="docutils literal notranslate"><span class="pre">True</span></code>.
+It will ensure driver nodes are up and running after the reset.</p>
+</section>
+<section id="reset-handler-for-multiple-nodes-no-shutdown-required">
+<h2>Reset Handler for Multiple Nodes (No Shutdown Required)<a class="headerlink" href="#reset-handler-for-multiple-nodes-no-shutdown-required" title="Link to this heading"></a></h2>
+<p>If you have some other nodes that have to be started along with the driver node (e.g. <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> nodes), then you can use the <code class="docutils literal notranslate"><span class="pre">OnProcessExit</span></code> event handler:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_ros2_control_spawners</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="c1"># Declare here all nodes that must be restarted at simulation reset</span>
+    <span class="n">ros_control_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+        <span class="n">package</span><span class="o">=</span><span class="s1">&#39;controller_manager&#39;</span><span class="p">,</span>
+        <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;spawner&#39;</span><span class="p">,</span>
+        <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;diffdrive_controller&#39;</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">ros_control_node</span>
+    <span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="n">robot_driver</span> <span class="o">=</span> <span class="n">WebotsController</span><span class="p">(</span>
+        <span class="n">robot_name</span><span class="o">=</span><span class="s1">&#39;my_robot&#39;</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span><span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="n">robot_description_path</span><span class="p">}</span>
+        <span class="p">],</span>
+
+        <span class="c1"># Every time one resets the simulation the controller is automatically respawned</span>
+        <span class="n">respawn</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Starts Webots</span>
+    <span class="n">webots</span> <span class="o">=</span> <span class="n">WebotsLauncher</span><span class="p">(</span><span class="n">world</span><span class="o">=</span><span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">package_dir</span><span class="p">,</span> <span class="s1">&#39;worlds&#39;</span><span class="p">,</span> <span class="n">world</span><span class="p">]))</span>
+
+    <span class="c1"># Declare the reset handler that respawns nodes when robot_driver exits</span>
+    <span class="n">reset_handler</span> <span class="o">=</span> <span class="n">launch</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">RegisterEventHandler</span><span class="p">(</span>
+        <span class="n">event_handler</span><span class="o">=</span><span class="n">launch</span><span class="o">.</span><span class="n">event_handlers</span><span class="o">.</span><span class="n">OnProcessExit</span><span class="p">(</span>
+            <span class="n">target_action</span><span class="o">=</span><span class="n">robot_driver</span><span class="p">,</span>
+            <span class="n">on_exit</span><span class="o">=</span><span class="n">get_ros2_control_spawners</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">webots</span><span class="p">,</span>
+        <span class="n">robot_driver</span><span class="p">,</span>
+        <span class="n">reset_handler</span>
+    <span class="p">]</span> <span class="o">+</span> <span class="n">get_ros2_control_spawners</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>It is not possible to use the <code class="docutils literal notranslate"><span class="pre">respawn</span></code> property on the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> node, as the spawner exits during launch time and not when the simulation is reset.
+Instead we should declare a list of nodes in a function (e.g. <code class="docutils literal notranslate"><span class="pre">get_ros2_control_spawners</span></code>).
+The nodes of this list are started along other nodes when executing the launch file.
+With the <code class="docutils literal notranslate"><span class="pre">reset_handler</span></code>, the function is also declared as action to start when the <code class="docutils literal notranslate"><span class="pre">robot_driver</span></code> node exits, which corresponds to the moment when the simulation is reset in the Webots interface.
+The <code class="docutils literal notranslate"><span class="pre">robot_driver</span></code> node still has the <code class="docutils literal notranslate"><span class="pre">respawn</span></code> property set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, so that it gets restarted along with <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> nodes.</p>
+</section>
+<section id="reset-handler-requiring-node-shutdown">
+<h2>Reset Handler Requiring Node Shutdown<a class="headerlink" href="#reset-handler-requiring-node-shutdown" title="Link to this heading"></a></h2>
+<p>With the current ROS 2 launch API, there is no way to make the reset work in launch files where nodes need to be shutdown before the restart (e.g. <code class="docutils literal notranslate"><span class="pre">Nav2</span></code> or <code class="docutils literal notranslate"><span class="pre">RViz</span></code>).
+The reason is that currently, ROS 2 doesn’t allow to shutdown specific nodes from a launch file.
+There is a solution, but it requires to manually restart nodes after pushing the reset button.</p>
+<p>Webots needs to be started in a specific launch file without other nodes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="c1"># Starts Webots</span>
+    <span class="n">webots</span> <span class="o">=</span> <span class="n">WebotsLauncher</span><span class="p">(</span><span class="n">world</span><span class="o">=</span><span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">package_dir</span><span class="p">,</span> <span class="s1">&#39;worlds&#39;</span><span class="p">,</span> <span class="n">world</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">webots</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+<p>A second launch file must be started from another process.
+This launch file contains all other nodes, including robot controllers/plugins, Navigation2 nodes, RViz, state publishers, etc.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="n">robot_driver</span> <span class="o">=</span> <span class="n">WebotsController</span><span class="p">(</span>
+        <span class="n">robot_name</span><span class="o">=</span><span class="s1">&#39;my_robot&#39;</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span><span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="n">robot_description_path</span><span class="p">}</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="n">ros_control_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+        <span class="n">package</span><span class="o">=</span><span class="s1">&#39;controller_manager&#39;</span><span class="p">,</span>
+        <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;spawner&#39;</span><span class="p">,</span>
+        <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;diffdrive_controller&#39;</span><span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="n">nav2_node</span> <span class="o">=</span> <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+        <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s1">&#39;nav2_bringup&#39;</span><span class="p">),</span> <span class="s1">&#39;launch&#39;</span><span class="p">,</span> <span class="s1">&#39;bringup_launch.py&#39;</span><span class="p">)),</span>
+        <span class="n">launch_arguments</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">(</span><span class="s1">&#39;map&#39;</span><span class="p">,</span> <span class="n">nav2_map</span><span class="p">),</span>
+            <span class="p">(</span><span class="s1">&#39;params_file&#39;</span><span class="p">,</span> <span class="n">nav2_params</span><span class="p">),</span>
+        <span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="n">rviz</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+        <span class="n">package</span><span class="o">=</span><span class="s1">&#39;rviz2&#39;</span><span class="p">,</span>
+        <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;rviz2&#39;</span><span class="p">,</span>
+        <span class="n">output</span><span class="o">=</span><span class="s1">&#39;screen&#39;</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Declare the handler that shuts all nodes down when robot_driver exits</span>
+    <span class="n">shutdown_handler</span> <span class="o">=</span> <span class="n">launch</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">RegisterEventHandler</span><span class="p">(</span>
+        <span class="n">event_handler</span><span class="o">=</span><span class="n">launch</span><span class="o">.</span><span class="n">event_handlers</span><span class="o">.</span><span class="n">OnProcessExit</span><span class="p">(</span>
+            <span class="n">target_action</span><span class="o">=</span><span class="n">robot_driver</span><span class="p">,</span>
+            <span class="n">on_exit</span><span class="o">=</span><span class="p">[</span><span class="n">launch</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">EmitEvent</span><span class="p">(</span><span class="n">event</span><span class="o">=</span><span class="n">launch</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">Shutdown</span><span class="p">())],</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">robot_driver</span><span class="p">,</span>
+        <span class="n">ros_control_node</span><span class="p">,</span>
+        <span class="n">nav2_node</span><span class="p">,</span>
+        <span class="n">rviz</span><span class="p">,</span>
+        <span class="n">shutdown_handler</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+<p>The second launch file contains a handler that triggers a shutdown event when the driver node exits (which is the case when the simulation is reset).
+This second launch file must be manually restarted from the command line after pressing the reset button.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>In this tutorial, you learned how to implement a reset handler in a robot simulation using Webots.
+The reset handler allows you to restart specific nodes or perform additional actions when the reset button in Webots is pressed.
+You explored different approaches based on the complexity of your simulation and the requirements of your nodes.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Setting-Up-Simulation-Webots-Advanced.html" class="btn btn-neutral float-left" title="Setting up a robot simulation (Advanced)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Simulation-Supervisor.html" class="btn btn-neutral float-right" title="The Ros2Supervisor Node" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

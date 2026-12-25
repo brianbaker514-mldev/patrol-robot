@@ -1,0 +1,518 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recording and playing back data &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Beginner: Client libraries" href="../../Beginner-Client-Libraries.html" />
+    <link rel="prev" title="Launching nodes" href="../Launching-Multiple-Nodes/Launching-Multiple-Nodes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Configuring-ROS2-Environment.html">Configuring environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html">Using <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rqt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html">Understanding nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Services/Understanding-ROS2-Services.html">Understanding services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Understanding parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Actions/Understanding-ROS2-Actions.html">Understanding actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Rqt-Console/Using-Rqt-Console.html">Using <code class="docutils literal notranslate"><span class="pre">rqt_console</span></code> to view logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launching-Multiple-Nodes/Launching-Multiple-Nodes.html">Launching nodes</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Recording and playing back data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+      <li class="breadcrumb-item active">Recording and playing back data</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="recording-and-playing-back-data">
+<span id="ros2bag"></span><h1>Recording and playing back data<a class="headerlink" href="#recording-and-playing-back-data" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Record data published on a topic and a service so you can replay and examine it any time.</p>
+<p><strong>Tutorial level:</strong> Beginner</p>
+<p><strong>Time:</strong> 15 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id2">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id3">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#managing-topic-data" id="id4">Managing Topic Data</a></p>
+<ul>
+<li><p><a class="reference internal" href="#setup" id="id5">1 Setup</a></p></li>
+<li><p><a class="reference internal" href="#choose-a-topic" id="id6">2 Choose a topic</a></p></li>
+<li><p><a class="reference internal" href="#record-topics" id="id7">3 Record topics</a></p></li>
+<li><p><a class="reference internal" href="#inspect-topic-data" id="id8">4 Inspect topic data</a></p></li>
+<li><p><a class="reference internal" href="#play-topic-data" id="id9">5 Play topic data</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#managing-service-data" id="id10">Managing Service Data</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id1" id="id11">1 Setup</a></p></li>
+<li><p><a class="reference internal" href="#check-service-availability" id="id12">2 Check service availability</a></p></li>
+<li><p><a class="reference internal" href="#record-services" id="id13">3 Record services</a></p></li>
+<li><p><a class="reference internal" href="#inspect-service-data" id="id14">4 Inspect service data</a></p></li>
+<li><p><a class="reference internal" href="#play-service-data" id="id15">5 Play service data</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id16">Summary</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id17">Next steps</a></p></li>
+<li><p><a class="reference internal" href="#related-content" id="id18">Related content</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> is a command line tool for recording data published on topics and services in your ROS 2 system.
+It accumulates the data passed on any number of topics and services, then saves it in a database.
+You can then replay the data to reproduce the results of your tests and experiments.
+Recording topics and services is also a great way to share your work and allow others to recreate it.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>You should have <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> installed as a part of your regular ROS 2 setup.</p>
+<p>If you need to install ROS 2, see the <a class="reference internal" href="../../../Installation.html"><span class="doc">Installation instructions</span></a>.</p>
+<p>This tutorial talks about concepts covered in previous tutorials, like <a class="reference internal" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html"><span class="doc">nodes</span></a>, <a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html"><span class="doc">topics</span></a> and <a class="reference internal" href="../Understanding-ROS2-Services/Understanding-ROS2-Services.html"><span class="doc">services</span></a>.
+It also uses the <a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">turtlesim package</span></a> and  <a class="reference internal" href="../../Demos/Service-Introspection.html"><span class="doc">Service Introspection Demo</span></a>.</p>
+<p>As always, don’t forget to source ROS 2 in <a class="reference internal" href="../Configuring-ROS2-Environment.html"><span class="doc">every new terminal you open</span></a>.</p>
+</section>
+<section id="managing-topic-data">
+<h2>Managing Topic Data<a class="headerlink" href="#managing-topic-data" title="Link to this heading"></a></h2>
+<section id="setup">
+<h3>1 Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h3>
+<p>You’ll be recording your keyboard input in the <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> system to save and replay later on, so begin by starting up the <code class="docutils literal notranslate"><span class="pre">/turtlesim</span></code> and <code class="docutils literal notranslate"><span class="pre">/teleop_turtle</span></code> nodes.</p>
+<p>Open a new terminal and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<p>Open another terminal and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key
+</pre></div>
+</div>
+<p>Let’s also make a new directory to store our saved recordings, just as good practice:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>bag_files
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>bag_files
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>bag_files
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>bag_files
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>md<span class="w"> </span>bag_files
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>bag_files
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="choose-a-topic">
+<h3>2 Choose a topic<a class="headerlink" href="#choose-a-topic" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> can record data from messages published to topics.
+To see the list of your system’s topics, open a new terminal and run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+<span class="go">/parameter_events</span>
+<span class="go">/rosout</span>
+<span class="go">/turtle1/cmd_vel</span>
+<span class="go">/turtle1/color_sensor</span>
+<span class="go">/turtle1/pose</span>
+</pre></div>
+</div>
+<p>In the topics tutorial, you learned that the <code class="docutils literal notranslate"><span class="pre">/turtle_teleop</span></code> node publishes commands on the <code class="docutils literal notranslate"><span class="pre">/turtle1/cmd_vel</span></code> topic to make the turtle move in turtlesim.</p>
+<p>To see the data that <code class="docutils literal notranslate"><span class="pre">/turtle1/cmd_vel</span></code> is publishing, run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/turtle1/cmd_vel
+</pre></div>
+</div>
+<p>Nothing will show up at first because no data is being published by the teleop.
+Return to the terminal where you ran the teleop and select it so it’s active.
+Use the arrow keys to move the turtle around, and you will see data being published on the terminal running <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">linear:</span>
+<span class="go">  x: 2.0</span>
+<span class="go">  y: 0.0</span>
+<span class="go">  z: 0.0</span>
+<span class="go">angular:</span>
+<span class="go">  x: 0.0</span>
+<span class="go">  y: 0.0</span>
+<span class="go">  z: 0.0</span>
+<span class="go">  ---</span>
+</pre></div>
+</div>
+</section>
+<section id="record-topics">
+<h3>3 Record topics<a class="headerlink" href="#record-topics" title="Link to this heading"></a></h3>
+<section id="record-a-single-topic">
+<h4>3.1 Record a single topic<a class="headerlink" href="#record-a-single-topic" title="Link to this heading"></a></h4>
+<p>To record the data published to a topic use the command syntax:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>&lt;topic_name&gt;
+</pre></div>
+</div>
+<p>Before running this command on your chosen topic, open a new terminal and move into the <code class="docutils literal notranslate"><span class="pre">bag_files</span></code> directory you created earlier, because the rosbag file will save in the directory where you run it.</p>
+<p>Run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>/turtle1/cmd_vel
+<span class="go">[INFO] [rosbag2_storage]: Opened database &#39;rosbag2_2019_10_11-05_18_45&#39;.</span>
+<span class="go">[INFO] [rosbag2_transport]: Listening for topics...</span>
+<span class="go">[INFO] [rosbag2_transport]: Subscribed to topic &#39;/turtle1/cmd_vel&#39;</span>
+<span class="go">[INFO] [rosbag2_transport]: All requested topics are subscribed. Stopping discovery...</span>
+</pre></div>
+</div>
+<p>Now <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> is recording the data published on the <code class="docutils literal notranslate"><span class="pre">/turtle1/cmd_vel</span></code> topic.
+Return to the teleop terminal and move the turtle around again.
+The movements don’t matter, but try to make a recognizable pattern to see when you replay the data later.</p>
+<img alt="../../../_images/record.png" src="../../../_images/record.png" />
+<p>Press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> to stop recording.</p>
+<p>The data will be accumulated in a new bag directory with a name in the pattern of <code class="docutils literal notranslate"><span class="pre">rosbag2_year_month_day-hour_minute_second</span></code>.
+This directory will contain a <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> along with the bag file in the recorded format.</p>
+</section>
+<section id="record-multiple-topics">
+<h4>3.2 Record multiple topics<a class="headerlink" href="#record-multiple-topics" title="Link to this heading"></a></h4>
+<p>You can also record multiple topics, as well as change the name of the file <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> saves to.</p>
+<p>Run the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>subset<span class="w"> </span>/turtle1/cmd_vel<span class="w"> </span>/turtle1/pose
+<span class="go">[INFO] [rosbag2_storage]: Opened database &#39;subset&#39;.</span>
+<span class="go">[INFO] [rosbag2_transport]: Listening for topics...</span>
+<span class="go">[INFO] [rosbag2_transport]: Subscribed to topic &#39;/turtle1/cmd_vel&#39;</span>
+<span class="go">[INFO] [rosbag2_transport]: Subscribed to topic &#39;/turtle1/pose&#39;</span>
+<span class="go">[INFO] [rosbag2_transport]: All requested topics are subscribed. Stopping discovery...</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-o</span></code> option allows you to choose a unique name for your bag file.
+The following string, in this case <code class="docutils literal notranslate"><span class="pre">subset</span></code>, is the file name.</p>
+<p>To record more than one topic at a time, simply list each topic separated by a space.
+In this case, the command output above confirms that both topics are being recorded.</p>
+<p>You can move the turtle around and press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> when you’re finished.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is another option you can add to the command, <code class="docutils literal notranslate"><span class="pre">-a</span></code>, which records all the topics on your system.</p>
+</div>
+</section>
+</section>
+<section id="inspect-topic-data">
+<h3>4 Inspect topic data<a class="headerlink" href="#inspect-topic-data" title="Link to this heading"></a></h3>
+<p>You can see details about your recording by running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>&lt;bag_file_name&gt;
+</pre></div>
+</div>
+<p>Running this command on the <code class="docutils literal notranslate"><span class="pre">subset</span></code> bag file will return a list of information on the file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>subset
+<span class="go">Files:             subset.mcap</span>
+<span class="go">Bag size:          228.5 KiB</span>
+<span class="go">Storage id:        mcap</span>
+<span class="go">Duration:          48.47s</span>
+<span class="go">Start:             Oct 11 2019 06:09:09.12 (1570799349.12)</span>
+<span class="go">End                Oct 11 2019 06:09:57.60 (1570799397.60)</span>
+<span class="go">Messages:          3013</span>
+<span class="go">Topic information: Topic: /turtle1/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 9 | Serialization Format: cdr</span>
+<span class="go">                   Topic: /turtle1/pose | Type: turtlesim/msg/Pose | Count: 3004 | Serialization Format: cdr</span>
+</pre></div>
+</div>
+</section>
+<section id="play-topic-data">
+<h3>5 Play topic data<a class="headerlink" href="#play-topic-data" title="Link to this heading"></a></h3>
+<p>Before replaying the bag file, enter <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> in the terminal where the teleop is running.
+Then make sure your turtlesim window is visible so you can see the bag file in action.</p>
+<p>Enter the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>subset
+<span class="go">[INFO] [rosbag2_storage]: Opened database &#39;subset&#39;.</span>
+</pre></div>
+</div>
+<p>Your turtle will follow the same path you entered while recording (though not 100% exactly; turtlesim is sensitive to small changes in the system’s timing).</p>
+<img alt="../../../_images/playback.png" src="../../../_images/playback.png" />
+<p>Because the <code class="docutils literal notranslate"><span class="pre">subset</span></code> file recorded the <code class="docutils literal notranslate"><span class="pre">/turtle1/pose</span></code> topic, the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span> <span class="pre">play</span></code> command won’t quit for as long as you had turtlesim running, even if you weren’t moving.</p>
+<p>This is because as long as the <code class="docutils literal notranslate"><span class="pre">/turtlesim</span></code> node is active, it publishes data on the  <code class="docutils literal notranslate"><span class="pre">/turtle1/pose</span></code> topic at regular intervals.
+You may have noticed in the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span> <span class="pre">info</span></code> example result above that the  <code class="docutils literal notranslate"><span class="pre">/turtle1/cmd_vel</span></code> topic’s <code class="docutils literal notranslate"><span class="pre">Count</span></code> information was only 9; that’s how many times we pressed the arrow keys while recording.</p>
+<p>Notice that <code class="docutils literal notranslate"><span class="pre">/turtle1/pose</span></code> has a <code class="docutils literal notranslate"><span class="pre">Count</span></code> value of over 3000; while we were recording, data was published on that topic 3000 times.</p>
+<p>To get an idea of how often position data is published, you can run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/turtle1/pose
+</pre></div>
+</div>
+</section>
+</section>
+<section id="managing-service-data">
+<h2>Managing Service Data<a class="headerlink" href="#managing-service-data" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>1 Setup<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>You’ll be recording service data between <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> and <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>, then display and replay that same data later on.
+To record service data between service client and server, <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">Introspection</span></code> must be enabled on the node.</p>
+<p>Let’s start <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> and <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code> nodes and enable <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">Introspection</span></code>.
+You can see more details for <a class="reference internal" href="../../Demos/Service-Introspection.html"><span class="doc">Service Introspection Demo</span></a>.</p>
+<p>Open a new terminal and run <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>, enabling <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">Introspection</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>introspection_service<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>service_configure_introspection:<span class="o">=</span>contents
+</pre></div>
+</div>
+<p>Open another terminal and run <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code>, enabling <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">Introspection</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>introspection_client<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>client_configure_introspection:<span class="o">=</span>contents
+</pre></div>
+</div>
+</section>
+<section id="check-service-availability">
+<h3>2 Check service availability<a class="headerlink" href="#check-service-availability" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> can only record data from available services.
+To see the list of your system’s services, open a new terminal and run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>list
+<span class="go">/add_two_ints</span>
+<span class="go">/introspection_client/describe_parameters</span>
+<span class="go">/introspection_client/get_parameter_types</span>
+<span class="go">/introspection_client/get_parameters</span>
+<span class="go">/introspection_client/get_type_description</span>
+<span class="go">/introspection_client/list_parameters</span>
+<span class="go">/introspection_client/set_parameters</span>
+<span class="go">/introspection_client/set_parameters_atomically</span>
+<span class="go">/introspection_service/describe_parameters</span>
+<span class="go">/introspection_service/get_parameter_types</span>
+<span class="go">/introspection_service/get_parameters</span>
+<span class="go">/introspection_service/get_type_description</span>
+<span class="go">/introspection_service/list_parameters</span>
+<span class="go">/introspection_service/set_parameters</span>
+<span class="go">/introspection_service/set_parameters_atomically</span>
+</pre></div>
+</div>
+<p>To check if <code class="docutils literal notranslate"><span class="pre">Service</span> <span class="pre">Introspection</span></code> is enabled on the client and service, run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--flow-style<span class="w"> </span>/add_two_ints
+<span class="go">info:</span>
+<span class="go">  event_type: REQUEST_SENT</span>
+<span class="go">  stamp:</span>
+<span class="go">    sec: 1713995389</span>
+<span class="go">    nanosec: 386809259</span>
+<span class="go">  client_gid: [1, 15, 96, 219, 162, 1, 108, 201, 0, 0, 0, 0, 0, 0, 21, 3]</span>
+<span class="go">  sequence_number: 133</span>
+<span class="go">request: [{a: 2, b: 3}]</span>
+<span class="go">response: []</span>
+<span class="go">---</span>
+</pre></div>
+</div>
+<p>You should see the service communication.</p>
+</section>
+<section id="record-services">
+<h3>3 Record services<a class="headerlink" href="#record-services" title="Link to this heading"></a></h3>
+<p>To record service data, the following options are supported.
+Service data can be recorded with topics at the same time.</p>
+<p>To record specific services:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>--service<span class="w"> </span>&lt;service_names&gt;
+</pre></div>
+</div>
+<p>To record all services:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>--all-services
+</pre></div>
+</div>
+<p>Run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>--service<span class="w"> </span>/add_two_ints
+<span class="go">[INFO] [1713995957.643573503] [rosbag2_recorder]: Press SPACE for pausing/resuming</span>
+<span class="go">[INFO] [1713995957.662067587] [rosbag2_recorder]: Event publisher thread: Starting</span>
+<span class="go">[INFO] [1713995957.662067614] [rosbag2_recorder]: Listening for topics...</span>
+<span class="go">[INFO] [1713995957.666048323] [rosbag2_recorder]: Subscribed to topic &#39;/add_two_ints/_service_event&#39;</span>
+<span class="go">[INFO] [1713995957.666092458] [rosbag2_recorder]: Recording...</span>
+</pre></div>
+</div>
+<p>Now <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> is recording the service data published on the <code class="docutils literal notranslate"><span class="pre">/add_two_ints</span></code> service.
+To stop the recording, enter <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> in the terminal.</p>
+<p>The data will be accumulated in a new bag directory with a name in the pattern of <code class="docutils literal notranslate"><span class="pre">rosbag2_year_month_day-hour_minute_second</span></code>.
+This directory will contain a <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> along with the bag file in the recorded format.</p>
+</section>
+<section id="inspect-service-data">
+<h3>4 Inspect service data<a class="headerlink" href="#inspect-service-data" title="Link to this heading"></a></h3>
+<p>You can see details about your recording by running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>&lt;bag_file_name&gt;
+<span class="go">Files:             rosbag2_2024_04_24-14_59_17_0.mcap</span>
+<span class="go">Bag size:          15.1 KiB</span>
+<span class="go">Storage id:        mcap</span>
+<span class="go">ROS Distro:        rolling</span>
+<span class="go">Duration:          9.211s</span>
+<span class="go">Start:             Apr 24 2024 14:59:17.676 (1713995957.676)</span>
+<span class="go">End:               Apr 24 2024 14:59:26.888 (1713995966.888)</span>
+<span class="go">Messages:          0</span>
+<span class="go">Topic information:</span>
+<span class="go">Service:           1</span>
+<span class="go">Service information: Service: /add_two_ints | Type: example_interfaces/srv/AddTwoInts | Event Count: 78 | Serialization Format: cdr</span>
+</pre></div>
+</div>
+</section>
+<section id="play-service-data">
+<h3>5 Play service data<a class="headerlink" href="#play-service-data" title="Link to this heading"></a></h3>
+<p>Before replaying the bag file, enter <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> in the terminal where <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> is running.
+When <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> stops running, <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code> also stops printing the result because there are no incoming requests.</p>
+<p>Replaying the service data from the bag file will start sending the requests to <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>.</p>
+<p>Enter the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>--publish-service-requests<span class="w"> </span>&lt;bag_file_name&gt;
+<span class="go">[INFO] [1713997477.870856190] [rosbag2_player]: Set rate to 1</span>
+<span class="go">[INFO] [1713997477.877417477] [rosbag2_player]: Adding keyboard callbacks.</span>
+<span class="go">[INFO] [1713997477.877442404] [rosbag2_player]: Press SPACE for Pause/Resume</span>
+<span class="go">[INFO] [1713997477.877447855] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message</span>
+<span class="go">[INFO] [1713997477.877452655] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%</span>
+<span class="go">[INFO] [1713997477.877456954] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%</span>
+<span class="go">[INFO] [1713997477.877573647] [rosbag2_player]: Playback until timestamp: -1</span>
+</pre></div>
+</div>
+<p>Your <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code> terminal will once again start printing the following service messages:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[INFO] [1713997478.090466075] [introspection_service]: Incoming request</span>
+<span class="go">a: 2 b: 3</span>
+</pre></div>
+</div>
+<p>This is because <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span> <span class="pre">play</span></code> sends the service request data from the bag file to the <code class="docutils literal notranslate"><span class="pre">/add_two_ints</span></code> service.</p>
+<p>We can also introspect service communication as <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span> <span class="pre">play</span></code> is playing it back to verify the <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>.</p>
+<p>Run this command before <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span> <span class="pre">play</span></code> to see the <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--flow-style<span class="w"> </span>/add_two_ints
+</pre></div>
+</div>
+<p>You can see the service request from the bag file and the service response from  <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">info:</span>
+<span class="go">  event_type: REQUEST_RECEIVED</span>
+<span class="go">  stamp:</span>
+<span class="go">    sec: 1713998176</span>
+<span class="go">    nanosec: 372700698</span>
+<span class="go">  client_gid: [1, 15, 96, 219, 80, 2, 158, 123, 0, 0, 0, 0, 0, 0, 20, 4]</span>
+<span class="go">  sequence_number: 1</span>
+<span class="go">request: [{a: 2, b: 3}]</span>
+<span class="go">response: []</span>
+<span class="go">---</span>
+<span class="go">info:</span>
+<span class="go">  event_type: RESPONSE_SENT</span>
+<span class="go">  stamp:</span>
+<span class="go">    sec: 1713998176</span>
+<span class="go">    nanosec: 373016882</span>
+<span class="go">  client_gid: [1, 15, 96, 219, 80, 2, 158, 123, 0, 0, 0, 0, 0, 0, 20, 4]</span>
+<span class="go">  sequence_number: 1</span>
+<span class="go">request: []</span>
+<span class="go">response: [{sum: 5}]</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>You can record data passed on topics and services in your ROS 2 system using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> command.
+Whether you’re sharing your work with others or introspecting your own experiments, it’s a great tool to know about.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>You’ve completed the “Beginner: CLI Tools” tutorials!
+The next step is tackling the “Beginner: Client Libraries” tutorials, starting with <a class="reference internal" href="../../Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html"><span class="doc">Creating a workspace</span></a>.</p>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<p>A more thorough explanation of <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> can be found in the README <a class="reference external" href="https://github.com/ros2/rosbag2">here</a>.
+For more information on service recording and playback can be found in the design document <a class="reference external" href="https://github.com/ros2/rosbag2/blob/jazzy/docs/design/rosbag2_record_replay_service.md">here</a>.
+For more information on QoS compatibility and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code>, see <a class="reference internal" href="../../../How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html"><span class="doc">rosbag2: Overriding QoS Policies</span></a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Launching-Multiple-Nodes/Launching-Multiple-Nodes.html" class="btn btn-neutral float-left" title="Launching nodes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../Beginner-Client-Libraries.html" class="btn btn-neutral float-right" title="Beginner: Client libraries" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

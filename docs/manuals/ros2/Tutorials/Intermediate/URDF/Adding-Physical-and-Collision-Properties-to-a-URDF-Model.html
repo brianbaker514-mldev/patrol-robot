@@ -1,0 +1,321 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adding physical and collision properties &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Using Xacro to clean up your code" href="Using-Xacro-to-Clean-Up-a-URDF-File.html" />
+    <link rel="prev" title="Building a movable robot model" href="Building-a-Movable-Robot-Model-with-URDF.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="URDF-Main.html">URDF</a></li>
+      <li class="breadcrumb-item active">Adding physical and collision properties</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="adding-physical-and-collision-properties">
+<span id="urdfproperties"></span><h1>Adding physical and collision properties<a class="headerlink" href="#adding-physical-and-collision-properties" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to add collision and inertial properties to links, and how to add joint dynamics to joints.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#collision" id="id1">Collision</a></p></li>
+<li><p><a class="reference internal" href="#physical-properties" id="id2">Physical Properties</a></p>
+<ul>
+<li><p><a class="reference internal" href="#inertia" id="id3">Inertia</a></p></li>
+<li><p><a class="reference internal" href="#contact-coefficients" id="id4">Contact Coefficients</a></p></li>
+<li><p><a class="reference internal" href="#joint-dynamics" id="id5">Joint Dynamics</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#other-tags" id="id6">Other Tags</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id7">Next Steps</a></p></li>
+</ul>
+</nav>
+<p>In this tutorial, we’ll look at how to add some basic physical properties to your URDF model and how to specify its collision properties.</p>
+<section id="collision">
+<h2>Collision<a class="headerlink" href="#collision" title="Link to this heading"></a></h2>
+<p>So far, we’ve only specified our links with a single sub-element, <code class="docutils literal notranslate"><span class="pre">visual</span></code>, which defines (not surprisingly) what the robot looks like.
+However, in order to get collision detection to work or to simulate the robot, we need to define a <code class="docutils literal notranslate"><span class="pre">collision</span></code> element as well.
+<a class="reference external" href="https://raw.githubusercontent.com/ros/urdf_tutorial/ros2/urdf/07-physics.urdf">Here is the new urdf</a> with collision and physical properties.</p>
+<p>Here is the code for our new base link.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;base_link&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">      </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">        </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">      </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;blue&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">rgba=</span><span class="s">&quot;0 0 .8 1&quot;</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/material&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/visual&gt;</span>
+<span class="w">    </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">      </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">        </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/collision&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/link&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The collision element is a direct subelement of the link object, at the same level as the visual tag.</p></li>
+<li><p>The collision element defines its shape the same way the visual element does, with a geometry tag.
+The format for the geometry tag is exactly the same here as with the visual.</p></li>
+<li><p>You can also specify an origin in the same way as a subelement of the collision tag (as with the visual).</p></li>
+</ul>
+<p>In many cases, you’ll want the collision geometry and origin to be exactly the same as the visual geometry and origin.
+However, there are two main cases where you wouldn’t:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Quicker Processing</strong> Doing collision detection for two meshes is a lot more computational complex than for two simple geometries.
+Hence, you may want to replace the meshes with simpler geometries in the collision element.</p></li>
+<li><p><strong>Safe Zones</strong> You may want to restrict movement close to sensitive equipment.
+For instance, if we didn’t want anything to collide with R2D2’s head, we might define the collision geometry to be a cylinder encasing his head to prevent anything from getting too close to his head.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="physical-properties">
+<h2>Physical Properties<a class="headerlink" href="#physical-properties" title="Link to this heading"></a></h2>
+<p>In order to get your model to simulate properly, you need to define several physical properties of your robot, i.e. the properties that a physics engine like Gazebo would need.</p>
+<section id="inertia">
+<h3>Inertia<a class="headerlink" href="#inertia" title="Link to this heading"></a></h3>
+<p>Every link element being simulated needs an inertial tag.
+Here is a simple one.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;base_link&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">      </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">    </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;blue&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">rgba=</span><span class="s">&quot;0 0 .8 1&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/material&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/visual&gt;</span>
+<span class="w">  </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">      </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/collision&gt;</span>
+<span class="w">  </span><span class="nt">&lt;inertial&gt;</span>
+<span class="w">    </span><span class="nt">&lt;mass</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;inertia</span><span class="w"> </span><span class="na">ixx=</span><span class="s">&quot;1e-3&quot;</span><span class="w"> </span><span class="na">ixy=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">ixz=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">iyy=</span><span class="s">&quot;1e-3&quot;</span><span class="w"> </span><span class="na">iyz=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">izz=</span><span class="s">&quot;1e-3&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/inertial&gt;</span>
+<span class="nt">&lt;/link&gt;</span>
+</pre></div>
+</div>
+<ul>
+<li><p>This element is also a subelement of the link object.</p></li>
+<li><p>The mass is defined in kilograms.</p></li>
+<li><p>The 3x3 rotational inertia matrix is specified with the inertia element.
+Since this is symmetrical, it can be represented by only 6 elements, as such.</p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>ixx</strong></p></td>
+<td><p><strong>ixy</strong></p></td>
+<td><p><strong>ixz</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>ixy</p></td>
+<td><p><strong>iyy</strong></p></td>
+<td><p><strong>iyz</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>ixz</p></td>
+<td><p>iyz</p></td>
+<td><p><strong>izz</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p>This information can be provided to you by modeling programs such as MeshLab.
+The inertia of geometric primitives (cylinder, box, sphere) can be computed using Wikipedia’s <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_moments_of_inertia#List_of_3D_inertia_tensors">list of moment of inertia tensors</a> (and is used in the above example).</p></li>
+<li><p>The inertia tensor depends on both the mass and the distribution of mass of the object.
+A good first approximation is to assume equal distribution of mass in the volume of the object and compute the inertia tensor based on the object’s shape, as outlined above.</p></li>
+<li><p>If unsure what to put, a matrix with ixx/iyy/izz=1e-3 or smaller is often a reasonable default for a mid-sized link (it corresponds to a box of 0.1 m side length with a mass of 0.6 kg).
+The identity matrix is a particularly bad choice, since it is often much too high.
+(it corresponds to a box of 0.1 m side length with a mass of 600 kg!)</p></li>
+<li><p>You can also specify an origin tag to specify the center of gravity and the inertial reference frame (relative to the link’s reference frame).</p></li>
+<li><p>When using realtime controllers, inertia elements of zero (or almost zero) can cause the robot model to collapse without warning, and all links will appear with their origins coinciding with the world origin.</p></li>
+</ul>
+</section>
+<section id="contact-coefficients">
+<h3>Contact Coefficients<a class="headerlink" href="#contact-coefficients" title="Link to this heading"></a></h3>
+<p>You can also define how the links behave when they are in contact with one another.
+This is done with a subelement of the collision tag called contact_coefficients.
+There are three attributes to specify:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>mu - <a class="reference external" href="https://simple.wikipedia.org/wiki/Coefficient_of_friction">Friction coefficient</a></p></li>
+<li><p>kp - <a class="reference external" href="https://en.wikipedia.org/wiki/Stiffness">Stiffness coefficient</a></p></li>
+<li><p>kd - <a class="reference external" href="https://en.wikipedia.org/wiki/Damping_ratio#Damping_ratio_definition">Dampening coefficient</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="joint-dynamics">
+<h3>Joint Dynamics<a class="headerlink" href="#joint-dynamics" title="Link to this heading"></a></h3>
+<p>How the joint moves is defined by the dynamics tag for the joint.
+There are two attributes here:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">friction</span></code> - The physical static friction.
+For prismatic joints, the units are Newtons.
+For revolving joints, the units are Newton meters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">damping</span></code> - The physical damping value.
+For prismatic joints, the units are Newton seconds per meter.
+For revolving joints, Newton meter seconds per radian.</p></li>
+</ul>
+</div></blockquote>
+<p>If not specified, these coefficients default to zero.</p>
+</section>
+</section>
+<section id="other-tags">
+<h2>Other Tags<a class="headerlink" href="#other-tags" title="Link to this heading"></a></h2>
+<p>In the realm of pure URDF (i.e. excluding Gazebo-specific tags), there are two remaining tags to help define the joints: calibration and safety controller.
+Check out the <a class="reference external" href="https://wiki.ros.org/urdf/XML/joint">spec</a>, as they are not included in this tutorial.</p>
+</section>
+<section id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>Reduce the amount of code and annoying math you have to do by <a class="reference internal" href="Using-Xacro-to-Clean-Up-a-URDF-File.html"><span class="doc">using xacro</span></a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Building-a-Movable-Robot-Model-with-URDF.html" class="btn btn-neutral float-left" title="Building a movable robot model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Using-Xacro-to-Clean-Up-a-URDF-File.html" class="btn btn-neutral float-right" title="Using Xacro to clean up your code" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

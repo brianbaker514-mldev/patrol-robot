@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using time (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Tf2/Learning-About-Tf2-And-Time-Cpp.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Traveling in time (C++)" href="Time-Travel-With-Tf2-Cpp.html" />
+    <link rel="prev" title="Adding a frame (C++)" href="Adding-A-Frame-Cpp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+      <li class="breadcrumb-item active">Using time (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-time-c">
+<span id="learningabouttf2andtimecpp"></span><h1>Using time (C++)<a class="headerlink" href="#using-time-c" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to get a transform at a specific time and wait for a transform to be available on the tf2 tree using <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code> function.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id2">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#update-the-listener-node" id="id3">1 Update the listener node</a></p></li>
+<li><p><a class="reference internal" href="#fix-the-listener-node" id="id4">2 Fix the listener node</a></p></li>
+<li><p><a class="reference internal" href="#check-the-results" id="id5">3 Check the results</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id6">Summary</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>In previous tutorials, we recreated the turtle demo by writing a <a class="reference internal" href="Writing-A-Tf2-Broadcaster-Cpp.html"><span class="doc">tf2 broadcaster</span></a> and a <a class="reference internal" href="Writing-A-Tf2-Listener-Cpp.html"><span class="doc">tf2 listener</span></a>.
+We also learned how to <a class="reference internal" href="Adding-A-Frame-Cpp.html"><span class="doc">add a new frame to the transformation tree</span></a> and learned how tf2 keeps track of a tree of coordinate frames.
+This tree changes over time, and tf2 stores a time snapshot for every transform (for up to 10 seconds by default).
+Until now we used the <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code> function to get access to the latest available transforms in that tf2 tree, without knowing at what time that transform was recorded.
+This tutorial will teach you how to get a transform at a specific time.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="update-the-listener-node">
+<h3>1 Update the listener node<a class="headerlink" href="#update-the-listener-node" title="Link to this heading"></a></h3>
+<p>Let’s go back to where we ended in the <a class="reference internal" href="Adding-A-Frame-Cpp.html"><span class="doc">adding a frame tutorial</span></a>.
+Go to the <code class="docutils literal notranslate"><span class="pre">learning_tf2_cpp</span></code> package.
+Open <code class="docutils literal notranslate"><span class="pre">turtle_tf2_listener.cpp</span></code> and take a look at the <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code> call:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tf_buffer_</span><span class="o">-&gt;</span><span class="n">lookupTransform</span><span class="p">(</span>
+<span class="w">       </span><span class="n">toFrameRel</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fromFrameRel</span><span class="p">,</span>
+<span class="w">       </span><span class="n">tf2</span><span class="o">::</span><span class="n">TimePointZero</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">tf2</span><span class="o">::</span><span class="n">TransformException</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</pre></div>
+</div>
+<p>You can see that we specified a time equal to 0 by calling <code class="docutils literal notranslate"><span class="pre">tf2::TimePointZero</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">tf2</span></code> package has it’s own time type <code class="docutils literal notranslate"><span class="pre">tf2::TimePoint</span></code>, which is different from <code class="docutils literal notranslate"><span class="pre">rclcpp::Time</span></code>.
+Many APIs in the package <code class="docutils literal notranslate"><span class="pre">tf2_ros</span></code> automatically convert between <code class="docutils literal notranslate"><span class="pre">rclcpp::Time</span></code> and <code class="docutils literal notranslate"><span class="pre">tf2::TimePoint</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rclcpp::Time(0,</span> <span class="pre">0,</span> <span class="pre">this-&gt;get_clock()-&gt;get_clock_type())</span></code> could have been used here, but it would have been converted to <code class="docutils literal notranslate"><span class="pre">tf2::TimePointZero</span></code> anyways.</p>
+</div>
+<p>For tf2, time 0 means “the latest available” transform in the buffer.
+Now, change this line to get the transform at the current time, <code class="docutils literal notranslate"><span class="pre">this-&gt;get_clock()-&gt;now()</span></code>:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_clock</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">now</span><span class="p">();</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tf_buffer_</span><span class="o">-&gt;</span><span class="n">lookupTransform</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toFrameRel</span><span class="p">,</span><span class="w"> </span><span class="n">fromFrameRel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">now</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">tf2</span><span class="o">::</span><span class="n">TransformException</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</pre></div>
+</div>
+<p>Now build the package and try to run the launch file.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>learning_tf2_cpp<span class="w"> </span>turtle_tf2_demo_launch.xml<span class="w"> </span><span class="c1"># .py or .yaml are also acceptable</span>
+<span class="go">[INFO] [1629873136.345688064] [listener]: Could not transform turtle2 to turtle1: Lookup would</span>
+<span class="go">require extrapolation into the future.  Requested time 1629873136.345539 but the latest data</span>
+<span class="go">is at time 1629873136.338804, when looking up transform from frame [turtle1] to frame [turtle2]</span>
+</pre></div>
+</div>
+<p>The output tells you that the frame does not exist or that the data is in the future.</p>
+<p>To understand why is this happening we need to understand how buffers work.
+Firstly, each listener has a buffer where it stores all the coordinate transforms coming from the different tf2 broadcasters.
+Secondly, when a broadcaster sends out a transform, it takes some time before that transform gets into the buffer (usually a couple of milliseconds).
+As a result, when you request a frame transform at time “now”, you should wait a few milliseconds for that information to arrive.</p>
+</section>
+<section id="fix-the-listener-node">
+<h3>2 Fix the listener node<a class="headerlink" href="#fix-the-listener-node" title="Link to this heading"></a></h3>
+<p>tf2 provides a nice tool that will wait until a transform becomes available.
+You use this by adding a timeout parameter to <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code>.
+To fix this, edit your code as shown below (add the last timeout parameter):</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_clock</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">now</span><span class="p">();</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tf_buffer_</span><span class="o">-&gt;</span><span class="n">lookupTransform</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toFrameRel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">fromFrameRel</span><span class="p">,</span>
+<span class="w">        </span><span class="n">now</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">50</span><span class="n">ms</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">tf2</span><span class="o">::</span><span class="n">TransformException</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code> can take four arguments, where the last one is an optional timeout.
+It will block for up to that duration waiting for it to timeout.</p>
+</section>
+<section id="check-the-results">
+<h3>3 Check the results<a class="headerlink" href="#check-the-results" title="Link to this heading"></a></h3>
+<p>You can now build the package and run the launch file.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-WE1M" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-WE1M" name="WE1M" role="tab" tabindex="0">XML</button><button aria-controls="panel-0-WUFNTA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-WUFNTA==" name="WUFNTA==" role="tab" tabindex="-1">YAML</button><button aria-controls="panel-0-UHl0aG9u" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="-1">Python</button></div><div aria-labelledby="tab-0-WE1M" class="sphinx-tabs-panel group-tab" id="panel-0-WE1M" name="WE1M" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>learning_tf2_cpp<span class="w"> </span>turtle_tf2_demo_launch.xml
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-WUFNTA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-WUFNTA==" name="WUFNTA==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>learning_tf2_cpp<span class="w"> </span>turtle_tf2_demo_launch.yaml
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>learning_tf2_cpp<span class="w"> </span>turtle_tf2_demo_launch.py
+</pre></div>
+</div>
+</div></div>
+<p>You should notice that <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code> will actually block until the transform between the two turtles becomes available (this will usually take a few milliseconds).
+Once the timeout has been reached (fifty milliseconds in this case), an exception will be raised only if the transform is still not available.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>In this tutorial, you learned how to acquire a transform at a specific timestamp and how to wait for a transform to be available on the tf2 tree when using the <code class="docutils literal notranslate"><span class="pre">lookupTransform()</span></code> function.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Adding-A-Frame-Cpp.html" class="btn btn-neutral float-left" title="Adding a frame (C++)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Time-Travel-With-Tf2-Cpp.html" class="btn btn-neutral float-right" title="Traveling in time (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

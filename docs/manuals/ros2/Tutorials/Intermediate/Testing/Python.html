@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Basic Tests with Python &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Testing/Python.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Writing Basic Integration Tests with launch_testing" href="Integration.html" />
+    <link rel="prev" title="Writing Basic Tests with C++ with GTest" href="Cpp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="Testing-Main.html">Testing</a></li>
+      <li class="breadcrumb-item active">Writing Basic Tests with Python</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="writing-basic-tests-with-python">
+<h1>Writing Basic Tests with Python<a class="headerlink" href="#writing-basic-tests-with-python" title="Link to this heading"></a></h1>
+<p>Starting point: we’ll assume you have a <a class="reference internal" href="../../Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html#createpkg"><span class="std std-ref">basic ament_python package</span></a> set up already and you want to add some tests to it.</p>
+<p>If you are using ament_cmake_python, refer to the <a class="reference internal" href="../../../How-To-Guides/Ament-CMake-Python-Documentation.html"><span class="doc">ament_cmake_python docs</span></a> for how to make tests discoverable.
+The test contents and invocation with <code class="docutils literal notranslate"><span class="pre">colcon</span></code> remain the same.</p>
+<section id="package-setup">
+<h2>Package Setup<a class="headerlink" href="#package-setup" title="Link to this heading"></a></h2>
+<section id="setup-py">
+<h3>setup.py<a class="headerlink" href="#setup-py" title="Link to this heading"></a></h3>
+<p>Your <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> must have a test dependency on <code class="docutils literal notranslate"><span class="pre">pytest</span></code> within the call to <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tests_require</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;pytest&#39;</span><span class="p">],</span>
+</pre></div>
+</div>
+</section>
+<section id="test-files-and-folders">
+<h3>Test Files and Folders<a class="headerlink" href="#test-files-and-folders" title="Link to this heading"></a></h3>
+<p>Your test code needs to go in a folder named <code class="docutils literal notranslate"><span class="pre">tests</span></code> in the root of your package.</p>
+<p>Any file that contains tests that you want to run must have the pattern <code class="docutils literal notranslate"><span class="pre">test_FOO.py</span></code> where <code class="docutils literal notranslate"><span class="pre">FOO</span></code> can be replaced with anything.</p>
+<section id="example-package-layout">
+<h4>Example package layout:<a class="headerlink" href="#example-package-layout" title="Link to this heading"></a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">awesome_ros_package</span><span class="o">/</span>
+  <span class="n">awesome_ros_package</span><span class="o">/</span>
+      <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+      <span class="n">fozzie</span><span class="o">.</span><span class="n">py</span>
+  <span class="n">package</span><span class="o">.</span><span class="n">xml</span>
+  <span class="n">setup</span><span class="o">.</span><span class="n">cfg</span>
+  <span class="n">setup</span><span class="o">.</span><span class="n">py</span>
+  <span class="n">tests</span><span class="o">/</span>
+      <span class="n">test_init</span><span class="o">.</span><span class="n">py</span>
+      <span class="n">test_copyright</span><span class="o">.</span><span class="n">py</span>
+      <span class="n">test_fozzie</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="test-contents">
+<h2>Test Contents<a class="headerlink" href="#test-contents" title="Link to this heading"></a></h2>
+<p>You can now write tests to your heart’s content.
+There are <a class="reference external" href="https://docs.pytest.org">plenty of resources on pytest</a>, but in short, you can write functions with the <code class="docutils literal notranslate"><span class="pre">test_</span></code> prefix and include whatever assert statements you’d like.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_math</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">5</span>   <span class="c1"># This should fail for most mathematical systems</span>
+</pre></div>
+</div>
+</section>
+<section id="running-tests">
+<h2>Running Tests<a class="headerlink" href="#running-tests" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="CLI.html"><span class="doc">tutorial on how to run tests from the command line</span></a> for more information on running the tests and inspecting the test results.</p>
+</section>
+<section id="special-commands">
+<h2>Special Commands<a class="headerlink" href="#special-commands" title="Link to this heading"></a></h2>
+<p>Beyond the <a class="reference internal" href="CLI.html"><span class="doc">standard colcon testing commands</span></a> you can also specify arguments to the <code class="docutils literal notranslate"><span class="pre">pytest</span></code> framework from the command line with the <code class="docutils literal notranslate"><span class="pre">--pytest-args</span></code> flag.
+For example, you can specify the name of the function to run with</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXgvbWFjT1M=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXgvbWFjT1M=" name="TGludXgvbWFjT1M=" role="tab" tabindex="0">Linux/macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXgvbWFjT1M=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXgvbWFjT1M=" name="TGludXgvbWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--packages-select<span class="w"> </span>&lt;name-of-pkg&gt;<span class="w"> </span>--pytest-args<span class="w"> </span>-k<span class="w"> </span>name_of_the_test_function
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--merge-install<span class="w"> </span>--packages-select<span class="w"> </span>&lt;name-of-pkg&gt;<span class="w"> </span>--pytest-args<span class="w"> </span>-k<span class="w"> </span>name_of_the_test_function
+</pre></div>
+</div>
+</div></div>
+<p>To see the pytest output while running the tests, use these flags:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--event-handlers<span class="w"> </span>console_cohesion+
+</pre></div>
+</div>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Cpp.html" class="btn btn-neutral float-left" title="Writing Basic Tests with C++ with GTest" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Integration.html" class="btn btn-neutral float-right" title="Writing Basic Integration Tests with launch_testing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,257 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a movable robot model &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/URDF/Building-a-Movable-Robot-Model-with-URDF.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Adding physical and collision properties" href="Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html" />
+    <link rel="prev" title="Building a visual robot model from scratch" href="Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="URDF-Main.html">URDF</a></li>
+      <li class="breadcrumb-item active">Building a movable robot model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="building-a-movable-robot-model">
+<span id="moveableurdf"></span><h1>Building a movable robot model<a class="headerlink" href="#building-a-movable-robot-model" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to define movable joints in URDF.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#the-head" id="id1">The Head</a></p></li>
+<li><p><a class="reference internal" href="#the-gripper" id="id2">The Gripper</a></p></li>
+<li><p><a class="reference internal" href="#the-gripper-arm" id="id3">The Gripper Arm</a></p></li>
+<li><p><a class="reference internal" href="#other-types-of-joints" id="id4">Other Types of Joints</a></p></li>
+<li><p><a class="reference internal" href="#specifying-the-pose" id="id5">Specifying the Pose</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id6">Next steps</a></p></li>
+</ul>
+</nav>
+<p>In this tutorial, we’re going to revise the R2D2 model we made in the <a class="reference internal" href="Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html"><span class="doc">previous tutorial</span></a> so that it has movable joints.
+In the previous model, all of the joints were fixed.
+Now we’ll explore three other important types of joints: continuous, revolute and prismatic.</p>
+<p>Make sure you have installed all prerequisites before continuing.
+See the <a class="reference internal" href="Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html"><span class="doc">previous tutorial</span></a> for information on what is required.</p>
+<p>Again, all of the robot models mentioned in this tutorial can be found in the <a class="reference external" href="https://index.ros.org/p/urdf_tutorial">urdf_tutorial</a> package.</p>
+<p><a class="reference external" href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/06-flexible.urdf">Here is the new urdf</a> with flexible joints.
+You can compare it to the previous version to see everything that has changed, but we’re just going to focus on three example joints.</p>
+<p>To visualize and control this model, run the same command as the last tutorial:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>urdf_tutorial<span class="w"> </span>display.launch.py<span class="w"> </span>model:<span class="o">=</span>urdf/06-flexible.urdf
+</pre></div>
+</div>
+<p>However now this will also pop up a GUI that allows you to control the values of all the non-fixed joints.
+Play with the model some and see how it moves.
+Then, we can take a look at how we accomplished this.</p>
+<a class="reference internal image-reference" href="https://raw.githubusercontent.com/ros/urdf_tutorial/ros2/images/flexible.png"><img alt="Screenshot of Flexible Model" src="../../../_offline/raw.githubusercontent.com_ros_urdf_tutorial_ros2_images_flexible.png" style="width: 800px;" />
+</a>
+<section id="the-head">
+<h2>The Head<a class="headerlink" href="#the-head" title="Link to this heading"></a></h2>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;head_swivel&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;continuous&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;base_link&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;head&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 0.3&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p>The connection between the body and the head is a continuous joint, meaning that it can take on any angle from negative infinity to positive infinity.
+The wheels are also modeled like this, so that they can roll in both directions forever.</p>
+<p>The only additional information we have to add is the axis of rotation, here specified by an xyz triplet, which specifies a vector around which the head will rotate.
+Since we want it to go around the z axis, we specify the vector “0 0 1”.</p>
+</section>
+<section id="the-gripper">
+<h2>The Gripper<a class="headerlink" href="#the-gripper" title="Link to this heading"></a></h2>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;left_gripper_joint&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;revolute&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 1&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;limit</span><span class="w"> </span><span class="na">effort=</span><span class="s">&quot;1000.0&quot;</span><span class="w"> </span><span class="na">lower=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">upper=</span><span class="s">&quot;0.548&quot;</span><span class="w"> </span><span class="na">velocity=</span><span class="s">&quot;0.5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">rpy=</span><span class="s">&quot;0 0 0&quot;</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0.2 0.01 0&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;gripper_pole&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;left_gripper&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p>Both the right and the left gripper joints are modeled as revolute joints.
+This means that they rotate in the same way that the continuous joints do, but they have strict limits.
+Hence, we must include the limit tag specifying the upper and lower limits of the joint (in radians).
+We also must specify a maximum velocity and effort for this joint but the actual values don’t matter for our purposes here.</p>
+</section>
+<section id="the-gripper-arm">
+<h2>The Gripper Arm<a class="headerlink" href="#the-gripper-arm" title="Link to this heading"></a></h2>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;gripper_extension&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;prismatic&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;base_link&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;gripper_pole&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;limit</span><span class="w"> </span><span class="na">effort=</span><span class="s">&quot;1000.0&quot;</span><span class="w"> </span><span class="na">lower=</span><span class="s">&quot;-0.38&quot;</span><span class="w"> </span><span class="na">upper=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">velocity=</span><span class="s">&quot;0.5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">rpy=</span><span class="s">&quot;0 0 0&quot;</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0.19 0 0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p>The gripper arm is a different kind of joint, namely a prismatic joint.
+This means that it moves along an axis, not around it.
+This translational movement is what allows our robot model to extend and retract its gripper arm.</p>
+<p>The limits of the prismatic arm are specified in the same way as a revolute joint, except that the units are meters, not radians.</p>
+</section>
+<section id="other-types-of-joints">
+<h2>Other Types of Joints<a class="headerlink" href="#other-types-of-joints" title="Link to this heading"></a></h2>
+<p>There are two other kinds of joints that move around in space.
+Whereas the prismatic joint can only move along one dimension, a planar joint can move around in a plane, or two dimensions.
+Furthermore, a floating joint is unconstrained, and can move around in any of the three dimensions.
+These joints cannot be specified by just one number, and therefore aren’t included in this tutorial.</p>
+</section>
+<section id="specifying-the-pose">
+<h2>Specifying the Pose<a class="headerlink" href="#specifying-the-pose" title="Link to this heading"></a></h2>
+<p>As you move the sliders around in the GUI, the model moves in Rviz.
+How is this done?
+First the <a class="reference external" href="https://index.ros.org/p/joint_state_publisher_gui">GUI</a> parses the URDF and finds all the non-fixed joints and their limits.
+Then, it uses the values of the sliders to publish <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/eloquent/sensor_msgs/msg/JointState.msg">sensor_msgs/msg/JointState</a> messages.
+Those are then used by <a class="reference external" href="https://index.ros.org/p/robot_state_publisher">robot_state_publisher</a> to calculate all of transforms between the different parts.
+The resulting transform tree is then used to display all of the shapes in Rviz.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>Now that you have a visibly functional model, you can <a class="reference internal" href="Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html"><span class="doc">add in some physical properties</span></a>, or <a class="reference internal" href="Using-Xacro-to-Clean-Up-a-URDF-File.html"><span class="doc">start using xacro to simplify your code</span></a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html" class="btn btn-neutral float-left" title="Building a visual robot model from scratch" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html" class="btn btn-neutral float-right" title="Adding physical and collision properties" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

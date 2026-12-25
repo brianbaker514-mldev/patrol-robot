@@ -1,0 +1,518 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crystal Clemmys (crystal) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Releases/Release-Crystal-Clemmys.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Bouncy Bolson (bouncy)" href="Release-Bouncy-Bolson.html" />
+    <link rel="prev" title="Dashing Diademata (dashing)" href="Release-Dashing-Diademata.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../Releases.html">Distributions</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Release-Lyrical-Luth.html">Lyrical Luth (codename ‘lyrical’; May, 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Release-Jazzy-Jalisco.html">Jazzy Jalisco (<code class="docutils literal notranslate"><span class="pre">jazzy</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Release-Humble-Hawksbill.html">Humble Hawksbill (<code class="docutils literal notranslate"><span class="pre">humble</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Release-Rolling-Ridley.html">Rolling Ridley (<code class="docutils literal notranslate"><span class="pre">rolling</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development.html">Development Distribution</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="End-of-Life.html">End-of-Life Distributions</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Release-Kilted-Kaiju.html">Kilted Kaiju (codename ‘kilted’; May, 2025)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Iron-Irwini.html">Iron Irwini (<code class="docutils literal notranslate"><span class="pre">iron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Galactic-Geochelone.html">Galactic Geochelone (<code class="docutils literal notranslate"><span class="pre">galactic</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Foxy-Fitzroy.html">Foxy Fitzroy (<code class="docutils literal notranslate"><span class="pre">foxy</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Eloquent-Elusor.html">Eloquent Elusor (<code class="docutils literal notranslate"><span class="pre">eloquent</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Dashing-Diademata.html">Dashing Diademata (<code class="docutils literal notranslate"><span class="pre">dashing</span></code>)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Crystal Clemmys (<code class="docutils literal notranslate"><span class="pre">crystal</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Bouncy-Bolson.html">Bouncy Bolson (<code class="docutils literal notranslate"><span class="pre">bouncy</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Ardent-Apalone.html">Ardent Apalone (<code class="docutils literal notranslate"><span class="pre">ardent</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Beta3-Overview.html">Beta 3 (<code class="docutils literal notranslate"><span class="pre">r2b3</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Beta2-Overview.html">Beta 2 (<code class="docutils literal notranslate"><span class="pre">r2b2</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Beta1-Overview.html">Beta 1 (<code class="docutils literal notranslate"><span class="pre">Asphalt</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Alpha-Overview.html">Alphas</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Release-Process.html">Development process for a release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../Releases.html">Distributions</a></li>
+          <li class="breadcrumb-item"><a href="End-of-Life.html">End-of-Life Distributions</a></li>
+      <li class="breadcrumb-item active">Crystal Clemmys (<code class="docutils literal notranslate"><span class="pre">crystal</span></code>)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="crystal-clemmys-crystal">
+<h1>Crystal Clemmys (<code class="docutils literal notranslate"><span class="pre">crystal</span></code>)<a class="headerlink" href="#crystal-clemmys-crystal" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#supported-platforms" id="id1">Supported Platforms</a></p></li>
+<li><p><a class="reference internal" href="#new-features-in-this-ros-2-release" id="id2">New features in this ROS 2 release</a></p></li>
+<li><p><a class="reference internal" href="#changes-since-the-bouncy-release" id="id3">Changes since the Bouncy release</a></p></li>
+<li><p><a class="reference internal" href="#known-issues" id="id4">Known Issues</a></p></li>
+</ul>
+</nav>
+<p><em>Crystal Clemmys</em> is the third release of ROS 2.</p>
+<section id="supported-platforms">
+<h2>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading"></a></h2>
+<p>Crystal Clemmys supports the following platforms according to <a class="reference internal" href="../The-ROS2-Project/Platform-Support-Tiers.html"><span class="doc">the platform support tiers</span></a>:</p>
+<p>Tier 1 platforms:</p>
+<ul class="simple">
+<li><p>Ubuntu 18.04 (Bionic)</p></li>
+<li><p>Mac macOS 10.12 (Sierra)</p></li>
+<li><p>Windows 10</p></li>
+</ul>
+<p>Tier 2 platforms:</p>
+<ul class="simple">
+<li><p>Ubuntu 16.04 (Xenial)</p></li>
+</ul>
+<p>Targeted platforms:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Architecture</p></th>
+<th class="head"><p>Ubuntu Bionic (18.04)</p></th>
+<th class="head"><p>MacOS Sierra (10.12)</p></th>
+<th class="head"><p>Windows 10 (VS2017)</p></th>
+<th class="head"><p>Ubuntu Xenial (16.04)</p></th>
+<th class="head"><p>Debian Stretch (9)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>amd64</p></td>
+<td><p>Tier 1 [d][a][s]</p></td>
+<td><p>Tier 1 [a][s]</p></td>
+<td><p>Tier 1 [a][s]</p></td>
+<td><p>Tier 2 [s]</p></td>
+<td><p>Tier 3  [s]</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm64</p></td>
+<td><p>Tier 1 [d][a][s]</p></td>
+<td></td>
+<td></td>
+<td><p>Tier 2  [s]</p></td>
+<td><p>Tier 3 [s]</p></td>
+</tr>
+</tbody>
+</table>
+<p>The following indicators show what delivery mechanisms are available for
+each platform.</p>
+<p>&quot; [d] &quot; Debian packages will be provided for this platform for
+packages submitted to the rosdistro.</p>
+<p>&quot; [a] &quot; Binary releases are provided as a single archive per
+platform containing all packages in the Crystal ROS 2 repos file[^4].</p>
+<p>&quot; [s] &quot; Compilation from source.</p>
+<p>Middleware Implementation Support:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Middleware Library</p></th>
+<th class="head"><p>Middleware Provider</p></th>
+<th class="head"><p>Support Level</p></th>
+<th class="head"><p>Platforms</p></th>
+<th class="head"><p>Architectures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rmw_fastrtps_cpp*</p></td>
+<td><p>eProsima Fast-RTPS</p></td>
+<td><p>Tier 1</p></td>
+<td><p>All Platforms</p></td>
+<td><p>All Architectures</p></td>
+</tr>
+<tr class="row-odd"><td><p>rmw_connext_cpp</p></td>
+<td><p>RTI Connext</p></td>
+<td><p>Tier 1</p></td>
+<td><p>All Platforms except Debian</p></td>
+<td><p>All Architectures except arm64</p></td>
+</tr>
+<tr class="row-even"><td><p>rmw_opensplice_cpp</p></td>
+<td><p>ADLINK OpenSplice</p></td>
+<td><p>Tier 2</p></td>
+<td><p>All Platforms except Debian</p></td>
+<td><p>All Architectures</p></td>
+</tr>
+<tr class="row-odd"><td><p>rmw_fastrtps_dynamic_cpp</p></td>
+<td><p>eProsima Fast-RTPS</p></td>
+<td><p>Tier 2</p></td>
+<td><p>All Platforms</p></td>
+<td><p>All Architectures</p></td>
+</tr>
+<tr class="row-even"><td><p>rmw_connext_dynamic_cpp</p></td>
+<td><p>RTI Connext</p></td>
+<td><p>Tier 2</p></td>
+<td><p>All platforms except Debian</p></td>
+<td><p>All architectures except arm64</p></td>
+</tr>
+</tbody>
+</table>
+<p>&quot; * &quot; means default RMW implementation.</p>
+<p>Middleware implementation support is dependent upon the platform support
+tier. For example a Tier 1 middleware implementation on a Tier 2
+platform can only receive Tier 2 support.</p>
+<p>Minimum language requirements:</p>
+<ul class="simple">
+<li><p>C11[^5]</p></li>
+<li><p>C++14</p></li>
+<li><p>Python 3.5</p></li>
+</ul>
+<p>Dependency Requirements:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head" colspan="4"><p>Required Support</p></th>
+<th class="head"><p>Recommended Support</p></th>
+</tr>
+<tr class="row-even"><th class="head"><p>Package</p></th>
+<th class="head"><p>Ubuntu Bionic</p></th>
+<th class="head"><p>MacOS**</p></th>
+<th class="head"><p>Windows 10*</p></th>
+<th class="head"><p>Ubuntu Xenial[s]</p></th>
+<th class="head"><p>Debian Stretch [s]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>CMake</p></td>
+<td><p>3.10.2</p></td>
+<td><p>3.13.3</p></td>
+<td><p>3.13.3</p></td>
+<td><p>3.5.1</p></td>
+<td><p>3.7.2</p></td>
+</tr>
+<tr class="row-even"><td><p>EmPY</p></td>
+<td><p>3.3.2</p></td>
+<td><p>3.3.2</p></td>
+<td><p>3.3.2</p></td>
+<td><p>3.3.2</p></td>
+<td><p>3.3.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gazebo</p></td>
+<td><p>9.0.0</p></td>
+<td><p>9.9.0</p></td>
+<td><p>N/A</p></td>
+<td><p>9.9.0*</p></td>
+<td><p>9.8.0*</p></td>
+</tr>
+<tr class="row-even"><td><p>Ogre</p></td>
+<td colspan="5"><p>1.10*</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenCV</p></td>
+<td><p>3.2.0</p></td>
+<td><p>4.0.1</p></td>
+<td><p>3.4.1*</p></td>
+<td><p>2.4.9</p></td>
+<td><p>3.2*</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenSSL</p></td>
+<td><p>1.1.0g</p></td>
+<td><p>1.0.2q</p></td>
+<td><p>1.0.2q</p></td>
+<td><p>1.0.2g</p></td>
+<td><p>1.1.0j</p></td>
+</tr>
+<tr class="row-odd"><td><p>Poco</p></td>
+<td><p>1.8.0</p></td>
+<td><p>1.9.0</p></td>
+<td><p>1.8.0*</p></td>
+<td><p>1.8.0*</p></td>
+<td><p>1.8.0*</p></td>
+</tr>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p>3.6.5</p></td>
+<td><p>3.7.2</p></td>
+<td><p>3.7.2</p></td>
+<td><p>3.5.1</p></td>
+<td><p>3.5.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qt</p></td>
+<td><p>5.9.5</p></td>
+<td><p>5.12.0</p></td>
+<td><p>5.10.0</p></td>
+<td><p>5.5.1</p></td>
+<td><p>5.7.1</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"></td>
+<td colspan="2"><p><strong>Linux only</strong></p></td>
+<td colspan="2"></td>
+</tr>
+<tr class="row-odd"><td><p>PCL</p></td>
+<td><p>1.8.1</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>1.7.2</p></td>
+<td><p>1.8.0</p></td>
+</tr>
+<tr class="row-even"><td colspan="6"><p><strong>RMW DDS Middleware Providers</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Connext DDS</p></td>
+<td colspan="4"><p>5.3.1</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Fast-RTPS</p></td>
+<td colspan="5"><p>1.7.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenSplice</p></td>
+<td colspan="5"><p>6.9.181127OSS</p></td>
+</tr>
+</tbody>
+</table>
+<p>&quot; * &quot; means that this is not the upstream version (available on the
+official Operating System repositories) but a package distributed by
+OSRF or the community (package built and distributed on custom
+repositories).</p>
+<p>&quot; ** &quot; Rolling distributions will see multiple version changes of
+these dependencies during their lifetime.</p>
+<p>&quot; [s] &quot; Compilation from source, the ROS buildfarm will not produce
+any binary packages for these platforms.</p>
+<p>This document only captures the version at the first release of a ROS
+distribution and will not be updated as the dependencies move forward.
+These versions are thus a low watermark.</p>
+<p>Package manager use for dependencies:</p>
+<ul class="simple">
+<li><p>Ubuntu, Debian: apt</p></li>
+<li><p>MacOS: Homebrew, pip</p></li>
+<li><p>Windows: Chocolatey, pip</p></li>
+</ul>
+<p>Build System Support:</p>
+<ul class="simple">
+<li><p>ament_cmake</p></li>
+<li><p>cmake</p></li>
+<li><p>setuptools</p></li>
+</ul>
+</section>
+<section id="new-features-in-this-ros-2-release">
+<h2>New features in this ROS 2 release<a class="headerlink" href="#new-features-in-this-ros-2-release" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Actions in C / C++ (<a class="reference external" href="https://github.com/ros2/examples/tree/af08e6f7ac50f7808dbe6165f1adfd8e6cd3a79c/rclcpp/minimal_action_server">server</a> / <a class="reference external" href="https://github.com/ros2/examples/tree/af08e6f7ac50f7808dbe6165f1adfd8e6cd3a79c/rclcpp/minimal_action_client">client</a> examples)</p></li>
+<li><p><a class="reference external" href="http://gazebosim.org/tutorials?tut=ros2_overview">gazebo_ros_pkgs</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros-perception/image_common/wiki/ROS2-Migration">image_transport</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros-planning/navigation2/blob/master/README.md">navigation2</a></p></li>
+<li><p><a class="reference external" href="https://index.ros.org/r/rosbag2/github-ros2-rosbag2/#crystal">rosbag2</a></p></li>
+<li><p><a class="reference internal" href="../Concepts/Intermediate/About-RQt.html"><span class="doc">rqt</span></a></p></li>
+<li><p>Improvement in memory management</p></li>
+<li><p>Introspection information about nodes</p></li>
+<li><p>Launch system improvements</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/ros2/launch/pull/123">Arguments</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/launch/issues/116">Nested launch files</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/launch/issues/105">Conditions</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/launch/issues/117">Pass params to Nodes</a></p></li>
+</ul>
+</li>
+<li><p>Laid the groundwork for <a class="reference external" href="https://github.com/ros2/rcl/pull/327">file-based logging and /rosout publishing</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rclpy/issues/186">Time and Duration API in Python</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rclpy/issues/202">Parameters work with Python nodes</a></p></li>
+</ul>
+</section>
+<section id="changes-since-the-bouncy-release">
+<h2>Changes since the Bouncy release<a class="headerlink" href="#changes-since-the-bouncy-release" title="Link to this heading"></a></h2>
+<p>Changes since the <a class="reference internal" href="Release-Bouncy-Bolson.html"><span class="doc">Bouncy Bolson</span></a> release:</p>
+<ul>
+<li><p>geometry2 - <code class="docutils literal notranslate"><span class="pre">tf2_ros::Buffer</span></code> API Change</p>
+<p><code class="docutils literal notranslate"><span class="pre">tf2_ros::Buffer</span></code> now uses <code class="docutils literal notranslate"><span class="pre">rclcpp::Time</span></code>, with the constructor requiring a <code class="docutils literal notranslate"><span class="pre">shared_ptr</span></code> to a <code class="docutils literal notranslate"><span class="pre">rclcpp::Clock</span></code> instance.
+See <a class="reference external" href="https://github.com/ros2/geometry2/pull/67">https://github.com/ros2/geometry2/pull/67</a> for details, with example usage:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tf2_ros/transform_listener.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
+<span class="p">...</span>
+<span class="cp"># Assuming you have a rclcpp::Node my_node</span>
+<span class="n">tf2_ros</span><span class="o">::</span><span class="n">Buffer</span><span class="w"> </span><span class="n">buffer</span><span class="p">(</span><span class="n">my_node</span><span class="p">.</span><span class="n">get_clock</span><span class="p">());</span>
+<span class="n">tf2_ros</span><span class="o">::</span><span class="n">TransformListener</span><span class="w"> </span><span class="nf">tf_listener</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span>
+</pre></div>
+</div>
+</li>
+<li><p>All <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rcutils</span></code> logging macros require semicolons.</p>
+<p>See <a class="reference external" href="https://github.com/ros2/rcutils/issues/113">https://github.com/ros2/rcutils/issues/113</a> for details.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rcutils_get_error_string_safe()</span></code> and <code class="docutils literal notranslate"><span class="pre">rcl_get_error_string_safe()</span></code> have been replaced with <code class="docutils literal notranslate"><span class="pre">rcutils_get_error_string().str</span></code> and <code class="docutils literal notranslate"><span class="pre">rcl_get_error_string().str</span></code>.</p>
+<p>See <a class="reference external" href="https://github.com/ros2/rcutils/pull/121">https://github.com/ros2/rcutils/pull/121</a> for details.</p>
+</li>
+<li><p>rmw - <code class="docutils literal notranslate"><span class="pre">rmw_init</span></code> API Change</p>
+<p>There are two new structs, the <code class="docutils literal notranslate"><span class="pre">rcl_context_t</span></code> and the <code class="docutils literal notranslate"><span class="pre">rcl_init_options_t</span></code>, which are used with <code class="docutils literal notranslate"><span class="pre">rmw_init</span></code>.
+The init options struct is used to pass options down to the middleware and is an input to <code class="docutils literal notranslate"><span class="pre">rmw_init</span></code>.
+The context is a handle which is an output of <code class="docutils literal notranslate"><span class="pre">rmw_init</span></code> function is used to identify which init-shutdown cycle each entity is associated with, where an “entity” is anything created like a node, guard condition, etc.</p>
+<p>This is listed here because maintainers of alternative rmw implementations will need to implement these new functions to have their rmw implementation work in Crystal.</p>
+<p>This is the function that had a signature change:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rmw/blob/b7234243588a70fce105ea20b073f5ef6c1b685c/rmw/include/rmw/init.h#L54-L82">rmw_init</a></p></li>
+</ul>
+<p>Additionally, there are these new functions which need to be implemented by each rmw implementation:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rmw/blob/b7234243588a70fce105ea20b073f5ef6c1b685c/rmw/include/rmw/init.h#L84-L109">rmw_shutdown</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rmw/blob/b7234243588a70fce105ea20b073f5ef6c1b685c/rmw/include/rmw/init_options.h#L62-L92">rmw_init_options_init</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rmw/blob/b7234243588a70fce105ea20b073f5ef6c1b685c/rmw/include/rmw/init_options.h#L94-L128">rmw_init_options_copy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rmw/blob/b7234243588a70fce105ea20b073f5ef6c1b685c/rmw/include/rmw/init_options.h#L130-L153">rmw_init_options_fini</a></p></li>
+</ul>
+<p>Here’s an example of what minimally needs to be changed in an rmw implementation to adhere to this API change:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rmw_fastrtps/pull/237/files">rmw_fastrtps pr</a></p></li>
+</ul>
+</li>
+<li><p>rcl - <code class="docutils literal notranslate"><span class="pre">rcl_init</span></code> API Change</p>
+<p>Like the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> change above, there’s two new structs in <code class="docutils literal notranslate"><span class="pre">rcl</span></code> called <code class="docutils literal notranslate"><span class="pre">rcl_context_t</span></code> and <code class="docutils literal notranslate"><span class="pre">rcl_init_options_t</span></code>.
+The init options are passed into <code class="docutils literal notranslate"><span class="pre">rcl_init</span></code> as an input and the context is passed in as an output.
+The context is used to associate all other rcl entities to a specific init-shutdown cycle, effectively making init and shutdown no longer global functions, or rather those functions no longer use an global state and instead encapsulate all state within the context type.</p>
+<p>Any maintainers of a client library implementation (that also uses <code class="docutils literal notranslate"><span class="pre">rcl</span></code> under the hood) will need to make changes to work with Crystal.</p>
+<p>These functions were removed:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rcl_get_global_arguments</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rcl_get_instance_id</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rcl_ok</span></code></p></li>
+</ul>
+<p>These functions had signature changes:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init.h#L30-L82">rcl_init</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init.h#L84-L111">rcl_shutdown</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/guard_condition.h#L54-L99">rcl_guard_condition_init</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/guard_condition.h#L101-L140">rcl_guard_condition_init_from_rmw</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/node.h#L100-L194">rcl_node_init</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/timer.h#L64-L159">rcl_timer_init</a></p></li>
+</ul>
+<p>These are the new functions and types:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/context.h#L36-L136">rcl_context_t</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/context.h#L138-L142">rcl_get_zero_initialized_context</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/context.h#L146-L171">rcl_context_fini</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/context.h#L175-L205">rcl_context_get_init_options</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/context.h#L207-L233">rcl_context_get_instance_id</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/context.h#L235-L255">rcl_context_is_valid</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init_options.h#L32-L37">rcl_init_options_t</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init_options.h#L39-L43">rcl_get_zero_initialized_init_options</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init_options.h#L45-L73">rcl_init_options_init</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init_options.h#L75-L105">rcl_init_options_copy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init_options.h#L107-L128">rcl_init_options_fini</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/init_options.h#L130-L153">rcl_init_options_get_rmw_init_options</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/node.h#L288-L299">rcl_node_is_valid_except_context</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/publisher.h#L378-L404">rcl_publisher_get_context</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rcl/blob/657d9e84c73e4268176efd163e96fda73c1a76d9/rcl/include/rcl/publisher.h#L428-L439">rcl_publisher_is_valid_except_context</a></p></li>
+</ul>
+<p>These new and changed functions will impact how you handle init and shutdown in your client library.
+For examples, look at the following <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rclpy</span></code> PR’s:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rclcpp/pull/587">rclcpp</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rclpy/pull/249">rclpy</a></p></li>
+</ul>
+<p>However, you may just continue to offer a single, global init and shutdown in your client library, and just store a single global context object.</p>
+</li>
+</ul>
+</section>
+<section id="known-issues">
+<h2>Known Issues<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A race condition in Fast-RTPS 1.7.0 may cause messages to drop under stress (<a class="reference external" href="https://github.com/ros2/rmw_fastrtps/issues/258">Issue</a>).</p></li>
+<li><p>Using the TRANSIENT_LOCAL QoS setting with rmw_fastrtps_cpp can crash applications with large messages (<a class="reference external" href="https://github.com/ros2/rmw_fastrtps/issues/257">Issue</a>).</p></li>
+<li><p>Cross-vendor communication between rmw_fastrtps_cpp and other implementations is not functioning on Windows (<a class="reference external" href="https://github.com/ros2/rmw_fastrtps/issues/246">Issue</a>).</p></li>
+<li><p>When using OpenSplice (version &lt; 6.9.190227) on macOS and Windows you might experience naming conflicts when when referencing field types with names from other packages if the same name also exist in the current package (<a class="reference external" href="https://github.com/ros2/rmw_opensplice/issues/259">Issue</a>).
+By updating to a newer OpenSplice version as well as at least the third patch release of Crystal the problem should be resolved.
+On Linux updating to the latest Debian packages will include the newest OpenSplice version.</p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Release-Dashing-Diademata.html" class="btn btn-neutral float-left" title="Dashing Diademata (dashing)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Release-Bouncy-Bolson.html" class="btn btn-neutral float-right" title="Bouncy Bolson (bouncy)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

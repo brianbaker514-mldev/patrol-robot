@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrating launch files into ROS 2 packages &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Launch/Launch-system.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Using substitutions" href="Using-Substitutions.html" />
+    <link rel="prev" title="Creating a launch file" href="Creating-Launch-Files.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="Launch-Main.html">Launch</a></li>
+      <li class="breadcrumb-item active">Integrating launch files into ROS 2 packages</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="integrating-launch-files-into-ros-2-packages">
+<h1>Integrating launch files into ROS 2 packages<a class="headerlink" href="#integrating-launch-files-into-ros-2-packages" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Add a launch file to a ROS 2 package</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#prerequisites" id="id1">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#background" id="id2">Background</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-a-package" id="id4">1 Create a package</a></p></li>
+<li><p><a class="reference internal" href="#creating-the-structure-to-hold-launch-files" id="id5">2 Creating the structure to hold launch files</a></p></li>
+<li><p><a class="reference internal" href="#writing-the-launch-file" id="id6">3 Writing the launch file</a></p></li>
+<li><p><a class="reference internal" href="#building-and-running-the-launch-file" id="id7">4 Building and running the launch file</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#documentation" id="id8">Documentation</a></p></li>
+</ul>
+</nav>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>You should have gone through the tutorial on how to <a class="reference internal" href="../../Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html"><span class="doc">create a ROS 2 package</span></a>.</p>
+<p>As always, don’t forget to source ROS 2 in <a class="reference internal" href="../../Beginner-CLI-Tools/Configuring-ROS2-Environment.html"><span class="doc">every new terminal you open</span></a>.</p>
+</section>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>In the <a class="reference internal" href="Creating-Launch-Files.html"><span class="doc">previous tutorial</span></a>, we saw how to write a standalone launch file.
+This tutorial will show how to add a launch file to an existing package, and the conventions typically used.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="create-a-package">
+<h3>1 Create a package<a class="headerlink" href="#create-a-package" title="Link to this heading"></a></h3>
+<p>Create a workspace for the package to live in:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>launch_ws/src
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>launch_ws/src
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>launch_ws/src
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>launch_ws/src
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>md<span class="w"> </span>launch_ws<span class="se">\s</span>rc
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>launch_ws<span class="se">\s</span>rc
+</pre></div>
+</div>
+</div></div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-UHl0aG9uIHBhY2thZ2U=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-UHl0aG9uIHBhY2thZ2U=" name="UHl0aG9uIHBhY2thZ2U=" role="tab" tabindex="0">Python package</button><button aria-controls="panel-1-QysrIHBhY2thZ2U=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-QysrIHBhY2thZ2U=" name="QysrIHBhY2thZ2U=" role="tab" tabindex="-1">C++ package</button></div><div aria-labelledby="tab-1-UHl0aG9uIHBhY2thZ2U=" class="sphinx-tabs-panel group-tab" id="panel-1-UHl0aG9uIHBhY2thZ2U=" name="UHl0aG9uIHBhY2thZ2U=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_python<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>py_launch_example
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-QysrIHBhY2thZ2U=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-QysrIHBhY2thZ2U=" name="QysrIHBhY2thZ2U=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_cmake<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>cpp_launch_example
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="creating-the-structure-to-hold-launch-files">
+<h3>2 Creating the structure to hold launch files<a class="headerlink" href="#creating-the-structure-to-hold-launch-files" title="Link to this heading"></a></h3>
+<p>By convention, all launch files for a package are stored in the <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory inside of the package.
+Make sure to create a <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory at the top-level of the package you created above.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-UHl0aG9uIHBhY2thZ2U=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-UHl0aG9uIHBhY2thZ2U=" name="UHl0aG9uIHBhY2thZ2U=" role="tab" tabindex="0">Python package</button><button aria-controls="panel-2-QysrIHBhY2thZ2U=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-QysrIHBhY2thZ2U=" name="QysrIHBhY2thZ2U=" role="tab" tabindex="-1">C++ package</button></div><div aria-labelledby="tab-2-UHl0aG9uIHBhY2thZ2U=" class="sphinx-tabs-panel group-tab" id="panel-2-UHl0aG9uIHBhY2thZ2U=" name="UHl0aG9uIHBhY2thZ2U=" role="tabpanel" tabindex="0"><p>For Python packages, the directory containing your package should look like this:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">src/</span>
+<span class="go">  py_launch_example/</span>
+<span class="go">    launch/</span>
+<span class="go">    package.xml</span>
+<span class="go">    py_launch_example/</span>
+<span class="go">    resource/</span>
+<span class="go">    setup.cfg</span>
+<span class="go">    setup.py</span>
+<span class="go">    test/</span>
+</pre></div>
+</div>
+<p>To enable colcon to locate and utilize our launch files, we need to inform Python’s setup tools of their presence.
+To achieve this, open the <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> file, add the necessary <code class="docutils literal notranslate"><span class="pre">import</span></code> statements at the top, and include the launch files into the <code class="docutils literal notranslate"><span class="pre">data_files</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">setup</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
+<span class="c1"># Other imports ...</span>
+
+<span class="n">package_name</span> <span class="o">=</span> <span class="s1">&#39;py_launch_example&#39;</span>
+
+<span class="n">setup</span><span class="p">(</span>
+    <span class="c1"># Other parameters ...</span>
+    <span class="n">data_files</span><span class="o">=</span><span class="p">[</span>
+        <span class="c1"># ... Other data files</span>
+        <span class="c1"># Include all launch files.</span>
+        <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;share&#39;</span><span class="p">,</span> <span class="n">package_name</span><span class="p">,</span> <span class="s1">&#39;launch&#39;</span><span class="p">),</span> <span class="n">glob</span><span class="p">(</span><span class="s1">&#39;launch/*&#39;</span><span class="p">))</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-QysrIHBhY2thZ2U=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-QysrIHBhY2thZ2U=" name="QysrIHBhY2thZ2U=" role="tabpanel" tabindex="0"><p>For C++ packages, we will only be adjusting the <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> file by adding:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># Install launch files.</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span>
+<span class="w">  </span><span class="s">launch</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="s">/</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>to the end of the file (but before <code class="docutils literal notranslate"><span class="pre">ament_package()</span></code>).</p>
+</div></div>
+</section>
+<section id="writing-the-launch-file">
+<h3>3 Writing the launch file<a class="headerlink" href="#writing-the-launch-file" title="Link to this heading"></a></h3>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-WE1MIGxhdW5jaCBmaWxl" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-WE1MIGxhdW5jaCBmaWxl" name="WE1MIGxhdW5jaCBmaWxl" role="tab" tabindex="0">XML launch file</button><button aria-controls="panel-3-WUFNTCBsYXVuY2ggZmlsZQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-WUFNTCBsYXVuY2ggZmlsZQ==" name="WUFNTCBsYXVuY2ggZmlsZQ==" role="tab" tabindex="-1">YAML launch file</button><button aria-controls="panel-3-UHl0aG9uIGxhdW5jaCBmaWxl" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-UHl0aG9uIGxhdW5jaCBmaWxl" name="UHl0aG9uIGxhdW5jaCBmaWxl" role="tab" tabindex="-1">Python launch file</button></div><div aria-labelledby="tab-3-WE1MIGxhdW5jaCBmaWxl" class="sphinx-tabs-panel group-tab" id="panel-3-WE1MIGxhdW5jaCBmaWxl" name="WE1MIGxhdW5jaCBmaWxl" role="tabpanel" tabindex="0"><p>Inside your <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory, create a new launch file called <code class="docutils literal notranslate"><span class="pre">my_script_launch.xml</span></code>.
+<code class="docutils literal notranslate"><span class="pre">_launch.xml</span></code> is recommended, but not required, as the file suffix for XML launch files.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="nt">&lt;launch&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;demo_nodes_cpp&quot;</span><span class="w"> </span><span class="na">exec=</span><span class="s">&quot;talker&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;talker&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/launch&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-WUFNTCBsYXVuY2ggZmlsZQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-WUFNTCBsYXVuY2ggZmlsZQ==" name="WUFNTCBsYXVuY2ggZmlsZQ==" role="tabpanel" tabindex="0"><p>Inside your <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory, create a new launch file called <code class="docutils literal notranslate"><span class="pre">my_script_launch.yaml</span></code>.
+<code class="docutils literal notranslate"><span class="pre">_launch.yaml</span></code> is recommended, but not required, as the file suffix for YAML launch files.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">%YAML</span><span class="w"> </span><span class="m">1.2</span>
+<span class="nn">---</span>
+<span class="nt">launch</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">node</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;demo_nodes_cpp&quot;</span>
+<span class="w">      </span><span class="nt">exec</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;talker&quot;</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;talker&quot;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-UHl0aG9uIGxhdW5jaCBmaWxl" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-UHl0aG9uIGxhdW5jaCBmaWxl" name="UHl0aG9uIGxhdW5jaCBmaWxl" role="tabpanel" tabindex="0"><p>Inside your <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory, create a new launch file called <code class="docutils literal notranslate"><span class="pre">my_script_launch.py</span></code>.
+<code class="docutils literal notranslate"><span class="pre">_launch.py</span></code> is recommended, but not required, as the file suffix for Python launch files.
+However, the launch file name needs to end with <code class="docutils literal notranslate"><span class="pre">launch.py</span></code> to be recognized and autocompleted by <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code>.</p>
+<p>Your launch file should define the <code class="docutils literal notranslate"><span class="pre">generate_launch_description()</span></code> function which returns a <code class="docutils literal notranslate"><span class="pre">launch.LaunchDescription()</span></code> to be used by the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code> verb.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">launch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">launch_ros.actions</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">launch</span><span class="o">.</span><span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">launch_ros</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;demo_nodes_cpp&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;talker&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;talker&#39;</span><span class="p">),</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="building-and-running-the-launch-file">
+<h3>4 Building and running the launch file<a class="headerlink" href="#building-and-running-the-launch-file" title="Link to this heading"></a></h3>
+<p>Go to the top-level of the workspace, and build it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build
+</pre></div>
+</div>
+<p>After the <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> has been successful and you’ve sourced the workspace, you should be able to run the launch file as follows:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-UHl0aG9uIHBhY2thZ2U=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-4-UHl0aG9uIHBhY2thZ2U=" name="UHl0aG9uIHBhY2thZ2U=" role="tab" tabindex="0">Python package</button><button aria-controls="panel-4-QysrIHBhY2thZ2U=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-4-QysrIHBhY2thZ2U=" name="QysrIHBhY2thZ2U=" role="tab" tabindex="-1">C++ package</button></div><div aria-labelledby="tab-4-UHl0aG9uIHBhY2thZ2U=" class="sphinx-tabs-panel group-tab" id="panel-4-UHl0aG9uIHBhY2thZ2U=" name="UHl0aG9uIHBhY2thZ2U=" role="tabpanel" tabindex="0"><div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-WE1MIGxhdW5jaCBmaWxl" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-5-WE1MIGxhdW5jaCBmaWxl" name="WE1MIGxhdW5jaCBmaWxl" role="tab" tabindex="0">XML launch file</button><button aria-controls="panel-5-WUFNTCBsYXVuY2ggZmlsZQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-5-WUFNTCBsYXVuY2ggZmlsZQ==" name="WUFNTCBsYXVuY2ggZmlsZQ==" role="tab" tabindex="-1">YAML launch file</button><button aria-controls="panel-5-UHl0aG9uIGxhdW5jaCBmaWxl" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-5-UHl0aG9uIGxhdW5jaCBmaWxl" name="UHl0aG9uIGxhdW5jaCBmaWxl" role="tab" tabindex="-1">Python launch file</button></div><div aria-labelledby="tab-5-WE1MIGxhdW5jaCBmaWxl" class="sphinx-tabs-panel group-tab" id="panel-5-WE1MIGxhdW5jaCBmaWxl" name="WE1MIGxhdW5jaCBmaWxl" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>py_launch_example<span class="w"> </span>my_script_launch.xml
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-WUFNTCBsYXVuY2ggZmlsZQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-WUFNTCBsYXVuY2ggZmlsZQ==" name="WUFNTCBsYXVuY2ggZmlsZQ==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>py_launch_example<span class="w"> </span>my_script_launch.yaml
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-UHl0aG9uIGxhdW5jaCBmaWxl" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-UHl0aG9uIGxhdW5jaCBmaWxl" name="UHl0aG9uIGxhdW5jaCBmaWxl" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>py_launch_example<span class="w"> </span>my_script_launch.py
+</pre></div>
+</div>
+</div></div>
+</div><div aria-labelledby="tab-4-QysrIHBhY2thZ2U=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-QysrIHBhY2thZ2U=" name="QysrIHBhY2thZ2U=" role="tabpanel" tabindex="0"><div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-WE1MIGxhdW5jaCBmaWxl" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-6-WE1MIGxhdW5jaCBmaWxl" name="WE1MIGxhdW5jaCBmaWxl" role="tab" tabindex="0">XML launch file</button><button aria-controls="panel-6-WUFNTCBsYXVuY2ggZmlsZQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-6-WUFNTCBsYXVuY2ggZmlsZQ==" name="WUFNTCBsYXVuY2ggZmlsZQ==" role="tab" tabindex="-1">YAML launch file</button><button aria-controls="panel-6-UHl0aG9uIGxhdW5jaCBmaWxl" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-6-UHl0aG9uIGxhdW5jaCBmaWxl" name="UHl0aG9uIGxhdW5jaCBmaWxl" role="tab" tabindex="-1">Python launch file</button></div><div aria-labelledby="tab-6-WE1MIGxhdW5jaCBmaWxl" class="sphinx-tabs-panel group-tab" id="panel-6-WE1MIGxhdW5jaCBmaWxl" name="WE1MIGxhdW5jaCBmaWxl" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>cpp_launch_example<span class="w"> </span>my_script_launch.xml
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-WUFNTCBsYXVuY2ggZmlsZQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-WUFNTCBsYXVuY2ggZmlsZQ==" name="WUFNTCBsYXVuY2ggZmlsZQ==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>cpp_launch_example<span class="w"> </span>my_script_launch.yaml
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-UHl0aG9uIGxhdW5jaCBmaWxl" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-UHl0aG9uIGxhdW5jaCBmaWxl" name="UHl0aG9uIGxhdW5jaCBmaWxl" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>cpp_launch_example<span class="w"> </span>my_script_launch.py
+</pre></div>
+</div>
+</div></div>
+</div></div>
+</section>
+</section>
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch/architecture.html">The launch documentation</a> provides more details on concepts that are also used in <code class="docutils literal notranslate"><span class="pre">launch_ros</span></code>.</p>
+<p>Additional documentation/examples of launch capabilities are forthcoming.
+See the source code (<a class="reference external" href="https://github.com/ros2/launch">https://github.com/ros2/launch</a> and <a class="reference external" href="https://github.com/ros2/launch_ros">https://github.com/ros2/launch_ros</a>) in the meantime.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Creating-Launch-Files.html" class="btn btn-neutral float-left" title="Creating a launch file" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Using-Substitutions.html" class="btn btn-neutral float-right" title="Using substitutions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

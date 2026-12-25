@@ -1,0 +1,295 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interfaces (topics, services, actions) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Concepts/Basic/Interfaces-Topics-Services-Actions.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Interfaces" href="About-Interfaces.html" />
+    <link rel="prev" title="Basic Concepts" href="../Basic.html" /> 
+<script src="../../_offline/cdn.jsdelivr.net_npm_mermaid_11.2.0_dist_mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad: true});</script>
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../Basic.html">Basic Concepts</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Interfaces (topics, services, actions)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Nodes.html">Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Discovery.html">Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Parameters.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Command-Line-Tools.html">Introspection with command line tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Client-Libraries.html">Client libraries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced Concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Concepts.html">Concepts</a></li>
+          <li class="breadcrumb-item"><a href="../Basic.html">Basic Concepts</a></li>
+      <li class="breadcrumb-item active">Interfaces (topics, services, actions)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="interfaces-topics-services-actions">
+<span id="id1"></span><h1>Interfaces (topics, services, actions)<a class="headerlink" href="#interfaces-topics-services-actions" title="Link to this heading"></a></h1>
+<p>Interfaces in ROS define how nodes exchange data.
+This article explains the different types of ROS interface and the differences between them.
+With this information, you’ll be able to select the right interfaces for your purposes.</p>
+<p><strong>Area: ROS-framework | Content-type: concept | Experience: beginner</strong></p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#summary" id="id2">Summary</a></p></li>
+<li><p><a class="reference internal" href="#topics" id="id3">Topics</a></p></li>
+<li><p><a class="reference internal" href="#topic-statistics" id="id4">Topic statistics</a></p></li>
+<li><p><a class="reference internal" href="#services" id="id5">Services</a></p></li>
+<li><p><a class="reference internal" href="#actions" id="id6">Actions</a></p></li>
+<li><p><a class="reference internal" href="#key-differences-between-ros-interfaces" id="id7">Key differences between ROS interfaces</a></p></li>
+</ul>
+</nav>
+<div class="toctree-wrapper compound">
+</div>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>ROS nodes typically communicate through the following three types of interfaces:</p>
+<ul class="simple">
+<li><p>Topics: For continuous data streams.</p></li>
+<li><p>Services: For synchronous request/response interactions (short tasks which happen immediately).</p></li>
+<li><p>Actions: For long-running tasks with feedback (tasks that may take some time to complete).</p></li>
+</ul>
+<p>For consistent communication, each interface uses definitions provided in <code class="docutils literal notranslate"><span class="pre">.msg</span></code>, <code class="docutils literal notranslate"><span class="pre">.srv</span></code>, or <code class="docutils literal notranslate"><span class="pre">.action</span></code> files.</p>
+<p><a class="reference internal" href="About-Nodes.html"><span class="doc">Learn more about nodes</span></a></p>
+</section>
+<section id="topics">
+<h2>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h2>
+<p>The topic interface is meant for continuous data streams, for example, streaming sensor data or the status of your robot.
+Topic definitions are stored in <code class="docutils literal notranslate"><span class="pre">.msg</span></code> files.
+Topics implement a publish/subscribe pattern.
+A node publishes data to a topic, and other nodes subscribe to receive that data.
+This interface type has the following main characteristics:</p>
+<ul class="simple">
+<li><p>Asynchronous, one-way communication</p></li>
+<li><p>Multiple publishers and subscribers can share the same topic</p></li>
+</ul>
+<pre  class="mermaid">
+        flowchart LR
+ P[Publisher node] --&gt;|Publishes messages| T[Topic]
+ T --&gt;|Delivers messages| S1[Subscriber node]
+ T --&gt;|Delivers messages| S2[Subscriber node]
+    </pre><p>Topic keys identify individual publishers on a topic so nodes and tools can distinguish where messages come from.
+Each topic key makes it easier to track data sources when several publishers share the same topic.</p>
+</section>
+<section id="topic-statistics">
+<h2>Topic statistics<a class="headerlink" href="#topic-statistics" title="Link to this heading"></a></h2>
+<p>Topic statistics are built-in measurements that help you understand how messages behave when a subscription receives them.
+When enabled, they automatically track two things:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Message age<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How old a message is when it arrives, based on its timestamp.</p>
+</dd>
+<dt class="field-even">Message period<span class="colon">:</span></dt>
+<dd class="field-even"><p>The time between incoming messages.</p>
+</dd>
+</dl>
+<p>For both message age and period, ROS calculates the average, minimum, maximum, standard deviation, and the number of samples, using a moving window that updates every time a new message arrives.
+These calculations run in constant time and memory using the dedicated utilities.
+When you enable topic statistics for a subscription, ROS publishes the collected data at regular intervals as a <code class="docutils literal notranslate"><span class="pre">MetricsMessage</span></code> on a statistics topic.
+This gives you a clear view of timing patterns, delays, and irregularities, making it easier to assess system performance or diagnose problems related to the message flow.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The default interval is 1 second.
+The default statistics topic is <code class="docutils literal notranslate"><span class="pre">/statistics</span></code>.</p>
+</div>
+<p><a class="reference internal" href="../../Tutorials/Advanced/Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html"><span class="doc">Learn how to enable topic statistics</span></a></p>
+</section>
+<section id="services">
+<h2>Services<a class="headerlink" href="#services" title="Link to this heading"></a></h2>
+<p>The service interface is meant for synchronous request/response interactions, for example, when you want to send a query requesting the configuration of a specific robot.
+Service definitions are stored in <code class="docutils literal notranslate"><span class="pre">.srv</span></code> files.
+Services implement a request/response pattern.
+A client sends a request, and a server replies with a response.
+This interface type has the following main characteristics:</p>
+<ul class="simple">
+<li><p>Synchronous communication</p></li>
+<li><p>Ideal for short-lived operations that require confirmation, or provide a result in response to a request</p></li>
+</ul>
+<pre  class="mermaid">
+        sequenceDiagram
+ participant Service client
+ participant Service server
+ Service client-&gt;&gt;Service server: Request
+ Service server--&gt;&gt;Service client: Response
+    </pre></section>
+<section id="actions">
+<h2>Actions<a class="headerlink" href="#actions" title="Link to this heading"></a></h2>
+<p>The action interface is meant for long-running tasks with feedback, for example, moving a robot to a specific position, or asking the robot to perform a complex motion.
+Action definitions are stored in <code class="docutils literal notranslate"><span class="pre">.action</span></code> files.
+Actions allow clients to send goals, receive feedback during the execution, cancel if needed, and return a result if available.
+This interface type has the following main characteristics:</p>
+<ul class="simple">
+<li><p>Asynchronous, with feedback and result</p></li>
+<li><p>Suitable for operations that take time</p></li>
+</ul>
+<pre  class="mermaid">
+        sequenceDiagram
+ participant c as Action client
+ participant s as Action server
+ c-&gt;&gt;s: Sends a goal
+ s--&gt;&gt;c: Provides feedback (periodic)
+ s--&gt;&gt;c: Sends a result
+    </pre></section>
+<section id="key-differences-between-ros-interfaces">
+<h2>Key differences between ROS interfaces<a class="headerlink" href="#key-differences-between-ros-interfaces" title="Link to this heading"></a></h2>
+<p>All three interfaces enable communication between nodes, but each serves a different purpose.
+The table below summarizes the differences between ROS interface types:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Pattern</p></th>
+<th class="head"><p>Direction</p></th>
+<th class="head"><p>Provided result</p></th>
+<th class="head"><p>Typical use case</p></th>
+<th class="head"><p>Cancellation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Topics</strong></p></td>
+<td><p>Publish/Subscribe</p></td>
+<td><p>One-way</p></td>
+<td><p>No</p></td>
+<td><p>Continuous data</p></td>
+<td><p>Not supported</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Services</strong></p></td>
+<td><p>Request/Response</p></td>
+<td><p>Two-way</p></td>
+<td><p>Yes</p></td>
+<td><p>Quick queries</p></td>
+<td><p>Not supported</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Actions</strong></p></td>
+<td><p>Goal/Feedback/Result</p></td>
+<td><p>Two-way with feedback</p></td>
+<td><p>Yes</p></td>
+<td><p>Long-running tasks</p></td>
+<td><p>Supported</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Basic.html" class="btn btn-neutral float-left" title="Basic Concepts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="About-Interfaces.html" class="btn btn-neutral float-right" title="Interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

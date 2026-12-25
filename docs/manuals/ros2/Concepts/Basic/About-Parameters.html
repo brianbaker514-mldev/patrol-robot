@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameters &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Concepts/Basic/About-Parameters.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Introspection with command line tools" href="About-Command-Line-Tools.html" />
+    <link rel="prev" title="Discovery" href="About-Discovery.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../Basic.html">Basic Concepts</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Interfaces-Topics-Services-Actions.html">Interfaces (topics, services, actions)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Nodes.html">Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Discovery.html">Discovery</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Command-Line-Tools.html">Introspection with command line tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Client-Libraries.html">Client libraries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced Concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Concepts.html">Concepts</a></li>
+          <li class="breadcrumb-item"><a href="../Basic.html">Basic Concepts</a></li>
+      <li class="breadcrumb-item active">Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="parameters">
+<h1>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="#parameters-background" id="id2">Parameters background</a></p>
+<ul>
+<li><p><a class="reference internal" href="#declaring-parameters" id="id3">Declaring parameters</a></p></li>
+<li><p><a class="reference internal" href="#parameter-types" id="id4">Parameter types</a></p></li>
+<li><p><a class="reference internal" href="#parameter-callbacks" id="id5">Parameter callbacks</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#interacting-with-parameters" id="id6">Interacting with parameters</a></p></li>
+<li><p><a class="reference internal" href="#setting-initial-parameter-values-when-running-a-node" id="id7">Setting initial parameter values when running a node</a></p></li>
+<li><p><a class="reference internal" href="#setting-initial-parameter-values-when-launching-nodes" id="id8">Setting initial parameter values when launching nodes</a></p></li>
+<li><p><a class="reference internal" href="#manipulating-parameter-values-at-runtime" id="id9">Manipulating parameter values at runtime</a></p></li>
+<li><p><a class="reference internal" href="#migrating-from-ros-1" id="id10">Migrating from ROS 1</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Parameters in ROS 2 are associated with individual nodes.
+Parameters are used to configure nodes at startup (and during runtime), without changing the code.
+The lifetime of a parameter is tied to the lifetime of the node (though the node could implement some sort of persistence to reload values after restart).</p>
+<p>Parameters are addressed by node name, node namespace, parameter name, and parameter namespace.
+Providing a parameter namespace is optional.</p>
+<p>Each parameter consists of a key, a value, and a descriptor.
+The key is a string and the value is one of the following types: <code class="docutils literal notranslate"><span class="pre">bool</span></code>, <code class="docutils literal notranslate"><span class="pre">int64</span></code>, <code class="docutils literal notranslate"><span class="pre">float64</span></code>, <code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">byte[]</span></code>, <code class="docutils literal notranslate"><span class="pre">bool[]</span></code>, <code class="docutils literal notranslate"><span class="pre">int64[]</span></code>, <code class="docutils literal notranslate"><span class="pre">float64[]</span></code> or <code class="docutils literal notranslate"><span class="pre">string[]</span></code>.
+By default all descriptors are empty, but can contain parameter descriptions, value ranges, type information, and additional constraints.</p>
+<p>For a hands-on tutorial with ROS parameters see <a class="reference internal" href="../../Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html"><span class="doc">Understanding parameters</span></a>.</p>
+</section>
+<section id="parameters-background">
+<h2>Parameters background<a class="headerlink" href="#parameters-background" title="Link to this heading"></a></h2>
+<section id="declaring-parameters">
+<h3>Declaring parameters<a class="headerlink" href="#declaring-parameters" title="Link to this heading"></a></h3>
+<p>By default, a node needs to <em>declare</em> all of the parameters that it will accept during its lifetime.
+This is so that the type and name of the parameters are well-defined at node startup time, which reduces the chances of misconfiguration later on.
+See <a class="reference internal" href="../../Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-CPP.html"><span class="doc">Using parameters in a class (C++)</span></a> or <a class="reference internal" href="../../Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html"><span class="doc">Using parameters in a class (Python)</span></a> for tutorials on declaring and using parameters from a node.</p>
+<p>For some types of nodes, not all of the parameters will be known ahead of time.
+In these cases, the node can be instantiated with <code class="docutils literal notranslate"><span class="pre">allow_undeclared_parameters</span></code> set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, which will allow parameters to be get and set on the node even if they haven’t been declared.</p>
+</section>
+<section id="parameter-types">
+<h3>Parameter types<a class="headerlink" href="#parameter-types" title="Link to this heading"></a></h3>
+<p>Each parameter on a ROS 2 node has one of the pre-defined parameter types as mentioned in the Overview.
+By default, attempts to change the type of a declared parameter at runtime will fail.
+This prevents common mistakes, such as putting a boolean value into an integer parameter.</p>
+<p>If a parameter needs to be multiple different types, and the code using the parameter can handle it, this default behavior can be changed.
+When the parameter is declared, it should be declared using a <code class="docutils literal notranslate"><span class="pre">ParameterDescriptor</span></code> with the <code class="docutils literal notranslate"><span class="pre">dynamic_typing</span></code> member variable set to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+</section>
+<section id="parameter-callbacks">
+<h3>Parameter callbacks<a class="headerlink" href="#parameter-callbacks" title="Link to this heading"></a></h3>
+<p>A ROS 2 node can register three different types of callbacks to be informed when changes are happening to parameters.
+All three of the callbacks are optional.</p>
+<p>The first is known as a “pre set parameter” callback, and can be set by calling <code class="docutils literal notranslate"><span class="pre">add_pre_set_parameters_callback</span></code> from the node API.
+This callback is passed a list of the <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> objects that are being changed, and returns nothing.
+When it is called, it can modify the <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> list to change, add, or remove entries.
+As an example, if <code class="docutils literal notranslate"><span class="pre">parameter2</span></code> should change anytime that <code class="docutils literal notranslate"><span class="pre">parameter1</span></code> changes, that can be implemented with this callback.</p>
+<p>The second is known as a “set parameter” callback, and can be set by calling <code class="docutils literal notranslate"><span class="pre">add_on_set_parameters_callback</span></code> from the node API.
+The callback is passed a list of immutable <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> objects, and returns an <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/msg/SetParametersResult</span></code>.
+The main purpose of this callback is to give the user the ability to inspect the upcoming change to the parameter and explicitly reject the change.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is important that “set parameter” callbacks have no side-effects.
+Since multiple “set parameter” callbacks can be chained, there is no way for an individual callback to know if a later callback will reject the update.
+If the individual callback were to make changes to the class it is in, for instance, it may get out-of-sync with the actual parameter.
+To get a callback <em>after</em> a parameter has been successfully changed, see the next type of callback below.</p>
+</div>
+<p>The third type of callback is known as an “post set parameter” callback, and can be set by calling <code class="docutils literal notranslate"><span class="pre">add_post_set_parameters_callback</span></code> from the node API.
+The callback is passed a list of immutable <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> objects, and returns nothing.
+The main purpose of this callback is to give the user the ability to react to changes from parameters that have successfully been accepted.</p>
+<p>The ROS 2 demos have an <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/demo_nodes_cpp/src/parameters/set_parameters_callback.cpp">example</a> of all of these callbacks in use.</p>
+</section>
+</section>
+<section id="interacting-with-parameters">
+<h2>Interacting with parameters<a class="headerlink" href="#interacting-with-parameters" title="Link to this heading"></a></h2>
+<p>ROS 2 nodes can perform parameter operations through node APIs as described in <a class="reference internal" href="../../Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-CPP.html"><span class="doc">Using parameters in a class (C++)</span></a> or <a class="reference internal" href="../../Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html"><span class="doc">Using parameters in a class (Python)</span></a>.
+External processes can perform parameter operations via parameter services that are created by default when a node is instantiated.
+The services that are created by default are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/node_name/describe_parameters</span></code>: Uses a service type of <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/srv/DescribeParameters</span></code>.
+Given a list of parameter names, returns a list of descriptors associated with the parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/node_name/get_parameter_types</span></code>: Uses a service type of <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/srv/GetParameterTypes</span></code>.
+Given a list of parameter names, returns a list of parameter types associated with the parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/node_name/get_parameters</span></code>: Uses a service type of <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/srv/GetParameters</span></code>.
+Given a list of parameter names, returns a list of parameter values associated with the parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/node_name/list_parameters</span></code>: Uses a service type of <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/srv/ListParameters</span></code>.
+Given an optional list of parameter prefixes, returns a list of the available parameters with that prefix.
+If the prefixes are empty, returns all parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/node_name/set_parameters</span></code>: Uses a service type of <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/srv/SetParameters</span></code>.
+Given a list of parameter names and values, attempts to set the parameters on the node.
+Returns a list of results from trying to set each parameter; some of them may have succeeded and some may have failed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/node_name/set_parameters_atomically</span></code>: Uses a service type of <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/srv/SetParametersAtomically</span></code>.
+Given a list of parameter names and values, attempts to set the parameters on the node.
+Returns a single result from trying to set all parameters, so if one failed, all of them failed.</p></li>
+</ul>
+</section>
+<section id="setting-initial-parameter-values-when-running-a-node">
+<h2>Setting initial parameter values when running a node<a class="headerlink" href="#setting-initial-parameter-values-when-running-a-node" title="Link to this heading"></a></h2>
+<p>Initial parameter values can be set when running the node either through individual command-line arguments, or through YAML files.
+See <a class="reference internal" href="../../How-To-Guides/Node-arguments.html#nodeargsparameters"><span class="std std-ref">Setting parameters directly from the command line</span></a> for examples on how to set initial parameter values.</p>
+</section>
+<section id="setting-initial-parameter-values-when-launching-nodes">
+<h2>Setting initial parameter values when launching nodes<a class="headerlink" href="#setting-initial-parameter-values-when-launching-nodes" title="Link to this heading"></a></h2>
+<p>Initial parameter values can also be set when running the node through the ROS 2 launch facility.
+See <a class="reference internal" href="../../Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.html"><span class="doc">this document</span></a> for information on how to specify parameters via launch.</p>
+</section>
+<section id="manipulating-parameter-values-at-runtime">
+<h2>Manipulating parameter values at runtime<a class="headerlink" href="#manipulating-parameter-values-at-runtime" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command is the general way to interact with parameters for nodes that are already running.
+<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> uses the parameter service API as described above to perform the various operations.
+See <a class="reference internal" href="../../How-To-Guides/Using-ros2-param.html"><span class="doc">this how-to guide</span></a> for details on how to use <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code>.</p>
+<p>In addition to the command-line interface, parameters can also be manipulated programmatically at runtime using the ROS 2 client libraries.
+All client libraries provide APIs to get, set, and react to parameter changes while a node is running.</p>
+<dl class="simple">
+<dt>Client library support includes:</dt><dd><ul class="simple">
+<li><p><strong>C++ (rclcpp)</strong>: see <a class="reference internal" href="../../Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-CPP.html"><span class="doc">Using parameters in a class (C++)</span></a> and <a class="reference internal" href="../../Tutorials/Intermediate/Monitoring-For-Parameter-Changes-CPP.html"><span class="doc">Monitoring for parameter changes (C++)</span></a>.</p></li>
+<li><p><strong>Python (rclpy)</strong>: see <a class="reference internal" href="../../Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html"><span class="doc">Using parameters in a class (Python)</span></a> and <a class="reference internal" href="../../Tutorials/Intermediate/Monitoring-For-Parameter-Changes-Python.html"><span class="doc">Monitoring for parameter changes (Python)</span></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="migrating-from-ros-1">
+<h2>Migrating from ROS 1<a class="headerlink" href="#migrating-from-ros-1" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="../../How-To-Guides/Migrating-from-ROS1/Migrating-Launch-Files.html"><span class="doc">Launch file migration guide</span></a> explains how to migrate <code class="docutils literal notranslate"><span class="pre">param</span></code> and <code class="docutils literal notranslate"><span class="pre">rosparam</span></code> launch tags from ROS 1 to ROS 2.</p>
+<p>The <a class="reference internal" href="../../How-To-Guides/Migrating-from-ROS1/Migrating-Parameters.html"><span class="doc">Migration guide</span></a> explains how to migrate parameter from ROS 1 to ROS 2.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="About-Discovery.html" class="btn btn-neutral float-left" title="Discovery" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="About-Command-Line-Tools.html" class="btn btn-neutral float-right" title="Introspection with command line tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

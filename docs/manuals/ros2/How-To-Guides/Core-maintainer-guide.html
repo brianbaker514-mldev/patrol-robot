@@ -1,0 +1,310 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROS 2 Core Maintainer Guide &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Core-maintainer-guide.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Building a custom deb package" href="Building-a-Custom-Deb-Package.html" />
+    <link rel="prev" title="Visualizing ROS 2 data with Foxglove Studio" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">ROS 2 Core Maintainer Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="ros-2-core-maintainer-guide">
+<h1>ROS 2 Core Maintainer Guide<a class="headerlink" href="#ros-2-core-maintainer-guide" title="Link to this heading"></a></h1>
+<p>Each package in the ROS 2 core has one or more maintainers that are responsible for the general health of the package.
+This guide gives some information about the responsibilities of a ROS 2 core package maintainer.</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#continuous-integration" id="id1">Continuous Integration</a></p>
+<ul>
+<li><p><a class="reference internal" href="#pr-builds-https-build-ros2-org-view-rpr" id="id2">PR builds (https://build.ros2.org/view/Rpr)</a></p></li>
+<li><p><a class="reference internal" href="#ci-builds-https-ci-ros2-org" id="id3">CI builds (https://ci.ros2.org)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#merging-pull-requests" id="id4">Merging pull requests</a></p></li>
+<li><p><a class="reference internal" href="#keeping-ci-green" id="id5">Keeping CI green</a></p></li>
+<li><p><a class="reference internal" href="#making-releases" id="id6">Making releases</a></p>
+<ul>
+<li><p><a class="reference internal" href="#source-release" id="id7">Source release</a></p></li>
+<li><p><a class="reference internal" href="#binary-release" id="id8">Binary release</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#backporting-to-released-distributions" id="id9">Backporting to released distributions</a></p></li>
+<li><p><a class="reference internal" href="#responding-to-issues" id="id10">Responding to issues</a></p></li>
+<li><p><a class="reference internal" href="#getting-help" id="id11">Getting help</a></p></li>
+</ul>
+</nav>
+<section id="continuous-integration">
+<h2>Continuous Integration<a class="headerlink" href="#continuous-integration" title="Link to this heading"></a></h2>
+<p>All incoming code to ROS 2 core repositories must be run through Continuous Integration.
+ROS 2 currently has two separate CI systems, and it is required that PRs pass both of them before merging.</p>
+<section id="pr-builds-https-build-ros2-org-view-rpr">
+<h3>PR builds (<a class="reference external" href="https://build.ros2.org/view/Rpr">https://build.ros2.org/view/Rpr</a>)<a class="headerlink" href="#pr-builds-https-build-ros2-org-view-rpr" title="Link to this heading"></a></h3>
+<p>ROS 2 PR (Pull Request) builds run automatically every time a pull request is opened.
+These builds run a build and test of this repository, and this repository only.
+This means that it does not build any dependencies, and it also does not build any repositories that depend upon packages in this repository.
+These builds are good for quick feedback to see if the change passes linters, unit tests, etc.
+There are two major problems with them:</p>
+<ul class="simple">
+<li><p>These builds do not work across multiple repositories (so won’t work for adding or changing an API, etc)</p></li>
+<li><p>These tests only run on Linux (they won’t run on macOS or Windows)</p></li>
+</ul>
+<p>To address these two problems, there is also the CI builds.</p>
+</section>
+<section id="ci-builds-https-ci-ros2-org">
+<h3>CI builds (<a class="reference external" href="https://ci.ros2.org">https://ci.ros2.org</a>)<a class="headerlink" href="#ci-builds-https-ci-ros2-org" title="Link to this heading"></a></h3>
+<p>CI builds do not run automatically when a pull request is opened.
+One of the maintainers of the repository must manually request that a CI build is done by going to <a class="reference external" href="https://ci.ros2.org/job/ci_launcher/">https://ci.ros2.org/job/ci_launcher/</a> .</p>
+<p>By default, running a job in this way will build and run tests for all packages (&gt; 300 currently) on all platforms (Linux, macOS, and Windows).
+As a full run can take many hours and tie up the CI machines, it is recommended that all runs here restrict the number of packages that are built and tested.
+This can be accomplished by using the colcon arguments <code class="docutils literal notranslate"><span class="pre">--packages-up-to</span></code>, <code class="docutils literal notranslate"><span class="pre">--packages-select</span></code>, <code class="docutils literal notranslate"><span class="pre">--packages-above-and-dependencies</span></code>, <code class="docutils literal notranslate"><span class="pre">--packages-above</span></code>, amongst others.
+See the <a class="reference external" href="https://colcon.readthedocs.io/en/released/user/how-to.html#build-only-a-single-package-or-selected-packages">colcon documentation</a> for more examples on the flags that can be used.
+Further documentation on how to use the CI machinery is available at <a class="reference external" href="https://github.com/ros2/ci/blob/master/CI_BUILDERS.md">https://github.com/ros2/ci/blob/master/CI_BUILDERS.md</a>.</p>
+</section>
+</section>
+<section id="merging-pull-requests">
+<h2>Merging pull requests<a class="headerlink" href="#merging-pull-requests" title="Link to this heading"></a></h2>
+<p>A pull request can be merged if all of the following are true:</p>
+<ul class="simple">
+<li><p>The DCO bot reports a passing result</p></li>
+<li><p>The PR build reports a passing result</p></li>
+<li><p>The CI build reports a passing result on all platforms</p></li>
+<li><p>The PR has been reviewed and approved by at least one maintainer</p></li>
+</ul>
+<p>For more information about what happens when a PR is reviewed, see <a class="reference internal" href="../The-ROS2-Project/Contributing/Contributing-to-code/Reviewing-a-PR.html"><span class="doc">Reviewing a pull request (PR) — how-to</span></a>.</p>
+<p>After a PR is merged, it will automatically get built with the next <a class="reference external" href="https://ci.ros2.org/view/nightly">nightlies</a>.
+It is highly recommended to check the nightlies after merging pull requests to ensure no regressions have occurred.</p>
+</section>
+<section id="keeping-ci-green">
+<h2>Keeping CI green<a class="headerlink" href="#keeping-ci-green" title="Link to this heading"></a></h2>
+<p>The nightly jobs that run tests are typically much more comprehensive than what is done for individual pull requests.
+For this reason, there can be regressions that occur in the nightlies that were not seen in the CI jobs.
+It is a maintainer’s responsibility to check for regressions in their packages at the following locations:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://ci.ros2.org/view/nightly">https://ci.ros2.org/view/nightly</a></p></li>
+<li><p><a class="reference external" href="https://ci.ros2.org/view/packaging">https://ci.ros2.org/view/packaging</a></p></li>
+<li><p><a class="reference external" href="https://build.ros2.org/view/Rci">https://build.ros2.org/view/Rci</a></p></li>
+<li><p><a class="reference external" href="https://build.ros2.org/view/Rdev">https://build.ros2.org/view/Rdev</a></p></li>
+</ul>
+<p>For any problems that are found, new issues and/or pull requests on the relevant repositories should be opened.</p>
+</section>
+<section id="making-releases">
+<h2>Making releases<a class="headerlink" href="#making-releases" title="Link to this heading"></a></h2>
+<p>In order to get new features and bugfixes out to end users, the maintainers must periodically do a release of the repository (a release may also be requested on-demand from other maintainers).</p>
+<p>As outlined in the <a class="reference internal" href="../The-ROS2-Project/Contributing/Developer-Guide.html#semver"><span class="std std-ref">developer guide</span></a>, ROS 2 packages follow semver for version numbers.</p>
+<p>A release, in ROS terms, consists of two distinct steps: making a source release, and then making a binary release.</p>
+<section id="source-release">
+<h3>Source release<a class="headerlink" href="#source-release" title="Link to this heading"></a></h3>
+<p>A source release creates a changelog and a tag in the relevant repository.</p>
+<p>The process starts by generating or updating CHANGELOG.rst files with the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>catkin_generate_changelog
+</pre></div>
+</div>
+<p>If one or more packages in the repository don’t have contain CHANGELOG.rst, add the <code class="docutils literal notranslate"><span class="pre">--all</span></code> option to populate all of the previous commits for each package.
+The <code class="docutils literal notranslate"><span class="pre">catkin_generate_changelog</span></code> command will simply populate the files with the commit logs from the repository.
+Since those commit logs aren’t always appropriate for a changelog, it is recommended to edit CHANGELOG.rst and edit it to make it more readable.
+Once editing is done, it is important to commit the updated CHANGELOG.rst file to the repository.</p>
+<p>The next step is to bump the version in the package.xml and the changelog files with the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>catkin_prepare_release
+</pre></div>
+</div>
+<p>This command will find all of the packages in the repository, check that the changelogs exist, check that there are no uncommitted local changes, increment the version in the package.xml files, and commit/tag the changes with a bloom-compatible tag.
+Using this command is the best way to ensure the release versions are consistent and compatible with bloom.
+By default, <code class="docutils literal notranslate"><span class="pre">catkin_prepare_release</span></code> will bump the patch version of the packages, e.g. 0.1.1 -&gt; 0.1.2 .
+However, it can also bump the minor or major number, or even have an exact version set.
+See the help output from <code class="docutils literal notranslate"><span class="pre">catkin_prepare_release</span></code> for more information.</p>
+<p>Assuming the above was successful, a source release has been made.</p>
+</section>
+<section id="binary-release">
+<h3>Binary release<a class="headerlink" href="#binary-release" title="Link to this heading"></a></h3>
+<p>The next step is to use the <code class="docutils literal notranslate"><span class="pre">bloom-release</span></code> command to create a binary release.
+For full instructions on how to use bloom, please see <a class="reference external" href="http://wiki.ros.org/bloom">http://wiki.ros.org/bloom</a>.
+To do a binary release of a repository, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>bloom-release<span class="w"> </span>--track<span class="w"> </span>&lt;rosdistro&gt;<span class="w"> </span>--rosdistro<span class="w"> </span>&lt;rosdistro&gt;<span class="w"> </span>&lt;repository_name&gt;
+</pre></div>
+</div>
+<p>For instance, to release the <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> repository to the Jazzy distribution, the command would be:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>bloom-release<span class="w"> </span>--track<span class="w"> </span>jazzy<span class="w"> </span>--rosdistro<span class="w"> </span>jazzy<span class="w"> </span>rclcpp
+</pre></div>
+</div>
+<p>This command will fetch the release repository, make the necessary changes to make the release, push the changes to the release repository, and finally open a pull request to <a class="reference external" href="https://github.com/ros/rosdistro">https://github.com/ros/rosdistro</a> .</p>
+</section>
+</section>
+<section id="backporting-to-released-distributions">
+<h2>Backporting to released distributions<a class="headerlink" href="#backporting-to-released-distributions" title="Link to this heading"></a></h2>
+<p>All incoming changes should first land on the development branch.
+Once a change has been merged onto the development branch, it can be considered for backporting to released distributions.
+However, any backported code must not break <a class="reference external" href="https://en.wikipedia.org/wiki/API">API</a> or <a class="reference external" href="https://en.wikipedia.org/wiki/Application_binary_interface">ABI</a> in a released distribution.
+If a change can be backported without breaking API or ABI, then a new pull request targeting the appropriate branch should be created.
+The new pull request should be added to the appropriate distributions project board at <a class="reference external" href="https://github.com/orgs/ros2/projects">https://github.com/orgs/ros2/projects</a>.
+The new pull request should have all of the steps run as before, but making sure to target the distribution in question for CI, etc.</p>
+</section>
+<section id="responding-to-issues">
+<h2>Responding to issues<a class="headerlink" href="#responding-to-issues" title="Link to this heading"></a></h2>
+<p>Package maintainers should also look at incoming issues on the repository and triage the problems that users are having.</p>
+<p>For issues that look like questions, the issue should be closed and the user redirected to <a class="reference external" href="https://robotics.stackexchange.com/">Robotics Stack Exchange</a> .</p>
+<p>If an issue looks like a problem, but is not relevant to this particular repository, it should be moved to the appropriate repository with the GitHub “Transfer issue” button.</p>
+<p>If the reporter has not provided enough information to determine the cause of the problem, more information should be requested from the reporter.</p>
+<p>If this is a new feature, tag the issue with “help-wanted”.</p>
+<p>Any remaining issues should be reproduced, and determined if they are truly a bug.
+If it is a bug, fixes are highly appreciated.</p>
+</section>
+<section id="getting-help">
+<h2>Getting help<a class="headerlink" href="#getting-help" title="Link to this heading"></a></h2>
+<p>While doing maintenance on a package, questions about general procedures or individual issues may come up.</p>
+<p>For general questions, please follow the <a class="reference internal" href="../The-ROS2-Project/Contributing.html"><span class="doc">contributing guidelines</span></a>.</p>
+<p>For questions on individual issues, please tag the ROS 2 GitHub team (&#64;ros/team), and someone on the team will take a look.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html" class="btn btn-neutral float-left" title="Visualizing ROS 2 data with Foxglove Studio" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Building-a-Custom-Deb-Package.html" class="btn btn-neutral float-right" title="Building a custom deb package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizing ROS 2 data with Foxglove Studio &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Visualizing-ROS-2-Data-With-Foxglove-Studio.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ROS 2 Core Maintainer Guide" href="Core-maintainer-guide.html" />
+    <link rel="prev" title="Running ROS 2 nodes in Docker [community-contributed]" href="Run-2-nodes-in-single-or-separate-docker-containers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">Visualizing ROS 2 data with Foxglove Studio</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="visualizing-ros-2-data-with-foxglove-studio">
+<h1>Visualizing ROS 2 data with Foxglove Studio<a class="headerlink" href="#visualizing-ros-2-data-with-foxglove-studio" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://foxglove.dev/studio">Foxglove Studio</a> is an open source visualization and debugging tool for your robotics data.</p>
+<p>It is available in a variety of ways to make development as convenient as possible – it can be run as a standalone desktop app, accessed via your browser, or even self-hosted on your own domain.</p>
+<p>View the source code on <a class="reference external" href="https://www.github.com/foxglove/studio">GitHub</a>.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<p>To use the web app, simply open Google Chrome and navigate to <a class="reference external" href="https://studio.foxglove.dev">studio.foxglove.dev</a>.</p>
+<p>To use the desktop app for Linux, macOS, or Windows, download it directly from the <a class="reference external" href="https://foxglove.dev/download">Foxglove Studio website</a>.</p>
+</section>
+<section id="connect-to-a-data-source">
+<h2>Connect to a data source<a class="headerlink" href="#connect-to-a-data-source" title="Link to this heading"></a></h2>
+<p>On opening Foxglove Studio, you will see a dialog with a list of <a class="reference external" href="https://foxglove.dev/docs/studio/connection/data-sources">all possible data sources</a>.</p>
+<p>To connect to your ROS 2 stack, click “Open connection”, select the “Rosbridge (ROS 1 &amp; 2)” tab, and configure your “WebSocket URL”.</p>
+<p>You could also drag-and-drop any local ROS 2 <code class="docutils literal notranslate"><span class="pre">.db3</span></code> files directly into the application to load them for playback.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In order to <a class="reference external" href="https://github.com/ros2/rosbag2/issues/782">load custom message definitions in your ROS 2 files</a>, try converting them to the <a class="reference external" href="https://mcap.dev">MCAP file format</a>.</p>
+</div>
+<p>Check out the <a class="reference external" href="https://foxglove.dev/docs/studio/connection/native">Foxglove Studio docs</a> for more detailed instructions.</p>
+</section>
+<section id="building-layouts-with-panels">
+<h2>Building layouts with panels<a class="headerlink" href="#building-layouts-with-panels" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://foxglove.dev/docs/studio/panels/introduction">Panels</a> are modular visualization interfaces that can be configured and arranged into Studio <a class="reference external" href="https://foxglove.dev/docs/studio/layouts">layouts</a>.
+You can also save your layouts for future use, for your own personal reference or with your larger robotics team.</p>
+<p>Find the full list of available panels in the sidebar’s “Add panel” tab.</p>
+<p>We’ve highlighted some particularly useful ones below:</p>
+<section id="d-display-visualization-markers-in-a-3d-scene">
+<h3>1 3D: Display visualization markers in a 3D scene<a class="headerlink" href="#d-display-visualization-markers-in-a-3d-scene" title="Link to this heading"></a></h3>
+<p>Publish marker messages to add primitive shapes (arrows, spheres, etc.) and more complex visualizations (occupancy grids, point clouds, etc.) to your 3D panel’s scene.</p>
+<p>Choose the topics you want to display via the topic picker on the left, and configure each topic’s visualization settings in the “Edit topic settings” menu.</p>
+<a class="reference internal image-reference" href="../_images/3d.png"><img alt="Foxglove Studio's 3D panel" src="../_images/3d.png" style="width: 500px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/3d">docs</a> for a full list of <a class="reference external" href="https://foxglove.dev/docs/studio/panels/3d#supported-messages">supported message types</a> and some useful <a class="reference external" href="https://foxglove.dev/docs/studio/panels/3d#user-interactions">user interactions</a>.</p>
+</section>
+<section id="diagnostics-filter-and-sort-diagnostics-messages">
+<h3>2 Diagnostics: Filter and sort diagnostics messages<a class="headerlink" href="#diagnostics-filter-and-sort-diagnostics-messages" title="Link to this heading"></a></h3>
+<p>Display the status of seen nodes (i.e. stale, error, warn, or OK) from topics with a <code class="docutils literal notranslate"><span class="pre">diagnostic_msgs/msg/DiagnosticArray</span></code> datatype in a running feed, and display the diagnostics data for a given <code class="docutils literal notranslate"><span class="pre">diagnostic_name/hardware_id</span></code>.</p>
+<a class="reference internal image-reference" href="../_images/diagnostics.png"><img alt="Foxglove Studio's Diagnostics panel" src="../_images/diagnostics.png" style="width: 500px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/diagnostics">docs</a> for more details.</p>
+</section>
+<section id="image-view-camera-feed-images">
+<h3>3 Image: View camera feed images<a class="headerlink" href="#image-view-camera-feed-images" title="Link to this heading"></a></h3>
+<p>Select a <code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/Image</span></code> or <code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/CompressedImage</span></code> topic to display.</p>
+<a class="reference internal image-reference" href="../_images/image.png"><img alt="Foxglove Studio's Image panel" src="../_images/image.png" style="width: 500px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/image">docs</a> for more details.</p>
+</section>
+<section id="log-view-log-messages">
+<h3>4 Log: View log messages<a class="headerlink" href="#log-view-log-messages" title="Link to this heading"></a></h3>
+<p>To view <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/msg/Log</span></code> messages live, use the desktop app to <a class="reference external" href="https://foxglove.dev/docs/studio/connection/native">connect</a> to your running ROS stack.
+To view <code class="docutils literal notranslate"><span class="pre">rcl_interfaces/msg/Log</span></code> messages from a pre-recorded data file, you can drag-and-drop your file into either the <a class="reference external" href="https://studio.foxglove.dev">web</a> or desktop app.</p>
+<p>Next, add a <a class="reference external" href="https://foxglove.dev/docs/studio/panels/log">Log</a> panel to your layout.
+If you’ve connected to your ROS stack correctly, you should now see a list of your log messages, with the ability to filter them by node name or severity level.</p>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/log">docs</a> for more details.</p>
+</section>
+<section id="plot-plot-arbitrary-values-over-time">
+<h3>5 Plot: Plot arbitrary values over time<a class="headerlink" href="#plot-plot-arbitrary-values-over-time" title="Link to this heading"></a></h3>
+<p>Plot arbitrary values from your topics’ message paths over playback time.</p>
+<p>Specify the topic values you want to plot along the y-axis.
+For the x-axis, choose between plotting the y-axis value’s timestamp, element index, or another custom topic message path.</p>
+<a class="reference internal image-reference" href="../_images/plot.png"><img alt="Foxglove Studio's Plot panel" src="../_images/plot.png" style="width: 500px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/plot">docs</a> for more details.</p>
+</section>
+<section id="raw-messages-view-incoming-topic-messages">
+<h3>6 Raw Messages: View incoming topic messages<a class="headerlink" href="#raw-messages-view-incoming-topic-messages" title="Link to this heading"></a></h3>
+<p>Display incoming topic data in an easy-to-read collapsible JSON tree format.</p>
+<a class="reference internal image-reference" href="../_images/raw-messages.png"><img alt="Foxglove Studio's Raw Messages panel" src="../_images/raw-messages.png" style="width: 500px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/raw-messages">docs</a> for more details.</p>
+</section>
+<section id="teleop-teleoperate-your-robot">
+<h3>7 Teleop: Teleoperate your robot<a class="headerlink" href="#teleop-teleoperate-your-robot" title="Link to this heading"></a></h3>
+<p>Teleoperate your physical robot by publishing <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/Twist</span></code> messages on a given topic back to your live ROS stack.</p>
+<a class="reference internal image-reference" href="../_images/teleop.png"><img alt="Foxglove Studio's URDF Viewer panel" src="../_images/teleop.png" style="width: 300px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/teleop">docs</a> for more details.</p>
+</section>
+<section id="urdf-viewer-view-and-manipulate-your-urdf-model">
+<h3>8 URDF Viewer: View and manipulate your URDF model<a class="headerlink" href="#urdf-viewer-view-and-manipulate-your-urdf-model" title="Link to this heading"></a></h3>
+<p>To visualize and control your robot model in Foxglove Studio, open the web or desktop application and add a <a class="reference external" href="https://foxglove.dev/docs/studio/panels/urdf-viewer">URDF Viewer</a> panel to your layout.
+Then, drag and drop your URDF file into that panel to visualize your robot model.</p>
+<a class="reference internal image-reference" href="../_images/urdf.png"><img alt="Foxglove Studio's URDF Viewer panel" src="../_images/urdf.png" style="width: 300px;" />
+</a>
+<p>Select any topic publishing a <code class="docutils literal notranslate"><span class="pre">JointState</span></code> message to update the visualization based on the published joint states (defaults to <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>).</p>
+<p>Toggle to “Manual joint control” to set joint positions using the provided controls.</p>
+<a class="reference internal image-reference" href="../_images/urdf-joints.png"><img alt="Foxglove Studio's URDF Viewer panel with editable joint positions" src="../_images/urdf-joints.png" style="width: 500px;" />
+</a>
+<p>Reference the <a class="reference external" href="https://foxglove.dev/docs/studio/panels/urdf-viewer">docs</a> for more details.</p>
+</section>
+</section>
+<section id="other-basic-actions">
+<h2>Other basic actions<a class="headerlink" href="#other-basic-actions" title="Link to this heading"></a></h2>
+<section id="view-your-ros-graph">
+<h3>1 View your ROS graph<a class="headerlink" href="#view-your-ros-graph" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://foxglove.dev/download">Using the desktop app</a>, <a class="reference external" href="https://foxglove.dev/docs/studio/connection/native">connect</a> to your running ROS stack.
+Next, add a <a class="reference external" href="https://foxglove.dev/docs/studio/panels/topic-graph">Topic Graph</a> panel to your layout.
+If you’ve connected to your ROS stack correctly, you should now see a computational graph of your ROS nodes, topics, and services in that panel.
+Use the controls on the right side of the panel to select which topics to display or to toggle services.</p>
+</section>
+<section id="view-and-edit-your-ros-params">
+<h3>2 View and edit your ROS params<a class="headerlink" href="#view-and-edit-your-ros-params" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://foxglove.dev/download">Using the desktop app</a>, <a class="reference external" href="https://foxglove.dev/docs/studio/connection/native">connect</a> to your running ROS stack.
+Next, add a <a class="reference external" href="https://foxglove.dev/docs/studio/panels/parameters">Parameters</a> panel to your layout.
+If you’ve connected to your ROS stack correctly, you should now see a live view of your current <code class="docutils literal notranslate"><span class="pre">rosparams</span></code>.
+You can edit these parameter values to publish <code class="docutils literal notranslate"><span class="pre">rosparam</span></code> updates back to your ROS stack.</p>
+</section>
+<section id="publish-messages-back-to-your-live-ros-stack">
+<h3>3 Publish messages back to your live ROS stack<a class="headerlink" href="#publish-messages-back-to-your-live-ros-stack" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://foxglove.dev/download">Using the desktop app</a>, <a class="reference external" href="https://foxglove.dev/docs/studio/connection/native">connect</a> to your running ROS stack.
+Next, add a <a class="reference external" href="https://foxglove.dev/docs/studio/panels/publish">Publish</a> panel to your layout.</p>
+<p>Specify the topic you want to publish on to infer its datatype and populate the text field with a JSON message template.</p>
+<p>Selecting a datatype in the dropdown of common ROS datatypes will also populate the text field with a JSON message template.</p>
+<p>Edit the template to customize your message before hitting “Publish”.</p>
+<a class="reference internal image-reference" href="../_images/publish.png"><img alt="Foxglove Studio's Publish panel" src="../_images/publish.png" style="width: 300px;" />
+</a>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Run-2-nodes-in-single-or-separate-docker-containers.html" class="btn btn-neutral float-left" title="Running ROS 2 nodes in Docker [community-contributed]" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Core-maintainer-guide.html" class="btn btn-neutral float-right" title="ROS 2 Core Maintainer Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

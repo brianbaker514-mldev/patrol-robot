@@ -1,0 +1,691 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploying on IBM Cloud Kubernetes [community-contributed] &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Miscellaneous/Deploying-ROS-2-on-IBM-Cloud.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using Eclipse Oxygen with rviz2 [community-contributed]" href="Eclipse-Oxygen-with-ROS-2-and-rviz2.html" />
+    <link rel="prev" title="Miscellaneous" href="../Miscellaneous.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Deploying on IBM Cloud Kubernetes [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Eclipse-Oxygen-with-ROS-2-and-rviz2.html">Using Eclipse Oxygen with <code class="docutils literal notranslate"><span class="pre">rviz2</span></code> [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Building-Realtime-rt_preempt-kernel-for-ROS-2.html">Building a real-time Linux kernel [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Building-ROS2-Package-with-eclipse-2021-06.html">Building a package with Eclipse 2021-06</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Miscellaneous.html">Miscellaneous</a></li>
+      <li class="breadcrumb-item active">Deploying on IBM Cloud Kubernetes [community-contributed]</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="deploying-on-ibm-cloud-kubernetes-community-contributed">
+<h1>Deploying on IBM Cloud Kubernetes [community-contributed]<a class="headerlink" href="#deploying-on-ibm-cloud-kubernetes-community-contributed" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#about" id="id1">About</a></p></li>
+<li><p><a class="reference internal" href="#ros-2-on-ibm-cloud" id="id2">ROS 2 on IBM Cloud</a></p></li>
+<li><p><a class="reference internal" href="#step-1-setting-up-your-system" id="id3">Step 1: Setting up your system</a></p>
+<ul>
+<li><p><a class="reference internal" href="#a-docker-files" id="id4">a) Docker files?</a></p></li>
+<li><p><a class="reference internal" href="#b-ros-2-image" id="id5">b) ROS 2 Image</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#step-2-running-the-image-on-ibm-cloud" id="id6">Step 2: Running the image on IBM Cloud</a></p></li>
+<li><p><a class="reference internal" href="#step-3-using-custom-ros-2-packages" id="id7">Step 3: Using Custom ROS 2 Packages</a></p>
+<ul>
+<li><p><a class="reference internal" href="#extra-deleting-docker-images" id="id8">Extra: Deleting Docker Images</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#step-4-kubernetes" id="id9">Step 4: Kubernetes</a></p>
+<ul>
+<li><p><a class="reference internal" href="#a-creating-the-cluster" id="id10">a) Creating the Cluster</a></p></li>
+<li><p><a class="reference internal" href="#b-deploying-your-docker-image-finally" id="id11">b) Deploying your Docker Image <em>Finally!</em></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#step-5-using-cli-for-your-docker-image" id="id12">Step 5: Using CLI for your Docker Image</a></p></li>
+<li><p><a class="reference internal" href="#final-remarks" id="id13">Final Remarks</a></p></li>
+</ul>
+</nav>
+<section id="about">
+<h2>About<a class="headerlink" href="#about" title="Link to this heading"></a></h2>
+<p>This article describes how to get ROS 2 running on IBM Cloud using Docker files.
+It first gives a brief overview of docker images and how they work locally and then explores IBM Cloud and how the user can deploy their containers on it.
+Afterwards, a short description of how the user can use their own custom packages for ROS 2 from github on IBM Cloud is provided.
+A walkthrough of how to create a cluster and utilize Kubernetes on IBM Cloud is provided and finally the Docker image is deployed on the cluster.
+Originally published <a class="reference external" href="https://github.com/mm-nasr/ros2_ibmcloud">here</a> and <a class="reference external" href="https://medium.com/&#64;mahmoud-nasr/running-ros2-on-ibm-cloud-1b1284cbd487">here</a>.</p>
+</section>
+<section id="ros-2-on-ibm-cloud">
+<h2>ROS 2 on IBM Cloud<a class="headerlink" href="#ros-2-on-ibm-cloud" title="Link to this heading"></a></h2>
+<p>In this tutorial, we show how you can easily integrate and run ROS 2 on
+IBM Cloud with your custom packages.</p>
+<p>ROS 2 is the new generation of ROS which gives more control over multi-robot formations.
+With the advancements of cloud computing, cloud robotics are becoming more important in today’s age.
+In this tutorial, we will go through a short introduction on running ROS 2 on IBM Cloud.
+By the end of the tutorial, you will be able to create your own packages in
+ROS 2 and deploy them to the cloud using docker files.</p>
+<p>The following instructions assume you’re using Linux and have been
+tested with Ubuntu 18.04 (Bionic Beaver).</p>
+</section>
+<section id="step-1-setting-up-your-system">
+<h2>Step 1: Setting up your system<a class="headerlink" href="#step-1-setting-up-your-system" title="Link to this heading"></a></h2>
+<p>Before we go into how the exact process works, lets first make sure all the required software is properly installed.
+We’ll point you towards the appropriate sources to set up your system and only highlight the details that pertain to our use-case.</p>
+<section id="a-docker-files">
+<h3>a) Docker files?<a class="headerlink" href="#a-docker-files" title="Link to this heading"></a></h3>
+<p>Docker files are a form of containers that can run separate from your
+system, this way, you can set-up potentially hundreds of different
+projects without affecting one another.
+You can even set-up different versions of Linux on one machine, without the need for virtual machine.
+Docker files have an advantage of saving space and only utilizing your system resources when running.
+In addition, dockers are versatile and transferable.
+They contain all the required pre-requisites to run
+separately, meaning that you can easily use a docker file for a specific
+system or service without any cubersome steps!</p>
+<p>Excited yet?
+Let’s start off by installing docker to your system by following the following <a class="reference external" href="https://docs.docker.com/get-docker/">link</a>.
+From the tutorial, you should have done some sanity checks to make sure docker is properly set-up.
+Just in case, however, let’s run the following command once again that uses the hello-world docker image:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>hello-world
+<span class="go">Hello from Docker!</span>
+<span class="go">This message shows that your installation appears to be working correctly.</span>
+
+<span class="go">To generate this message, Docker took the following steps:</span>
+<span class="go"> 1. The Docker client contacted the Docker daemon.</span>
+<span class="go"> 2. The Docker daemon pulled the &quot;hello-world&quot; image from the Docker Hub.</span>
+<span class="go">    (amd64)</span>
+<span class="go"> 3. The Docker daemon created a new container from that image which runs the</span>
+<span class="go">    executable that produces the output you are currently reading.</span>
+<span class="go"> 4. The Docker daemon streamed that output to the Docker client, which sent it</span>
+<span class="go">    to your terminal.</span>
+
+<span class="go">To try something more ambitious, you can run an Ubuntu container with:</span>
+<span class="gp"> $ </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>ubuntu<span class="w"> </span>bash
+
+<span class="go">Share images, automate workflows, and more with a free Docker ID:</span>
+<span class="go"> https://hub.docker.com/</span>
+
+<span class="go">For more examples and ideas, visit:</span>
+<span class="go"> https://docs.docker.com/get-started/</span>
+</pre></div>
+</div>
+</section>
+<section id="b-ros-2-image">
+<h3>b) ROS 2 Image<a class="headerlink" href="#b-ros-2-image" title="Link to this heading"></a></h3>
+<p>ROS
+<a class="reference external" href="https://discourse.openrobotics.org/t/announcing-official-docker-images-for-ros2/7381/2">announced</a>
+image containers for several ROS distributions in January 2019.
+More detailed instructions on the use of ROS 2 docker images can be found
+<a class="reference external" href="https://hub.docker.com/_/ros/">here</a>.</p>
+<p>Let’s skip through that and get to real-deal right away; creating a
+local ROS 2 docker.
+We’ll create our own Dockerfile (instead of using a
+ready Image) since we’ll need this method for deployment on IBM Cloud.
+First, we create a new directory which will hold our Dockerfile and any
+other files we need later on and navigate to it.
+Using your favorite $EDITOR of choice, open a new file named <em>Dockerfile</em> (make sure the
+file naming is correct):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>~/ros2_docker
+
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_docker
+
+<span class="gp">$ </span><span class="nv">$EDITOR</span><span class="w"> </span>Dockerfile
+</pre></div>
+</div>
+<p>Insert the following in the <em>Dockerfile</em>, and save it (also found
+<a class="reference external" href="https://github.com/mm-nasr/ros2_ibmcloud/blob/main/dockers/ros2_basic/Dockerfile">here</a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>FROM<span class="w"> </span>ros:foxy
+
+<span class="c1"># install ros package</span>
+RUN<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>ros-<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>-demo-nodes-cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>ros-<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>-demo-nodes-py<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mkdir<span class="w"> </span>/ros2_home
+
+WORKDIR<span class="w"> </span>/ros2_home
+
+<span class="c1"># launch ros package</span>
+CMD<span class="w"> </span><span class="o">[</span><span class="s2">&quot;ros2&quot;</span>,<span class="w"> </span><span class="s2">&quot;launch&quot;</span>,<span class="w"> </span><span class="s2">&quot;demo_nodes_cpp&quot;</span>,<span class="w"> </span><span class="s2">&quot;talker_listener_launch.py&quot;</span><span class="o">]</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>FROM</strong>: creates a layer from the ros:foxy Docker image</p></li>
+<li><p><strong>RUN</strong>: builds your container by installing vim into it and creating
+a directory called /ros2_home</p></li>
+<li><p><strong>WORKDIR</strong>: informs the container where the working directory should
+be for it</p></li>
+</ul>
+<p>Of course, you are free to change the ROS distribution (<em>foxy</em> is used
+here) or change the directory name.
+The above docker file sets up ROS-foxy and installs the demo nodes for C++ and Python.
+Then it launches a file which runs a talker and a listener node.
+We will see it in action in just a few, but they act very similar to the
+publisher-subscriber example found in the <a class="reference external" href="https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28c%2B%2B%29">ROS
+wiki</a></p>
+<p>Now, we are ready to build the docker image to run ROS 2 in it (yes, it is THAT easy!).</p>
+<p><strong>Note</strong>: if you have errors due to insufficient privileges or
+<em>permission denied</em>, try running the command with <em>sudo</em> privileges:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>build<span class="w"> </span>.
+
+<span class="go">~ You will see a bunch of lines that execute the docker file instructions followed by:</span>
+
+<span class="go">Successfully built 0dc6ce7cb487</span>
+</pre></div>
+</div>
+<p><em>0dc6ce7cb487</em> will most probably be different for you, so keep note of
+it and copy it somewhere for reference.
+You can always go back and check
+the docker images you have on your system using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-as
+</pre></div>
+</div>
+<p>Now, run the docker file using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>0dc6ce7cb487
+<span class="go">[INFO] [launch]: All log files can be found below /root/.ros/log/2020-10-28-02-41-45-177546-0b5d9ed123be-1</span>
+<span class="go">[INFO] [launch]: Default logging verbosity is set to INFO</span>
+<span class="go">[INFO] [talker-1]: process started with pid [28]</span>
+<span class="go">[INFO] [listener-2]: process started with pid [30]</span>
+<span class="go">[talker-1] [INFO] [1603852907.249886590] [talker]: Publishing: &#39;Hello World: 1&#39;</span>
+<span class="go">[listener-2] [INFO] [1603852907.250964490] [listener]: I heard: [Hello World: 1]</span>
+<span class="go">[talker-1] [INFO] [1603852908.249786312] [talker]: Publishing: &#39;Hello World: 2&#39;</span>
+<span class="go">[listener-2] [INFO] [1603852908.250453386] [listener]: I heard: [Hello World: 2]</span>
+<span class="go">[talker-1] [INFO] [1603852909.249882257] [talker]: Publishing: &#39;Hello World: 3&#39;</span>
+<span class="go">[listener-2] [INFO] [1603852909.250536089] [listener]: I heard: [Hello World: 3]</span>
+<span class="go">[talker-1] [INFO] [1603852910.249845718] [talker]: Publishing: &#39;Hello World: 4&#39;</span>
+<span class="go">[listener-2] [INFO] [1603852910.250509355] [listener]: I heard: [Hello World: 4]</span>
+<span class="go">[talker-1] [INFO] [1603852911.249506058] [talker]: Publishing: &#39;Hello World: 5&#39;</span>
+<span class="go">[listener-2] [INFO] [1603852911.250152324] [listener]: I heard: [Hello World: 5]</span>
+<span class="go">[talker-1] [INFO] [1603852912.249556670] [talker]: Publishing: &#39;Hello World: 6&#39;</span>
+<span class="go">[listener-2] [INFO] [1603852912.250212678] [listener]: I heard: [Hello World: 6]</span>
+</pre></div>
+</div>
+<p>If it works correctly, you should see something similar to what is shown above.
+As can be seen, there are two ROS nodes (a publisher and a
+subscriber) running and their output is provided to us through ROS INFO.</p>
+</section>
+</section>
+<section id="step-2-running-the-image-on-ibm-cloud">
+<h2>Step 2: Running the image on IBM Cloud<a class="headerlink" href="#step-2-running-the-image-on-ibm-cloud" title="Link to this heading"></a></h2>
+<p>The following steps assume you have an IBM cloud account and have
+ibmcloud CLI installed.
+If not, please check this
+<a class="reference external" href="https://cloud.ibm.com/docs/cli/reference/ibmcloud/download_cli.html">link</a>
+out to get that done first.</p>
+<p>We also need to make sure that the CLI plug-in for the IBM Cloud
+Container Registry is installed by running the command</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>container-registry
+</pre></div>
+</div>
+<p>Afterwards, login to your ibmcloud account through the terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>login<span class="w"> </span>--sso
+</pre></div>
+</div>
+<p>From here, let’s create a container registry name-space.
+Make sure you use a unique name that is also descriptive as to what it is.
+Here, I used <em>ros2nasr</em>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>cr<span class="w"> </span>namespace-add<span class="w"> </span>ros2nasr
+</pre></div>
+</div>
+<p>IBM cloud has a lot of shortcuts that would help us get our container onto the cloud right away.
+The command below builds the container and tags it with the name <strong>ros2foxy</strong> and the version of <strong>1</strong>.
+Make sure you use the correct registry name you created and you are free to change the container name as you wish.
+The <code class="docutils literal notranslate"><span class="pre">.</span></code> at the end indicates that the <em>Dockerfile</em> is in the current directory (and it is important), if not,
+change it to point to the directory containing the Dockerfile.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>cr<span class="w"> </span>build<span class="w"> </span>--tag<span class="w"> </span>registry.bluemix.net/ros2nasr/ros2foxy:1<span class="w"> </span>.
+</pre></div>
+</div>
+<p>You can now make sure that the container has been pushed to the registry
+you created by running the following command</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>cr<span class="w"> </span>image-list
+<span class="go">Listing images...</span>
+
+<span class="go">REPOSITORY               TAG   DIGEST         NAMESPACE   CREATED         SIZE     SECURITY STATUS</span>
+<span class="go">us.icr.io/ros2nasr/ros2foxy   1     031be29301e6   ros2nasr    36 seconds ago   120 MB   No Issues</span>
+
+<span class="go">OK</span>
+</pre></div>
+</div>
+<p>Next, it is important to log-in to your registry to run the docker image.
+Again, if you face a <em>permission denied</em> error, perform the command with sudo privileges.
+Afterwards, run your docker file as shown below.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>cr<span class="w"> </span>login
+<span class="go">Logging in to &#39;registry.ng.bluemix.net&#39;...</span>
+<span class="go">Logged in to &#39;registry.ng.bluemix.net&#39;.</span>
+<span class="go">Logging in to &#39;us.icr.io&#39;...</span>
+<span class="go">Logged in to &#39;us.icr.io&#39;.</span>
+
+<span class="go">OK</span>
+
+<span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>-v<span class="w"> </span>-it<span class="w"> </span>registry.ng.bluemix.net/ros2nasr/ros2foxy:1
+</pre></div>
+</div>
+<p>Where <em>ros2nasr</em> is the name of the registry you created and
+<em>ros2foxy:1</em> is the tag of the docker container and the version as
+explained previously.</p>
+<p>You should now see your docker file running and providing similar output
+to that you saw when you ran it locally on your machine.</p>
+</section>
+<section id="step-3-using-custom-ros-2-packages">
+<h2>Step 3: Using Custom ROS 2 Packages<a class="headerlink" href="#step-3-using-custom-ros-2-packages" title="Link to this heading"></a></h2>
+<p>So now we have the full pipeline working, from creating the Dockerfile, all the way to deploying it and seeing it work on IBM Cloud.
+But, what if we want to use a custom set of packages we (or someone else) created?</p>
+<p>Well that all has to do with how you set-up your Dockerfile.
+Let’s use the example provided by ROS 2 <a class="reference external" href="https://hub.docker.com/_/ros/">here</a>.
+Create a new directory with a new Dockerfile (or overwrite the existing one) and add the following in it (or download the file
+<a class="reference external" href="https://github.com/mm-nasr/ros2_ibmcloud/blob/main/dockers/git_pkgs_docker/Dockerfile">here</a>)</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ARG<span class="w"> </span><span class="nv">FROM_IMAGE</span><span class="o">=</span>ros:foxy
+ARG<span class="w"> </span><span class="nv">OVERLAY_WS</span><span class="o">=</span>/opt/ros/overlay_ws
+
+<span class="c1"># multi-stage for caching</span>
+FROM<span class="w"> </span><span class="nv">$FROM_IMAGE</span><span class="w"> </span>AS<span class="w"> </span>cacher
+
+<span class="c1"># clone overlay source</span>
+ARG<span class="w"> </span>OVERLAY_WS
+WORKDIR<span class="w"> </span><span class="nv">$OVERLAY_WS</span>/src
+RUN<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;\</span>
+<span class="s2">repositories: \n\</span>
+<span class="s2">  ros2/demos: \n\</span>
+<span class="s2">    type: git \n\</span>
+<span class="s2">    url: https://github.com/ros2/demos.git \n\</span>
+<span class="s2">    version: </span><span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span><span class="s2"> \n\</span>
+<span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>../overlay.repos
+RUN<span class="w"> </span>vcs<span class="w"> </span>import<span class="w"> </span>./<span class="w"> </span>&lt;<span class="w"> </span>../overlay.repos
+
+<span class="c1"># copy manifests for caching</span>
+WORKDIR<span class="w"> </span>/opt
+RUN<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/tmp/opt<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>find<span class="w"> </span>./<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;package.xml&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>xargs<span class="w"> </span>cp<span class="w"> </span>--parents<span class="w"> </span>-t<span class="w"> </span>/tmp/opt<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>find<span class="w"> </span>./<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;COLCON_IGNORE&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>xargs<span class="w"> </span>cp<span class="w"> </span>--parents<span class="w"> </span>-t<span class="w"> </span>/tmp/opt<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+
+<span class="c1"># multi-stage for building</span>
+FROM<span class="w"> </span><span class="nv">$FROM_IMAGE</span><span class="w"> </span>AS<span class="w"> </span>builder
+
+<span class="c1"># install overlay dependencies</span>
+ARG<span class="w"> </span>OVERLAY_WS
+WORKDIR<span class="w"> </span><span class="nv">$OVERLAY_WS</span>
+COPY<span class="w"> </span>--from<span class="o">=</span>cacher<span class="w"> </span>/tmp/<span class="nv">$OVERLAY_WS</span>/src<span class="w"> </span>./src
+RUN<span class="w"> </span>.<span class="w"> </span>/opt/ros/<span class="nv">$ROS_DISTRO</span>/setup.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--from-paths<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>src/ros2/demos/demo_nodes_cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>src/ros2/demos/demo_nodes_py<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--ignore-src<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
+
+<span class="c1"># build overlay source</span>
+COPY<span class="w"> </span>--from<span class="o">=</span>cacher<span class="w"> </span><span class="nv">$OVERLAY_WS</span>/src<span class="w"> </span>./src
+ARG<span class="w"> </span><span class="nv">OVERLAY_MIXINS</span><span class="o">=</span><span class="s2">&quot;release&quot;</span>
+RUN<span class="w"> </span>.<span class="w"> </span>/opt/ros/<span class="nv">$ROS_DISTRO</span>/setup.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--packages-select<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>demo_nodes_cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>demo_nodes_py<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--mixin<span class="w"> </span><span class="nv">$OVERLAY_MIXINS</span>
+
+<span class="c1"># source entrypoint setup</span>
+ENV<span class="w"> </span>OVERLAY_WS<span class="w"> </span><span class="nv">$OVERLAY_WS</span>
+RUN<span class="w"> </span>sed<span class="w"> </span>--in-place<span class="w"> </span>--expression<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="s1">&#39;$isource &quot;$OVERLAY_WS/install/setup.bash&quot;&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>/ros_entrypoint.sh
+
+<span class="c1"># run launch file</span>
+CMD<span class="w"> </span><span class="o">[</span><span class="s2">&quot;ros2&quot;</span>,<span class="w"> </span><span class="s2">&quot;launch&quot;</span>,<span class="w"> </span><span class="s2">&quot;demo_nodes_cpp&quot;</span>,<span class="w"> </span><span class="s2">&quot;talker_listener_launch.py&quot;</span><span class="o">]</span>
+</pre></div>
+</div>
+<p>Going through the lines shown, we can see how we can add custom packages
+from github in 4 steps:</p>
+<ol class="arabic simple">
+<li><p>Create an overlay with custom packages cloned from Github:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ARG<span class="w"> </span>OVERLAY_WS
+WORKDIR<span class="w"> </span><span class="nv">$OVERLAY_WS</span>/src
+RUN<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;\</span>
+<span class="s2">repositories: \n\</span>
+<span class="s2">  ros2/demos: \n\</span>
+<span class="s2">    type: git \n\</span>
+<span class="s2">    url: https://github.com/ros2/demos.git \n\</span>
+<span class="s2">    version: </span><span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span><span class="s2"> \n\</span>
+<span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>../overlay.repos
+RUN<span class="w"> </span>vcs<span class="w"> </span>import<span class="w"> </span>./<span class="w"> </span>&lt;<span class="w"> </span>../overlay.repos
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Install package dependencies using rosdep</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># install overlay dependencies</span>
+ARG<span class="w"> </span>OVERLAY_WS
+WORKDIR<span class="w"> </span><span class="nv">$OVERLAY_WS</span>
+COPY<span class="w"> </span>--from<span class="o">=</span>cacher<span class="w"> </span>/tmp/<span class="nv">$OVERLAY_WS</span>/src<span class="w"> </span>./src
+RUN<span class="w"> </span>.<span class="w"> </span>/opt/ros/<span class="nv">$ROS_DISTRO</span>/setup.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--from-paths<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>src/ros2/demos/demo_nodes_cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>src/ros2/demos/demo_nodes_py<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--ignore-src<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Build the packages <em>you need</em></p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># build overlay source</span>
+COPY<span class="w"> </span>--from<span class="o">=</span>cacher<span class="w"> </span><span class="nv">$OVERLAY_WS</span>/src<span class="w"> </span>./src
+ARG<span class="w"> </span><span class="nv">OVERLAY_MIXINS</span><span class="o">=</span><span class="s2">&quot;release&quot;</span>
+RUN<span class="w"> </span>.<span class="w"> </span>/opt/ros/<span class="nv">$ROS_DISTRO</span>/setup.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--packages-select<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>demo_nodes_cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>demo_nodes_py<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--mixin<span class="w"> </span><span class="nv">$OVERLAY_MIXINS</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Running the launch file</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># run launch file</span>
+CMD<span class="w"> </span><span class="o">[</span><span class="s2">&quot;ros2&quot;</span>,<span class="w"> </span><span class="s2">&quot;launch&quot;</span>,<span class="w"> </span><span class="s2">&quot;demo_nodes_cpp&quot;</span>,<span class="w"> </span><span class="s2">&quot;talker_listener_launch.py&quot;</span><span class="o">]</span>
+</pre></div>
+</div>
+<p>Likewise, we can change the packages used, install their dependencies,
+and then run them.</p>
+<p><strong>Back to IBM Cloud</strong></p>
+<p>With this Dockerfile, we can follow the same steps we did before to deploy it on IBM Cloud.
+Since we already have our registry created, and we’re logged in to IBM Cloud, we directly build our new Dockerfile.
+Notice how I kept the tag the same but changed the version, this way I can update the docker image created previously.
+(You are free to create a completely new one if you want)</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>cr<span class="w"> </span>build<span class="w"> </span>--tag<span class="w"> </span>registry.bluemix.net/ros2nasr/ros2foxy:2<span class="w"> </span>.
+</pre></div>
+</div>
+<p>Then, make sure you are logged in to the registry and run the new docker
+image:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ibmcloud<span class="w"> </span>cr<span class="w"> </span>login
+<span class="go">Logging in to &#39;registry.ng.bluemix.net&#39;...</span>
+<span class="go">Logged in to &#39;registry.ng.bluemix.net&#39;.</span>
+<span class="go">Logging in to &#39;us.icr.io&#39;...</span>
+<span class="go">Logged in to &#39;us.icr.io&#39;.</span>
+
+<span class="go">OK</span>
+
+<span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>-v<span class="w"> </span>-it<span class="w"> </span>registry.ng.bluemix.net/ros2nasr/ros2foxy:2
+</pre></div>
+</div>
+<p>You should see, again, the same output.
+However, this time we did it through custom packages from github, which allows us to utilize our personally created packages for ROS 2 on IBM Cloud.</p>
+<section id="extra-deleting-docker-images">
+<h3>Extra: Deleting Docker Images<a class="headerlink" href="#extra-deleting-docker-images" title="Link to this heading"></a></h3>
+<p>As you may find yourself in need of deleting a specific docker image(s)
+from IBM Cloud, this is how you should go about it!</p>
+<ol class="arabic simple">
+<li><p>List all the images you have and find all the ones that share the
+<em>IMAGE</em> name corresponding to
+<em>registry.ng.bluemix.net/ros2nasr/ros2foxy:2</em> (in my case).
+Then delete them using their <em>NAMES</em></p></li>
+</ol>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>rm<span class="w"> </span>your_docker_NAMES
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Delete the docker image from IBM Cloud using its <em>IMAGE</em> name</p></li>
+</ol>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>rmi<span class="w"> </span>registry.ng.bluemix.net/ros2nasr/ros2foxy:2
+</pre></div>
+</div>
+</section>
+</section>
+<section id="step-4-kubernetes">
+<h2>Step 4: Kubernetes<a class="headerlink" href="#step-4-kubernetes" title="Link to this heading"></a></h2>
+<section id="a-creating-the-cluster">
+<h3>a) Creating the Cluster<a class="headerlink" href="#a-creating-the-cluster" title="Link to this heading"></a></h3>
+<p>Create a cluster using the Console.
+The instructions are found <a class="reference external" href="https://cloud.ibm.com/docs/containers?topic=containers-clusters#clusters_ui">here</a>.
+The settings used are detailed below.
+These are merely suggestions and can be changed if you need to.
+However, make sure you understand the implications of your choices:</p>
+<ol class="arabic simple">
+<li><p>Plan: <em>Standard</em></p></li>
+<li><p>Orchestration Service: <em>Kubernetes v1.18.10</em></p></li>
+<li><p>Infrastructure: <em>Classic</em></p></li>
+<li><p>Location:</p></li>
+</ol>
+<ul class="simple">
+<li><p>Resource group: <em>Default</em></p></li>
+<li><p>Geography: <em>North America</em> (you are free to change this)</p></li>
+<li><p>Availability: <em>Single zone</em>
+(you are free to change this but make sure you understand the impact of your choices by checking the IBM Cloud documentation.)</p></li>
+<li><p>Worker Zone: <em>Toronto 01</em> (choose the location that is physically
+closest to you)</p></li>
+</ul>
+<ol class="arabic simple" start="5">
+<li><p>Worker Pool:</p></li>
+</ol>
+<ul class="simple">
+<li><p>Virtual - shared, Ubuntu 18</p></li>
+<li><p>Memory: 16 GB</p></li>
+<li><p>Worker nodes per zone: <em>1</em></p></li>
+</ul>
+<ol class="arabic simple" start="6">
+<li><p>Master service endpoint: <em>Both private &amp; public endpoints</em></p></li>
+<li><p>Resource details (Totally flexible):</p></li>
+</ol>
+<ul class="simple">
+<li><p>Cluster name: <em>mycluster-tor01-rosibm</em></p></li>
+<li><p>Tags: <em>version:1</em></p></li>
+</ul>
+<p>After you create your cluster, you will be redirected to a page which details how you can set up the CLI tools and access your cluster.
+Please follow these instructions (or check the instructions <a class="reference external" href="https://github.com/mm-nasr/ros2_ibmcloud/blob/main/Kubernetes-Cluster-Set-up.md">here</a>)
+and wait for the progress bar to show that the worker nodes you created are
+ready by indicating <em>Normal</em> next to the cluster name.
+You can also reach this screen from the IBM Cloud Console inside the Kubernetes.</p>
+</section>
+<section id="b-deploying-your-docker-image-finally">
+<h3>b) Deploying your Docker Image <em>Finally!</em><a class="headerlink" href="#b-deploying-your-docker-image-finally" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Create a deployment configuration yaml file named
+<em>ros2-deployment.yaml</em> using your favorite $EDITOR and insert the
+following in it:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apiVersion:<span class="w"> </span>apps/v1
+kind:<span class="w"> </span>Deployment
+metadata:
+<span class="w">  </span>name:<span class="w"> </span>&lt;deployment&gt;
+spec:
+<span class="w">  </span>replicas:<span class="w"> </span>&lt;number_of_replicas&gt;
+<span class="w">  </span>selector:
+<span class="w">    </span>matchLabels:
+<span class="w">      </span>app:<span class="w"> </span>&lt;app_name&gt;
+<span class="w">  </span>template:
+<span class="w">    </span>metadata:
+<span class="w">      </span>labels:
+<span class="w">        </span>app:<span class="w"> </span>&lt;app_name&gt;
+<span class="w">    </span>spec:
+<span class="w">      </span>containers:
+<span class="w">      </span>-<span class="w"> </span>name:<span class="w"> </span>&lt;app_name&gt;
+<span class="w">        </span>image:<span class="w"> </span>&lt;region&gt;.icr.io/&lt;namespace&gt;/&lt;image&gt;:&lt;tag&gt;
+</pre></div>
+</div>
+<p>You should replace the tags shown between <em>“&lt;” “&gt;”</em> as described
+<a class="reference external" href="https://cloud.ibm.com/docs/containers?topic=containers-images#namespace">here</a>.
+The file in my case would look something like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apiVersion:<span class="w"> </span>apps/v1
+kind:<span class="w"> </span>Deployment
+metadata:
+<span class="w">  </span>name:<span class="w"> </span>ros2-deployment
+spec:
+<span class="w">  </span>replicas:<span class="w"> </span><span class="m">1</span>
+<span class="w">  </span>selector:
+<span class="w">    </span>matchLabels:
+<span class="w">      </span>app:<span class="w"> </span>ros2-ibmcloud
+<span class="w">  </span>template:
+<span class="w">    </span>metadata:
+<span class="w">      </span>labels:
+<span class="w">        </span>app:<span class="w"> </span>ros2-ibmcloud
+<span class="w">    </span>spec:
+<span class="w">      </span>containers:
+<span class="w">      </span>-<span class="w"> </span>name:<span class="w"> </span>ros2-ibmcloud
+<span class="w">        </span>image:<span class="w"> </span>us.icr.io/ros2nasr/ros2foxy:2
+</pre></div>
+</div>
+<p>Deploy the file using the following command</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>ros2-deployment.yaml
+<span class="go">deployment.apps/ros2-deployment created</span>
+</pre></div>
+</div>
+<p>Now your docker image is fully deployed on your cluster!</p>
+</section>
+</section>
+<section id="step-5-using-cli-for-your-docker-image">
+<h2>Step 5: Using CLI for your Docker Image<a class="headerlink" href="#step-5-using-cli-for-your-docker-image" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Navigate to your cluster through the IBM Cloud console Kubernetes.</p></li>
+<li><p>Click on <em>Kubernetes dashboard</em> on the top right corner of the page.</p></li>
+</ol>
+<p>You should now be able to see a full list of all the different
+parameters of your cluster as well as its CPU and Memory Usage.</p>
+<ol class="arabic simple" start="3">
+<li><p>Navigate to <em>Pods</em> and click on your deployment.</p></li>
+<li><p>On the top right corner, click on <em>Exec into pod</em></p></li>
+</ol>
+<p>Now you are inside your docker image!
+You can source your workspace (if needed) and run ROS 2!
+For example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">root@ros2-deployment-xxxxxxxx:/opt/ros/overlay_ws# </span>.<span class="w"> </span>install/setup.sh
+<span class="gp">root@ros2-deployment-xxxxxxxx:/opt/ros/overlay_ws# </span>ros2<span class="w"> </span>launch<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker_listener_launch.py
+</pre></div>
+</div>
+</section>
+<section id="final-remarks">
+<h2>Final Remarks<a class="headerlink" href="#final-remarks" title="Link to this heading"></a></h2>
+<p>At this point, you are capable of creating your own docker image using ROS 2 packages on github.
+It is also possible, with little changes to utilize local ROS 2 packages as well.
+This could be the topic of another article.
+However, you are encouraged to check out the following <a class="reference external" href="https://github.com/mm-nasr/ros2_ibmcloud/tree/main/dockers/local_pkgs_docker">Dockerfile</a> which uses a local copy of the demos repository.
+Similarly, you can use your own local package.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Miscellaneous.html" class="btn btn-neutral float-left" title="Miscellaneous" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Eclipse-Oxygen-with-ROS-2-and-rviz2.html" class="btn btn-neutral float-right" title="Using Eclipse Oxygen with rviz2 [community-contributed]" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

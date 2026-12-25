@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDEs and Debugging [community-contributed] &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/ROS-2-IDEs.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Setup ROS 2 with VSCode and Docker [community-contributed]" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html" />
+    <link rel="prev" title="Getting Backtraces in ROS 2" href="Getting-Backtraces-in-ROS-2.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">IDEs and Debugging [community-contributed]</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="ides-and-debugging-community-contributed">
+<h1>IDEs and Debugging [community-contributed]<a class="headerlink" href="#ides-and-debugging-community-contributed" title="Link to this heading"></a></h1>
+<p>ROS 2 is not made around a specific development environment and the main focus is on building / running from the command line.
+Nonetheless Integrated Development Environments (IDEs) can be used to develop, run and/or debug ROS 2 nodes.</p>
+<p>Below are listed some IDEs and instructions on how to use them with ROS 2.</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#general" id="id2">General</a></p>
+<ul>
+<li><p><a class="reference internal" href="#installed-python-code" id="id3">Installed Python Code</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#visual-studio-code" id="id4">Visual Studio Code</a></p>
+<ul>
+<li><p><a class="reference internal" href="#python" id="id5">Python</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#pycharm" id="id6">PyCharm</a></p>
+<ul>
+<li><p><a class="reference internal" href="#integrate-for-code-inspection" id="id7">Integrate for code inspection</a></p></li>
+<li><p><a class="reference internal" href="#attach-to-process" id="id8">Attach to Process</a></p></li>
+<li><p><a class="reference internal" href="#run-debug" id="id9">Run/Debug</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="general">
+<h2>General<a class="headerlink" href="#general" title="Link to this heading"></a></h2>
+<section id="installed-python-code">
+<span id="installedpythoncode"></span><h3>Installed Python Code<a class="headerlink" href="#installed-python-code" title="Link to this heading"></a></h3>
+<p>By default, when building workspaces with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build
+</pre></div>
+</div>
+<p>The Python code will be coped over into the <code class="docutils literal notranslate"><span class="pre">build</span></code>/<code class="docutils literal notranslate"><span class="pre">install</span></code> directories.
+So when attaching a debugger to a <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span></code> command from within an IDE, the code being run (from the <code class="docutils literal notranslate"><span class="pre">build</span></code>/<code class="docutils literal notranslate"><span class="pre">install</span></code>) is not the same as the files opened in the IDE project.</p>
+<p>There are 2 options to deal with this:</p>
+<ul class="simple">
+<li><p>Open the source files from <code class="docutils literal notranslate"><span class="pre">build</span></code>/<code class="docutils literal notranslate"><span class="pre">install</span></code> directory and place breakpoints there.</p></li>
+<li><p>Build the workspace with the <a class="reference external" href="https://colcon.readthedocs.io/en/released/reference/verb/build.html#command-line-arguments">–symlink-install</a> flag to colcon, which will symlink the source files to the <code class="docutils literal notranslate"><span class="pre">build</span></code>/<code class="docutils literal notranslate"><span class="pre">install</span></code> directory instead.</p></li>
+</ul>
+</section>
+</section>
+<section id="visual-studio-code">
+<h2>Visual Studio Code<a class="headerlink" href="#visual-studio-code" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://code.visualstudio.com/">VSCode</a> is a versatile and free development environment.</p>
+<p>VSCode is relatively easy to use with ROS 2.
+Simply activate your environment in a command line and start the VSCode application from the same terminal and use as normal.
+So:</p>
+<ol class="arabic simple">
+<li><p>Create your ROS workspace as you would normally.</p></li>
+<li><p>In a terminal, source both ROS 2 and your install (if it was built already).</p></li>
+<li><p>Start VSCode from the same command line.
+The terminal will be blocked until the application is closed again.</p></li>
+</ol>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/dev_ws
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>./install/setup.bash
+<span class="gp">$ </span>/usr/bin/code<span class="w"> </span>./src/my_node/
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>.<span class="w"> </span>~/ros2_install/ros2-osx/setup.bash
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/dev_ws
+<span class="gp">$ </span>.<span class="w"> </span>./install/setup.bash
+<span class="gp">$ </span>/Applications/Visual<span class="w"> </span>Studio<span class="w"> </span>Code.app/Contents/Resources/app/bin/code<span class="w"> </span>./src/my_node/
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>In a Windows command line interface:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\r</span>os2<span class="se">\l</span>ocal_setup.bat
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\d</span>ev_ws
+<span class="gp">$ </span>call<span class="w"> </span>.<span class="se">\i</span>nstall<span class="se">\l</span>ocal_setup.bat
+<span class="gp">$ </span><span class="s2">&quot;C:\Program Files\Microsoft VS Code\Code.exe&quot;</span><span class="w"> </span>.<span class="se">\s</span>rc<span class="se">\m</span>y_node<span class="se">\</span>
+</pre></div>
+</div>
+<p>Or in powershell:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>C:<span class="se">\d</span>ev<span class="se">\r</span>os2<span class="se">\l</span>ocal_setup.ps1
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\d</span>ev_ws
+<span class="gp">$ </span>.<span class="se">\i</span>nstall<span class="se">\l</span>ocal_setup.ps1
+<span class="gp">$ </span><span class="p">&amp;</span><span class="w"> </span><span class="s2">&quot;C:\Program Files\Microsoft VS Code\Code.exe&quot;</span><span class="w"> </span>.<span class="se">\s</span>rc<span class="se">\m</span>y_node<span class="se">\</span>
+</pre></div>
+</div>
+</div></div>
+<p>VSCode and any terminal created inside VSCode will correctly inherit from the parent environment and should have ROS and installed package available.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>After adding packages or making major changes you might need to source your install again.
+The simplest way to do this is to close VSCode and restart it as above.</p>
+</div>
+<section id="python">
+<h3>Python<a class="headerlink" href="#python" title="Link to this heading"></a></h3>
+<p>In your workspace, verify the correct interpreter is used.
+Through sourcing the basic command <code class="docutils literal notranslate"><span class="pre">python</span></code> should be correct, but VSCode likes to resort to an absolute path for Python.
+In the bottom right corner click on “Selected Python Interpreter” to change it.</p>
+<p>If your ROS 2 Python version is from a virtual environment, VSCode will try to source it at each run command.
+But we already started VSCode from a sourced environment, so this extra step is not necessary.
+You can disable this for the current workspace by finding “Settings” &gt; “Extensions” &gt; “Python” &gt; “Activate Environment” and disabling the check.</p>
+<p>Now simply run a file or create a configuration in <code class="docutils literal notranslate"><span class="pre">launch.json</span></code>.
+Debugging a node is easiest by creating a configuration like a <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">...</span></code> command, instead of <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run/launch</span> <span class="pre">...</span></code>.
+An example of <code class="docutils literal notranslate"><span class="pre">launch.json</span></code> could be:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;0.2.0&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;configurations&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Python: File&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;python&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;request&quot;</span><span class="p">:</span> <span class="s2">&quot;launch&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;program&quot;</span><span class="p">:</span> <span class="s2">&quot;my_node.py&quot;</span>
+        <span class="p">},</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Instead you could also create a configuration for attaching to a running process, under “Attach using Process Id”.</p>
+<p>See <a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html"><span class="doc">Setup ROS 2 with VSCode and Docker</span></a> for full instructions on how to use VSCode, in combination with Docker.</p>
+</section>
+</section>
+<section id="pycharm">
+<h2>PyCharm<a class="headerlink" href="#pycharm" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://www.jetbrains.com/pycharm/">PyCharm</a> is an IDE specifically for Python.</p>
+<p>Of course it can only be meaningfully used for nodes made in Python.</p>
+<p>With PyCharm you can either attach to an existing process (probably started by you via <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">...</span></code> or <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">...</span></code>) or run the node directly from Python (equivalent to <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">[file.py]</span></code>.</p>
+<section id="integrate-for-code-inspection">
+<h3>Integrate for code inspection<a class="headerlink" href="#integrate-for-code-inspection" title="Link to this heading"></a></h3>
+<p>You can setup your PyCharm project such that it is fully aware of ROS 2 code, allowing code completion and suggestion.</p>
+<section id="linux">
+<h4>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h4>
+<p>Open a terminal, source ROS and start PyCharm:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>path/to/dev_ws
+<span class="gp">$ </span>/opt/pycharm/bin/pycharm.sh
+</pre></div>
+</div>
+<p>After selecting the correct interpreter, everything should work.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is untested.</p>
+</div>
+</section>
+<section id="windows">
+<h4>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h4>
+<p>First sourcing ROS and then starting PyCharm from the command line seems to have no effect on Windows.
+Instead, some settings need to be tweaked.</p>
+<ol class="arabic">
+<li><p>Create your ROS workspace as you would normally.</p></li>
+<li><p>Start PyCharm normally.</p></li>
+<li><p>Open a project.
+This should be the root directory of the ROS node you’re developing, e.g. <code class="docutils literal notranslate"><span class="pre">C:\dev_ws\src\my_node</span></code>.</p></li>
+<li><p>Click “Add new interpreter” &gt; “Add local interpreter…”.
+Select a system interpreter (or virtual environment if you’re using one) and select the executable of your ROS Python version (typically <code class="docutils literal notranslate"><span class="pre">C:\Python38\python.exe</span></code>).</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>If you now open one of your code files, you will see warnings about missing imports.
+Trying to run the file will confirm these issues.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Under the “Python Interpreters” window, find and select your ROS interpreter.
+Edit the name to something recognizable.
+More importantly, now click the “Show Interpreter Paths” button.</p></li>
+<li><p>In the new window, you will see the paths already associated with this interpreter.
+Click the “+” button and add two more paths (according to your ROS install):</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">C:\dev\ros2_humble\bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">C:\dev\ros2_humble\Lib\site-packages</span></code></p></li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+<p>PyCharm will re-index and when finished it should correctly interpret your project, recognising the ROS 2 system packages.
+You can navigate through code, get completion and read doc blurbs as expected.</p>
+<p>If there are dependencies built alongside with your package, they are probably not yet recognized and result in invalid IDE warnings and runtime errors.</p>
+<p>Resolve this by:</p>
+<ul>
+<li><p>Making sure the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> override in the run/debug configuration includes both the ROS 2 install and your workspace, e.g.:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>C:<span class="se">\d</span>ev<span class="se">\r</span>os2_humble<span class="se">\l</span>ocal_setup.ps1
+<span class="gp">$ </span>C:<span class="se">\d</span>ev_ws<span class="se">\i</span>nstall<span class="se">\l</span>ocal_setup.ps1
+<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$ENV</span>:Path
+</pre></div>
+</div>
+</li>
+<li><p>Adding the relevant folders from the <code class="docutils literal notranslate"><span class="pre">install/</span></code> directory to your project sources.</p>
+<p>Go to “Settings…” and under “Project: “ &gt; “Project Structure” click “Add content root”.
+Add all the relevant <code class="docutils literal notranslate"><span class="pre">site-packages</span></code> folders under <code class="docutils literal notranslate"><span class="pre">install/Lib/*</span></code>.</p>
+<p>Finally, make sure your run/debug configuration has the option “include content roots in PYTHONPATH” enabled.</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Using the <a class="reference external" href="https://colcon.readthedocs.io/en/released/user/isolated-vs-merged-workspaces.html">–merge-install</a> option with your colcon build will limit the number of depending directories, making it easier to configure PyCharm.</p>
+</div>
+</section>
+</section>
+<section id="attach-to-process">
+<h3>Attach to Process<a class="headerlink" href="#attach-to-process" title="Link to this heading"></a></h3>
+<p>Even without any configuration to PyCharm, you can always just attach to a running Python node.
+Open your project source and simply run your node as usual:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>my_node<span class="w"> </span>main
+</pre></div>
+</div>
+<p>Then in PyCharm select “Run” &gt; “Attach to Process…”.
+It might take a second, but a small window should show listing the currently running Python instances, including your node.
+There can be multiple Python processes, so there may be some trial-and-error to find the right one.</p>
+<p>After selecting an instance, the usual debugging tools are available.
+You can pause it or create breakpoints in the code and step through it.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The code in your project might not be the files being executed, see <a class="reference internal" href="#installedpythoncode"><span class="std std-ref">this</span></a>.</p>
+</div>
+</section>
+<section id="run-debug">
+<h3>Run/Debug<a class="headerlink" href="#run-debug" title="Link to this heading"></a></h3>
+<p>Follow the steps for integration first.</p>
+<p>Running your Python file from PyCharm will likely result in import errors.
+This is because PyCharm extends the <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> environment variable, but it leaves <code class="docutils literal notranslate"><span class="pre">PATH</span></code> untouched.
+Necessary library files in <code class="docutils literal notranslate"><span class="pre">ros/bin</span></code> are not found.</p>
+<p>Edit the run/debug configuration for your file and under “Environment Variables:” add a new variable.
+It is currently not supported to extend the existing <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so we need to override it.
+From a sourced ROS terminal, export the content of <code class="docutils literal notranslate"><span class="pre">PATH</span></code> with: <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$Env:PATH</span></code>.
+Copy the result.</p>
+<p>Back in PyCharm, paste it as <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, apply changes and run or debug your node.
+It should work like any Python project now, allowing easy additions of breakpoints and other debug methods.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On Windows it seems the capitalization of the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable under “Environment Variables:” must be “path” (all lowercase) in order to work.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Getting-Backtraces-in-ROS-2.html" class="btn btn-neutral float-left" title="Getting Backtraces in ROS 2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Setup-ROS-2-with-VSCode-and-Docker-Container.html" class="btn btn-neutral float-right" title="Setup ROS 2 with VSCode and Docker [community-contributed]" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,646 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creating an rmw implementation &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Creating-An-RMW-Implementation.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Simulators" href="Simulators/Simulation-Main.html" />
+    <link rel="prev" title="How to use ros2_tracing to trace and analyze an application" href="ROS2-Tracing-Trace-and-Analyze.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Simulators/Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Advanced.html">Advanced</a></li>
+      <li class="breadcrumb-item active">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="creating-an-rmw-implementation">
+<h1>Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation<a class="headerlink" href="#creating-an-rmw-implementation" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to create a new <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation, from the features required from the underlying middleware to the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation details.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 30+ minutes</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id8">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#the-rmw-interface" id="id9">The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface</a></p>
+<ul>
+<li><p><a class="reference internal" href="#example-implementations" id="id10">Example implementations</a></p></li>
+<li><p><a class="reference internal" href="#build-time-and-runtime-rmw-implementation-selection-mechanism" id="id11">Build-time and runtime <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation selection mechanism</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#features" id="id12">Features</a></p>
+<ul>
+<li><p><a class="reference internal" href="#topics-pub-sub-services" id="id13">Topics, pub/sub, services</a></p></li>
+<li><p><a class="reference internal" href="#nodes" id="id14">Nodes</a></p></li>
+<li><p><a class="reference internal" href="#wait-sets-and-waiting" id="id15">Wait sets and waiting</a></p></li>
+<li><p><a class="reference internal" href="#taking-data" id="id16">Taking data</a></p></li>
+<li><p><a class="reference internal" href="#metadata-gids-timestamps-sequence-numbers" id="id17">Metadata: GIDs, timestamps, sequence numbers</a></p></li>
+<li><p><a class="reference internal" href="#type-support" id="id18">Type support</a></p></li>
+<li><p><a class="reference internal" href="#domain-id" id="id19">Domain ID</a></p></li>
+<li><p><a class="reference internal" href="#quality-of-service-qos" id="id20">Quality of service (QoS)</a></p></li>
+<li><p><a class="reference internal" href="#ros-graph-introspection" id="id21">ROS graph introspection</a></p></li>
+<li><p><a class="reference internal" href="#events" id="id22">Events</a></p></li>
+<li><p><a class="reference internal" href="#security" id="id23">Security</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#implementation" id="id24">Implementation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#implementation-skeleton" id="id25">Implementation skeleton</a></p></li>
+<li><p><a class="reference internal" href="#interface-functions-implementation" id="id26">Interface functions implementation</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id27">Type support</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#tests" id="id28">Tests</a></p></li>
+<li><p><a class="reference internal" href="#middleware-and-rmw-implementation-specific-configuration" id="id29">Middleware- and <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation-specific configuration</a></p></li>
+<li><p><a class="reference internal" href="#footnotes" id="id30">Footnotes</a></p></li>
+</ul>
+</nav>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>ROS 2’s architecture has two main <a class="reference internal" href="../../Concepts/Advanced/About-Internal-Interfaces.html"><span class="doc">abstraction layers</span></a>.
+From top to bottom:</p>
+<ol class="arabic simple">
+<li><p>The client library interface, <code class="docutils literal notranslate"><span class="pre">rcl</span></code>, which supports the user-facing <a class="reference internal" href="../../Concepts/Basic/About-Client-Libraries.html"><span class="doc">client libraries</span></a>, such as <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rclpy</span></code></p></li>
+<li><p>The middleware interface, <code class="docutils literal notranslate"><span class="pre">rmw</span></code>, which abstracts away the <a class="reference internal" href="../../Concepts/Intermediate/About-Different-Middleware-Vendors.html"><span class="doc">underlying middleware implementation</span></a>, such as a specific DDS implementation, Zenoh, etc.</p></li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> <a class="reference external" href="https://docs.ros.org/en/jazzy/p/rmw/generated/index.html#functions">API includes function-level documentation</a>, but there is no higher-level documentation on the features of the interface and what it expects from the underlying middleware.</p>
+<p>This guide is for developers who want to implement the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface for a specific middleware.
+It will first go over the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface and how it works.
+Then it will cover the main concepts or features that a middleware implementation must support.
+Finally, it will go over some implementation details, including how to create an implementation skeleton and some tips to implement the interface functions.</p>
+<p>This guide is intended to be an entry point to kickstart the development of a new <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+It will link to other pages and source code for more details where appropriate.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>ROS 2 design articles on <a class="reference external" href="https://design.ros2.org/">design.ros2.org</a> are historical documents and may not reflect the current state of ROS 2.
+However, in some cases, they provide useful context and information, so they may still be referenced by this guide or by pages that this guide links to.</p>
+</div>
+</section>
+<section id="the-rmw-interface">
+<h2>The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface<a class="headerlink" href="#the-rmw-interface" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface is declared by the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> package through <a class="reference external" href="https://github.com/ros2/rmw/tree/jazzy/rmw/include/rmw">C header files</a>.
+Implementations of the C functions declared in these headers are provided by <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations, which are separate packages.
+For example, the <code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_cpp</span></code> package implements the interface for eProsima Fast DDS.</p>
+<section id="example-implementations">
+<h3>Example implementations<a class="headerlink" href="#example-implementations" title="Link to this heading"></a></h3>
+<p>The following <code class="docutils literal notranslate"><span class="pre">rmw</span></code> <a class="reference internal" href="../../Concepts/Advanced/About-Middleware-Implementations.html"><span class="doc">implementations</span></a> can be used as references.
+Note that there are different <a class="reference external" href="https://reps.openrobotics.org/rep-2000/#support-tiers">support tiers, which are defined by REP 2000</a>.</p>
+<ol class="arabic">
+<li><p>DDS:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_dynamic_cpp</span></code>: <a class="reference external" href="https://github.com/ros2/rmw_fastrtps">ros2/rmw_fastrtps</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_cyclonedds_cpp</span></code>: <a class="reference external" href="https://github.com/ros2/rmw_cyclonedds">ros2/rmw_cyclonedds</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_connextdds</span></code>: <a class="reference external" href="https://github.com/ros2/rmw_connextdds">ros2/rmw_connextdds</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_gurumdds_cpp</span></code>: <a class="reference external" href="https://github.com/ros2/rmw_gurumdds">ros2/rmw_gurumdds</a></p></li>
+</ol>
+<ul class="simple">
+<li><p>See <a class="reference internal" href="../../Concepts/Advanced/About-Middleware-Implementations.html#about-middleware-impls-struct-dds"><span class="std std-ref">this overview</span></a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code>: <a class="reference external" href="https://github.com/ros2/rmw_zenoh">ros2/rmw_zenoh</a></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>See the <a class="reference external" href="https://github.com/ros2/rmw_zenoh/blob/jazzy/docs/design.md">design document</a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_email_cpp</span></code>, an email-based implementation: <a class="reference external" href="https://github.com/christophebedard/rmw_email">christophebedard/rmw_email</a></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>See the <a class="reference external" href="https://christophebedard.com/rmw_email/design/email/">design document for the underlying email middleware</a> and the <a class="reference external" href="https://christophebedard.com/ros-2-over-email/">blog post for some context</a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_unix_socket_cpp</span></code>, a localhost-only implementation over Unix domain sockets and shared memory: <a class="reference external" href="https://github.com/benaliabderrahmane/rmw_unix_socket_cpp">benaliabderrahmane/rmw_unix_socket_cpp</a></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>See the <a class="reference external" href="https://github.com/benaliabderrahmane/rmw_unix_socket_cpp#design-at-a-glance">design overview in the README</a></p></li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="build-time-and-runtime-rmw-implementation-selection-mechanism">
+<span id="rmw-impl-guide-selection-mechanism"></span><h3>Build-time and runtime <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation selection mechanism<a class="headerlink" href="#build-time-and-runtime-rmw-implementation-selection-mechanism" title="Link to this heading"></a></h3>
+<p>The dependency on the actual <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation is done through the <code class="docutils literal notranslate"><span class="pre">rmw_implementation</span></code> <a class="reference external" href="https://index.ros.org/p/rmw_implementation/#jazzy">package</a>.
+Users of <code class="docutils literal notranslate"><span class="pre">rmw</span></code>, such as <code class="docutils literal notranslate"><span class="pre">rcl</span></code>, depend on the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> package for the interface (headers) and some utility functions.
+They also depend on the <code class="docutils literal notranslate"><span class="pre">rmw_implementation</span></code> package to get the actual implementation.</p>
+<p>By default, ROS 2 allows you to choose which <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation to use at runtime.
+This is convenient for comparing two implementations on the same machine, and it lets ROS 2 distribute a single set of binaries that is compatible with multiple <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations.
+The <a class="reference internal" href="../../How-To-Guides/Working-with-multiple-RMW-implementations.html"><span class="doc">implementation is selected at runtime</span></a> through the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable, or, if that variable is unset, a default <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation is loaded.</p>
+<p>This is accomplished by the <code class="docutils literal notranslate"><span class="pre">rmw_implementation</span></code> package, which acts as a proxy for an actual <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+It works by creating placeholder <code class="docutils literal notranslate"><span class="pre">rmw</span></code> functions.
+When they are called, it will <code class="docutils literal notranslate"><span class="pre">dlopen()</span></code> the appropriate library for the selected <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation and then look up the corresponding symbols in the loaded shared library using the <code class="docutils literal notranslate"><span class="pre">dlsym()</span></code> function before calling them.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rmw_implementation</span></code> package can be configured at build-time to change the default option or disable runtime selection.
+The default implementation can be selected at build-time with the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> CMake variable (e.g., <code class="docutils literal notranslate"><span class="pre">-DRMW_IMPLEMENTATION=rmw_other</span></code>) or the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable.
+If only one implementation is available at build-time, or if runtime selection is disabled (<code class="docutils literal notranslate"><span class="pre">-DRMW_IMPLEMENTATION_DISABLE_RUNTIME_SELECTION=ON</span></code>), the <code class="docutils literal notranslate"><span class="pre">rmw_implementation</span></code> target will be a simple <code class="docutils literal notranslate"><span class="pre">INTERFACE</span></code> library for the single implementation.</p>
+<p>Because of the proxy mechanism and the CMake logic described above, an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation that does not implement all of the functions in the interface will only fail at runtime, when the symbol lookup fails, as opposed to failing at build-time (specifically at link-time) if runtime selection is disabled.</p>
+</section>
+</section>
+<section id="features">
+<h2>Features<a class="headerlink" href="#features" title="Link to this heading"></a></h2>
+<p>This section goes over the main features of the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface, which the underlying middleware must support or deal with.
+Depending on the middleware – and how similar it is to the features expected by the interface – the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation may be more or less trivial, i.e., it might have to do more “glue” work.
+For some non-critical features or configuration options, the implementation can indicate that they are not supported through <code class="docutils literal notranslate"><span class="pre">rmw_feature_supported()</span></code> or by returning <code class="docutils literal notranslate"><span class="pre">RMW_RET_UNSUPPORTED</span></code>.
+In any case, any special behavior of the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation should ideally be documented.</p>
+<section id="topics-pub-sub-services">
+<h3>Topics, pub/sub, services<a class="headerlink" href="#topics-pub-sub-services" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../../Concepts/Basic/About-Topics.html"><span class="doc">Topics</span></a> are a common concept in publish/subscribe middleware.
+However, ROS 2 has its own topic name conventions, which is validated using <code class="docutils literal notranslate"><span class="pre">rmw_validate_full_topic_name()</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation simply has to use the given (resolved) topic name.
+This might involve adapting or mangling the ROS topic name to fit the underlying middleware’s topic name conventions or constraints, or encode useful information.
+For example, a pub/sub topic called <code class="docutils literal notranslate"><span class="pre">/chatter</span></code> is usually mangled into <code class="docutils literal notranslate"><span class="pre">rt/chatter</span></code> for DDS-based implementations, making ROS topics on DDS easily distinguishable from normal DDS topics.
+See the <a class="reference external" href="https://design.ros2.org/articles/topic_and_service_names.html#mapping-of-ros-2-topic-and-service-names-to-dds-concepts">“Mapping of ROS 2 Topic and Service Names to DDS Concepts” section in this design document</a>.
+For Zenoh, the domain ID, resolved topic name, topic type name, and topic type hash are <a class="reference external" href="https://github.com/ros2/rmw_zenoh/blob/jazzy/docs/design.md#topic-and-service-name-mapping-to-zenoh-key-expressions">encoded in the underlying Zenoh key</a> to avoid communications between different ROS topic names &amp; types.</p>
+<p>As for <a class="reference internal" href="../../Concepts/Basic/About-Services.html"><span class="doc">services</span></a>, they are not always natively supported by the underlying middleware.
+For DDS-based implementations, they are simply built on top of pub/sub: 1 request topic and 1 response topic.
+<a class="footnote-reference brackets" href="#fn-dds-rpc" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>
+On the other hand, Zenoh natively supports services through <a class="reference external" href="https://github.com/ros2/rmw_zenoh/blob/jazzy/docs/design.md#service-servers">queryables</a>, so they are used to implement services in <code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code>.</p>
+<p>Note that, while services are a part of the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface, <a class="reference internal" href="../../Concepts/Basic/About-Actions.html"><span class="doc">actions</span></a> are not.
+They are an <code class="docutils literal notranslate"><span class="pre">rcl</span></code> concept implemented in the <code class="docutils literal notranslate"><span class="pre">rcl_action</span></code> package on top of services and pub/sub.</p>
+</section>
+<section id="nodes">
+<h3>Nodes<a class="headerlink" href="#nodes" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../../Concepts/Basic/About-Nodes.html"><span class="doc">Nodes</span></a> are mostly a ROS concept.
+Neither DDS nor Zenoh has a corresponding concept, so they are mostly a logical concept in the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+Topic names get resolved with the node namespace/name, if needed, by <code class="docutils literal notranslate"><span class="pre">rcl</span></code> before they are passed to <code class="docutils literal notranslate"><span class="pre">rmw</span></code> when creating a pub/sub object.
+Implementations just have to make sure to include nodes in <a class="reference internal" href="#rmw-impl-guide-introspection"><span class="std std-ref">introspection data</span></a>.</p>
+</section>
+<section id="wait-sets-and-waiting">
+<span id="rmw-impl-guide-waitsets"></span><h3>Wait sets and waiting<a class="headerlink" href="#wait-sets-and-waiting" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../../Concepts/Intermediate/About-Executors.html"><span class="doc">Executors</span></a> are responsible for triggering user-provided callbacks when a new message is received, for example.
+Executors are implemented at the client library level (<code class="docutils literal notranslate"><span class="pre">rclcpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rclpy</span></code>), but they rely on the underlying middleware to wait for new messages using a polling mechanism.
+This is done using wait sets, which allow waiting on different entities at the same time in a standard way, e.g., subscriptions, service clients, and service servers.
+The <code class="docutils literal notranslate"><span class="pre">rmw_wait()</span></code> <a class="reference external" href="https://docs.ros.org/en/jazzy/p/rmw/generated/function_rmw_8h_1a5f480dd59075e80288fb596b2951be2b.html">function</a> is called with lists of entities to wait on, as well as an implementation-specific wait set object.
+It adds all entities to the wait set and asks it to wait until at least one entity has new data available or until it times out.
+Then the executor checks the lists of entities to see which ones have new data available and triggers the corresponding callbacks.</p>
+<p>The key mechanism here is the ability to check if a given entity is ready, e.g., check if a subscription has a new message.
+Then waiting simply involves continuously checking entities one at a time until one is ready or until the wait times out.</p>
+<p>Take a look at how <code class="docutils literal notranslate"><span class="pre">rmw_email_cpp</span></code> <a class="reference external" href="https://github.com/christophebedard/rmw_email/blob/72742241d55f306d1dddcaf5dd6a5d6c2d402433/rmw_email_cpp/src/rmw_wait.cpp#L133">implements wait sets and waiting</a> and dig down to the middleware, <code class="docutils literal notranslate"><span class="pre">email</span></code>, since it’s fairly simple.</p>
+</section>
+<section id="taking-data">
+<h3>Taking data<a class="headerlink" href="#taking-data" title="Link to this heading"></a></h3>
+<p>Once an <a class="reference internal" href="#rmw-impl-guide-waitsets"><span class="std std-ref">executor is done waiting</span></a> and there is a new message, request, or response, it takes it from the middleware and triggers the corresponding callback.
+For instance, <code class="docutils literal notranslate"><span class="pre">rmw_take()</span></code> is called with a subscription and a type-erased pointer to an instance of the corresponding message type to write to.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rmw_email_cpp</span></code> takes the new message (YAML string) from the underlying email middleware subscription object, and converts it into a ROS message by writing into the provided message.</p>
+</section>
+<section id="metadata-gids-timestamps-sequence-numbers">
+<h3>Metadata: GIDs, timestamps, sequence numbers<a class="headerlink" href="#metadata-gids-timestamps-sequence-numbers" title="Link to this heading"></a></h3>
+<p>Aside from actual user-specified data, message publications, service requests, service responses, and so on also have metadata associated with them:</p>
+<ul>
+<li><p>GID: globally-unique ID that identifies an entity (e.g., pub, sub, client, server)</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The GID for an entity should be unique within a ROS domain and should be the same when reported both locally and remotely.
+For example, the publisher GID for a message being published should be the same publisher GID reported on the other side, when that message is received by a subscription.
+<a class="footnote-reference brackets" href="#fn-gid-remote-matching" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Source &amp; received timestamps: publication &amp; subscription reception timestamps, respectively</p></li>
+<li><p>Publication &amp; reception sequence numbers</p></li>
+</ul>
+<p>This means that service request metadata includes the GID of the client that made the request and the request sequence number.
+Service response metadata also includes the client GID &amp; sequence number of the request it is responding to.</p>
+<p>This metadata is available as structs through <code class="docutils literal notranslate"><span class="pre">rmw_take_with_info()</span></code> for subscription messages and <code class="docutils literal notranslate"><span class="pre">rmw_take_{request,response}()</span></code> for service requests/responses, which are wrapped &amp; provided to user callbacks by the client libraries.</p>
+<p>Part of this metadata might be natively supported and provided by the underlying middleware, while another part might have to be included and transmitted alongside the application data by the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+For instance, DDS natively supports all of it for pub/sub through DDS sample info, but the client request metadata needs to be wrapped alongside the service response data by the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+<code class="docutils literal notranslate"><span class="pre">email</span></code> natively supports all of this metadata, which is included in standard email headers (i.e., not in the email body).</p>
+</section>
+<section id="type-support">
+<span id="rmw-impl-guide-typesupport"></span><h3>Type support<a class="headerlink" href="#type-support" title="Link to this heading"></a></h3>
+<p>To bridge the gap between ROS 2 <a class="reference internal" href="../../Concepts/Basic/About-Interfaces.html"><span class="doc">interfaces</span></a> (specifically <a class="reference internal" href="../Beginner-Client-Libraries/Custom-ROS2-Interfaces.html"><span class="doc">custom interfaces</span></a>) and the underlying middleware, some glue code is needed.
+This is referred to as <a class="reference internal" href="../../Concepts/Advanced/About-Internal-Interfaces.html#type-specific-interfaces"><span class="std std-ref">type support</span></a>.
+When publishing a message of type <a class="reference external" href="https://docs.ros.org/en/jazzy/p/std_msgs/msg/String.html">std_msgs/msg/String</a>, <code class="docutils literal notranslate"><span class="pre">rmw_publish()</span></code> only gets a <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*</span></code> to the message, which could point to a C++ instance, or a C instance, and so on.
+The pointer will be interpreted based on the type support information provided when the publisher was created.</p>
+<p>First, code is generated for each combination of interface type and user-facing language, independent of the underlying middleware.
+For example, for the <a class="reference external" href="https://docs.ros.org/en/jazzy/p/std_msgs/msg/String.html">std_msgs/msg/String</a> message type, data structures are generated:</p>
+<ol class="arabic simple">
+<li><p>C++: <code class="docutils literal notranslate"><span class="pre">std_msgs/msg/string.hpp</span></code> header with <code class="docutils literal notranslate"><span class="pre">std_msgs::msg::String</span></code> class generated by the <code class="docutils literal notranslate"><span class="pre">rosidl_generator_cpp</span></code> package</p></li>
+<li><p>C: <code class="docutils literal notranslate"><span class="pre">std_msgs/msg/string.h</span></code> header with <code class="docutils literal notranslate"><span class="pre">std_msgs__msg__String</span></code> struct generated by the <code class="docutils literal notranslate"><span class="pre">rosidl_generator_c</span></code> package</p></li>
+<li><p>Python: <code class="docutils literal notranslate"><span class="pre">std_msgs</span></code> module with <code class="docutils literal notranslate"><span class="pre">std_msgs.msg.String</span></code> class (which is just a wrapper around the C struct) generated by the <code class="docutils literal notranslate"><span class="pre">rosidl_generator_py</span></code> package</p></li>
+<li><p>(and so on, e.g., for Rust)</p></li>
+</ol>
+<p>Second, for the underlying middleware to be able to send and receive messages, it needs to know how to interpret the user-facing data structure.
+This is one of the most critical parts of an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+There are two options: <a class="reference internal" href="../../Concepts/Advanced/About-Internal-Interfaces.html#internal-interfaces-static-type-support"><span class="std std-ref">static type support</span></a> and <a class="reference internal" href="../../Concepts/Advanced/About-Internal-Interfaces.html#internal-interfaces-dynamic-type-support"><span class="std std-ref">dynamic type support</span></a>.
+Static type support involves generating middleware-specific code for each interface.
+For example, <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_fastrtps_cpp</span></code> generates code to serialize/deserialize C++ classes of each interface type into CDR using <a class="reference external" href="https://github.com/eProsima/Fast-CDR">Fast CDR</a> for <code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_cpp</span></code> to pass on to Fast DDS.
+<a class="footnote-reference brackets" href="#fn-ts-fastrtps" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>
+<code class="docutils literal notranslate"><span class="pre">rmw_connextdds</span></code> and even <code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code> use CDR for serialization, so they use this type support package as well.
+On the other hand, dynamic type support involves generating a bit of middleware-independent code that provides generic information about each interface type.
+<a class="footnote-reference brackets" href="#fn-ts-dynamic" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p>
+<p>This information can be used at runtime by any <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation to interpret a type-erased pointer to data: names &amp; types of fields, functions to read from/write to fields depending on their type, functions to get the size of an array field, etc.
+For C++, this is <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_introspection_cpp</span></code>, which is used by <code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_dynamic_cpp</span></code> (hence the “dynamic” part), for example.</p>
+<p>Dynamic type support is generally slower than static type support at runtime because it has to iterate over each message field, figure out what type it is, and then process it, e.g., serialize it.
+Static type support knows exactly how to process the message thanks to the code it generated for each interface type.
+This is why most <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations use static type support.
+However, dynamic type support does not require generating middleware-specific code.
+Choosing between static and dynamic type support is an orthogonal decision to the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation itself.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rmw_email_cpp</span></code> uses dynamic type support to convert messages to and from YAML string to be sent over email.
+It gets the type support introspection information, and passes it and the message to an external/experimental package, <a class="reference external" href="https://github.com/osrf/dynamic_message_introspection/">dynmsg</a>, which converts the message to/from YAML.
+The YAML object is then sent as a YAML-formatted string via email using the underlying middleware.
+When a new message is received by the middleware, the YAML string is converted into a message.</p>
+</section>
+<section id="domain-id">
+<h3>Domain ID<a class="headerlink" href="#domain-id" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../../Concepts/Intermediate/About-Domain-ID.html"><span class="doc">Domain IDs</span></a> are a way to have separate logical networks on the same physical network.
+It is a native feature of DDS, but not Zenoh.
+DDS achieves this by using the domain ID as a network port offset, while Zenoh implements it by making the domain ID the first component of the internal Zenoh key corresponding to each ROS 2 topic.</p>
+</section>
+<section id="quality-of-service-qos">
+<h3>Quality of service (QoS)<a class="headerlink" href="#quality-of-service-qos" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../../Concepts/Intermediate/About-Quality-of-Service-Settings.html"><span class="doc">Quality of service settings</span></a> in ROS 2 are largely derived from DDS.
+Basic QoS policies like history, depth, and durability are the same as ROS 1’s, but more advanced policies simply come from DDS.
+Implementations may simply ignore some settings.
+For instance, <code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code> doesn’t implement the deadline and lifespan QoS policies.</p>
+<p>One important aspect of QoS is that two profiles, e.g., a publisher’s profile and a subscription’s profile, may be incompatible, meaning they cannot communicate.
+It is up to the implementation to decide if two QoS profiles are compatible: <code class="docutils literal notranslate"><span class="pre">rmw_qos_profile_check_compatible()</span></code>.
+DDS-based implementations rely on <code class="docutils literal notranslate"><span class="pre">rmw_dds_common::qos_profile_check_compatible()</span></code>, since <a class="reference internal" href="../../Concepts/Intermediate/About-Quality-of-Service-Settings.html#about-qos-compatibilities"><span class="std std-ref">QoS profile compatibility</span></a> is standard in DDS.
+In Zenoh, <a class="reference external" href="https://github.com/ros2/rmw_zenoh/blob/jazzy/docs/design.md#quality-of-service">QoS settings are essentially never incompatible</a>.</p>
+<p>To support a universal “default” behavior, QoS policies include a <code class="docutils literal notranslate"><span class="pre">*_SYSTEM_DEFAULT</span></code> setting (e.g., <code class="docutils literal notranslate"><span class="pre">rmw_qos_reliability_policy_t</span></code>’s <code class="docutils literal notranslate"><span class="pre">RMW_QOS_POLICY_RELIABILITY_SYSTEM_DEFAULT</span></code>), which leaves the value up to the middleware implementation.
+Then the <code class="docutils literal notranslate"><span class="pre">rmw_*_get_actual_qos()</span></code> functions retrieve the actual QoS profile used by the implementation.</p>
+</section>
+<section id="ros-graph-introspection">
+<span id="rmw-impl-guide-introspection"></span><h3>ROS graph introspection<a class="headerlink" href="#ros-graph-introspection" title="Link to this heading"></a></h3>
+<p>Nodes are able to get a list of other nodes, topics, etc.
+This also allows publishers to know if any subscriptions exist for their topic, for example.
+This same mechanism is used to <a class="reference internal" href="../Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html"><span class="doc">list nodes</span></a>, <a class="reference internal" href="../Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html"><span class="doc">topics</span></a>, and so on with the ROS 2 CLI: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code>, etc.</p>
+<p>This is supported by a number of <code class="docutils literal notranslate"><span class="pre">rmw</span></code> functions: <code class="docutils literal notranslate"><span class="pre">rmw_get_node_names()</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_get_topic_names_and_types()</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_publisher_count_matched_subscriptions()</span></code>, and many more.
+While the implementation is not specified by the interface, <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations usually maintain a cache of the ROS graph.
+When they create a new entity (e.g., node, publisher, subscription, service, client), they note it in their internal graph cache and notify other participants through a middleware-specific mechanism so that they can add it to their cache.
+The graph cache belongs to the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> context, so it is initialized when <code class="docutils literal notranslate"><span class="pre">rmw_init()</span></code> is called.
+This context indirectly belongs to the <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> context (e.g., initialized by <code class="docutils literal notranslate"><span class="pre">rclcpp::init()</span></code>), so there is usually only one graph cache per process.</p>
+<p>Since DDS-based <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations are very similar in this regard, they share a common graph cache implementation in the <code class="docutils literal notranslate"><span class="pre">rmw_dds_common</span></code> <a class="reference external" href="https://github.com/ros2/rmw_dds_common">package</a>.
+It uses an internal topic (usually <code class="docutils literal notranslate"><span class="pre">ros_discovery_info</span></code>) to share information about new entities.
+<code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code> <a class="reference external" href="https://github.com/ros2/rmw_zenoh/blob/jazzy/docs/design.md#graph-cache">creates a Zenoh liveliness token</a> with the entity type &amp; info and shares it with other participants.</p>
+</section>
+<section id="events">
+<h3>Events<a class="headerlink" href="#events" title="Link to this heading"></a></h3>
+<p>Users can provide callbacks for publishers &amp; subscriptions to be triggered by the middleware (but executed by the client library) on certain events (<code class="docutils literal notranslate"><span class="pre">rmw_event_type_t</span></code>), such as <a class="reference internal" href="../../Concepts/Intermediate/About-Quality-of-Service-Settings.html#about-qos-qos-events"><span class="std std-ref">quality of service-related events</span></a> and <a class="reference internal" href="../../Concepts/Intermediate/About-Quality-of-Service-Settings.html#about-qos-matched-events"><span class="std std-ref">pub-sub match events</span></a>.
+Some of these events could be triggered on relevant changes to the graph cache.</p>
+</section>
+<section id="security">
+<h3>Security<a class="headerlink" href="#security" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../../Concepts/Intermediate/About-Security.html"><span class="doc">Security</span></a> is not well-specified by the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface; most of it is specified by <a class="reference internal" href="Security/Introducing-ros2-security.html"><span class="doc">SROS2</span></a>.
+The interface only defines a few security options as part of the context initialization options, <code class="docutils literal notranslate"><span class="pre">rmw_init_options_t</span></code>:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rmw_security_options_t</span></code>, which includes a security policy (enforce/permissive) and a path to a directory containing security artifacts, i.e., a keystore.
+These are set by <code class="docutils literal notranslate"><span class="pre">rcl</span></code> based on environment variables: <code class="docutils literal notranslate"><span class="pre">ROS_SECURITY_ENABLE</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">ROS_SECURITY_STRATEGY</span></code> and <code class="docutils literal notranslate"><span class="pre">ROS_SECURITY_KEYSTORE</span></code>.</p></li>
+<li><p>The name of a security enclave from the keystore to use for the given process.
+This is set, for example, through the <code class="docutils literal notranslate"><span class="pre">--enclave</span></code> option when running a node with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span></code>.</p></li>
+</ol>
+<p>However, in practice, the structure of the <a class="reference internal" href="Security/The-Keystore.html"><span class="doc">keystore</span></a> directory and its security enclaves is based on the DDS Security specification.
+Therefore, <a class="reference internal" href="Security/Introducing-ros2-security.html"><span class="doc">security artifacts generated</span></a> with the <code class="docutils literal notranslate"><span class="pre">sros2</span></code> package can only be directly used by DDS-based <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations.
+For <code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code>, <a class="reference external" href="https://github.com/ros2/rmw_zenoh/tree/jazzy/zenoh_security_tools">Zenoh-specific security configuration files can be generated</a> from <code class="docutils literal notranslate"><span class="pre">sros2</span></code>-generated artifacts using the <code class="docutils literal notranslate"><span class="pre">zenoh_security_tools</span></code> package and provided through the <code class="docutils literal notranslate"><span class="pre">ZENOH_SESSION_CONFIG_URI</span></code> environment variable, bypassing the <code class="docutils literal notranslate"><span class="pre">ROS_SECURITY_*</span></code> environment variables.</p>
+</section>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
+<section id="implementation-skeleton">
+<h3>Implementation skeleton<a class="headerlink" href="#implementation-skeleton" title="Link to this heading"></a></h3>
+<p>This section covers concrete steps to create the base files and directories for the new implementation package, including special handling in <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.</p>
+<p>Start with the <a class="reference internal" href="../Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html"><span class="doc">package creation tutorial</span></a> to create an empty package.
+Then make the following changes:</p>
+<ol class="arabic">
+<li><p><code class="docutils literal notranslate"><span class="pre">package.xml</span></code></p>
+<blockquote>
+<div><ol class="arabic">
+<li><p>Define a package/implementation name</p>
+<blockquote>
+<div><p>The package name is also the name of the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation.
+It will be used to <a class="reference internal" href="#rmw-impl-guide-selection-mechanism"><span class="std std-ref">select the implementation</span></a> through the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable or CMake option, for example.
+The name usually starts with <code class="docutils literal notranslate"><span class="pre">rmw_</span></code> and is followed by the name of the underlying middleware.
+Most <a class="reference internal" href="../../Concepts/Intermediate/About-Different-Middleware-Vendors.html"><span class="doc">implementations in the ROS 2 ecosystem</span></a> then append a suffix such as <code class="docutils literal notranslate"><span class="pre">_cpp</span></code> to indicate that the implementation is written in C++.
+However, that is not required.
+Examples: <code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_cyclonedds_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_connextdds</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code>, and <code class="docutils literal notranslate"><span class="pre">rmw_email_cpp</span></code>.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- TODO replace with the actual implementation name --&gt;</span>
+<span class="nt">&lt;name&gt;</span>rmw_IMPLEMENTATION_NAME_cpp<span class="nt">&lt;/name&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Declare a dependency on <code class="docutils literal notranslate"><span class="pre">rmw</span></code></p>
+<blockquote>
+<div><p>Since the package will implement the interface declared in the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> package and will depend on some utility functions.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;depend&gt;</span>rmw<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Declare a dependency on the required type support packages</p>
+<blockquote>
+<div><p>See the <a class="reference internal" href="#rmw-impl-guide-typesupport"><span class="std std-ref">type support section</span></a> for details.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- keep or add what is necessary --&gt;</span>
+<span class="nt">&lt;depend&gt;</span>rosidl_typesupport_fastrtps_c<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>rosidl_typesupport_fastrtps_cpp<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>rosidl_typesupport_introspection_c<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>rosidl_typesupport_introspection_cpp<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Declare membership of the <code class="docutils literal notranslate"><span class="pre">rmw_implementation_packages</span></code> group</p>
+<blockquote>
+<div><p>This allows the <code class="docutils literal notranslate"><span class="pre">rmw_implementation</span></code> package to <a class="reference external" href="https://github.com/ros2/rmw_implementation/blob/4dd5d571a5bfa1a67183acf271dfa442932c7572/rmw_implementation/package.xml#L38">depend on the implementation</a> so that it gets built alongside other implementations, since no package otherwise explicitly depends on any <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations.
+This way it can be found and used if selected.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;member_of_group&gt;</span>rmw_implementation_packages<span class="nt">&lt;/member_of_group&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></p>
+<blockquote>
+<div><ol class="arabic">
+<li><p>Create the library target</p>
+<blockquote>
+<div><p>The library has to be a shared library.
+It should depend on <code class="docutils literal notranslate"><span class="pre">rmw</span></code> for headers and utility functions as well as the required type support packages.
+It will also depend on the underlying middleware.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">SHARED</span>
+<span class="w">  </span><span class="s">src/file.cpp</span>
+<span class="w">  </span><span class="c"># ...</span>
+<span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">PUBLIC</span>
+<span class="w">  </span><span class="s">rmw::rmw</span>
+<span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">PRIVATE</span>
+<span class="w">  </span><span class="s">rosidl_typesupport_fastrtps_c::rosidl_typesupport_fastrtps_c</span>
+<span class="w">  </span><span class="s">rosidl_typesupport_fastrtps_cpp::rosidl_typesupport_fastrtps_cpp</span>
+<span class="w">  </span><span class="s">rosidl_typesupport_introspection_c::rosidl_typesupport_introspection_c</span>
+<span class="w">  </span><span class="s">rosidl_typesupport_introspection_cpp::rosidl_typesupport_introspection_cpp</span>
+<span class="w">  </span><span class="c"># TODO add any implementation-specific dependencies, e.g., underlying middleware</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Configure the implementation library target</p>
+<blockquote>
+<div><p>In practice, this simply makes symbols hidden by default to hide internal symbols, i.e., non-<code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface symbols.
+If the implementation is written in C (not common), specify <code class="docutils literal notranslate"><span class="pre">LANGUAGE</span> <span class="pre">&quot;C&quot;</span></code>.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">configure_rmw_library</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Register the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</p>
+<blockquote>
+<div><p>This registers the implementation in the <a class="reference internal" href="../../How-To-Guides/Ament-CMake-Documentation.html#ament-cmake-doc-adding-resources"><span class="std std-ref">ament index</span></a> so that it can be found at build-time (<code class="docutils literal notranslate"><span class="pre">get_available_rmw_implementations()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_rmw_typesupport()</span></code>) or at runtime (<code class="docutils literal notranslate"><span class="pre">ament_index_cpp::get_resources(&quot;rmw_typesupport&quot;)</span></code>).
+It also registers the languages that the implementation supports and the list of type support packages.
+For example, if the implementation only uses type support introspection (i.e., dynamic and not static) for C and C++ messages:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">register_rmw_implementation</span><span class="p">(</span>
+<span class="w">  </span><span class="s2">&quot;c:rosidl_typesupport_introspection_c&quot;</span>
+<span class="w">  </span><span class="s2">&quot;cpp:rosidl_typesupport_introspection_cpp&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Install and export target</p>
+<blockquote>
+<div><div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">install</span><span class="p">(</span>
+<span class="w">  </span><span class="s">TARGETS</span><span class="w"> </span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="w">  </span><span class="s">EXPORT</span><span class="w"> </span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="w">  </span><span class="s">ARCHIVE</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">  </span><span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">  </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span>
+<span class="p">)</span>
+
+<span class="nb">ament_export_targets</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="p">)</span>
+<span class="c"># ament_export_libraries(${PROJECT_NAME})  # Old-style CMake</span>
+
+<span class="c"># ...</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="interface-functions-implementation">
+<h3>Interface functions implementation<a class="headerlink" href="#interface-functions-implementation" title="Link to this heading"></a></h3>
+<p>The first step is to define the C interface functions declared in the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> headers.
+Start with empty functions that simply return <code class="docutils literal notranslate"><span class="pre">RMW_RET_OK</span></code>, and then implement them one by one in the order in which they are likely to be called at runtime.
+For example: <code class="docutils literal notranslate"><span class="pre">rmw_init()</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_create_node()</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_create_publisher()</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_create_subscription()</span></code>, and so on.
+This will allow building and running/testing the implementation incrementally.</p>
+<p>Most <code class="docutils literal notranslate"><span class="pre">rmw</span></code> functions have to perform input validation, as defined by the function’s documentation.
+There are various utility macros to simplify this, such as <code class="docutils literal notranslate"><span class="pre">RMW_CHECK_ARGUMENT_FOR_NULL()</span></code> and <code class="docutils literal notranslate"><span class="pre">RMW_CHECK_TYPE_IDENTIFIERS_MATCH()</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rmw</span></code> structs usually include a type-erased pointer (or sometimes an opaque pointer) for <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation-specific data.
+For instance, <code class="docutils literal notranslate"><span class="pre">rmw_publisher_t</span></code> has a <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*</span> <span class="pre">data</span></code>.
+The implementation can place whatever it wants there, e.g., a pointer to an internal object that wraps the underlying middleware’s publisher object and any relevant information, like type support.
+This data/object can be fetched and used later when <code class="docutils literal notranslate"><span class="pre">rmw_publish()</span></code> is called with the corresponding <code class="docutils literal notranslate"><span class="pre">rmw_publisher_t</span></code>.
+To make sure that a different <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation doesn’t try to interpret this data, <code class="docutils literal notranslate"><span class="pre">rmw_publisher_t</span></code> includes the name of the implementation in its <code class="docutils literal notranslate"><span class="pre">implementation_identifier</span></code> field.</p>
+</section>
+<section id="id6">
+<h3>Type support<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Type support structs can be confusing.
+Here is an example for message type support for publishers/subscriptions.</p>
+<p>A publisher is created through <code class="docutils literal notranslate"><span class="pre">rmw_create_publisher()</span></code>, which takes in a handle for the type support information: <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">rosidl_message_type_support_t</span> <span class="pre">*</span></code>.
+This is the base language-dependent type support: <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_c</span></code> / <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_cpp</span></code>.
+From this, we can get the concrete type support handle, depending on the available type supports, e.g., <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_fastrtps_c</span></code> / <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_fastrtps_cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_introspection_c</span></code> / <code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_introspection_cpp</span></code>.
+The confusing part is that these are also of type <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">rosidl_message_type_support_t</span> <span class="pre">*</span></code>!
+However, the concrete type support handles are the ones that contain actual useful information.
+See <a class="reference external" href="https://github.com/christophebedard/rmw_email/blob/f5e622bab24edaad8e0da054c7dbc698c6fb809c/rmw_email_cpp/src/type_support.cpp#L29-L62">this example function</a>, which extracts the concrete C or C++ dynamic message type support handle (<code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_introspection_{c,cpp}</span></code>) given a base type support handle (<code class="docutils literal notranslate"><span class="pre">rosidl_typesupport_{c,cpp}</span></code>).
+Publishers created by <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> will use C++ type support, while publishers created by <code class="docutils literal notranslate"><span class="pre">rclpy</span></code> will use C type support, since Python messages get converted into C messages.
+The <code class="docutils literal notranslate"><span class="pre">/rosout</span></code> publisher is managed by <code class="docutils literal notranslate"><span class="pre">rcl</span></code>, which is written in C, so it uses C type support.</p>
+<p>Then, using the concrete type support handle’s type-erased pointer, <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">void</span> <span class="pre">*</span> <span class="pre">data</span></code>, we get type support-specific information.
+For example, for C++ dynamic type support, this will be a <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">rosidl_typesupport_introspection_cpp::MessageMembers</span> <span class="pre">*</span></code>, which contains information about each field of the message.
+See <a class="reference external" href="https://github.com/christophebedard/rmw_email/blob/f5e622bab24edaad8e0da054c7dbc698c6fb809c/rmw_email_cpp/src/conversion.cpp#L116-L153">this example function</a>, which extracts language-dependent type support information from the concrete type support handle.
+The information is used to read the type-erased message pointer and convert the message to a YAML object and then convert that to a string for the underlying middleware to publish.</p>
+<p>Service type support is similar, but <code class="docutils literal notranslate"><span class="pre">rosidl_service_type_support_t</span></code> points to separate type support information for the request and response message types.</p>
+</section>
+</section>
+<section id="tests">
+<h2>Tests<a class="headerlink" href="#tests" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> package contains some tests, but they are mostly for utilities (e.g., getting zero-initialized structs) and non-implementation-specific functions such as topic/node name/namespace validation.</p>
+<p>As for testing the new <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation, the <code class="docutils literal notranslate"><span class="pre">test_rmw_implementation</span></code> package <a class="reference external" href="https://github.com/ros2/rmw_implementation/tree/jazzy/test_rmw_implementation/test">contains tests for the interface</a>.
+Test executables are defined first and then a CMake function creates test targets for a given <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation by setting the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable.
+<code class="docutils literal notranslate"><span class="pre">rmw_implementation_cmake</span></code>’s <code class="docutils literal notranslate"><span class="pre">call_for_each_rmw_implementation()</span></code> is called and is provided with this CMake function, which is called with each available implementation.
+See the <a class="reference external" href="https://github.com/ros2/rmw_implementation/blob/jazzy/test_rmw_implementation/CMakeLists.txt">CMakeLists.txt file</a>.
+Many other packages, including the <code class="docutils literal notranslate"><span class="pre">test_rclcpp</span></code> test-only package, also <a class="reference external" href="https://github.com/ros2/system_tests/blob/jazzy/test_rclcpp/CMakeLists.txt">use this mechanism</a> to run tests against all available <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementations, otherwise tests are simply run with the default implementation.
+Packages can also use <code class="docutils literal notranslate"><span class="pre">get_available_rmw_implementations()</span></code> to get the actual list of available implementations.</p>
+<p>Some tests have implementation-specific code, which is done for various reasons, such as unsupported interface subsets.
+These tests can use <code class="docutils literal notranslate"><span class="pre">rmw</span></code>’s <code class="docutils literal notranslate"><span class="pre">rmw_get_implementation_identifier()</span></code> <a class="reference external" href="https://docs.ros.org/en/jazzy/p/rmw/generated/function_rmw_8h_1aeb8a815b9be5eb3f38ab28363ef63920.html">function</a> for this.</p>
+</section>
+<section id="middleware-and-rmw-implementation-specific-configuration">
+<h2>Middleware- and <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation-specific configuration<a class="headerlink" href="#middleware-and-rmw-implementation-specific-configuration" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface allows providing arbitrary implementation-specific configuration payloads for publishers and subscriptions through the type-erased <code class="docutils literal notranslate"><span class="pre">rmw_specific_publisher_payload</span></code> / <code class="docutils literal notranslate"><span class="pre">rmw_specific_subscription_payload</span></code> fields in <code class="docutils literal notranslate"><span class="pre">rmw_publisher_options_t</span></code> / <code class="docutils literal notranslate"><span class="pre">rmw_subscription_options_t</span></code>.
+This is set by users through <code class="docutils literal notranslate"><span class="pre">RMWImplementationSpecificPublisherPayload</span></code> / <code class="docutils literal notranslate"><span class="pre">RMWImplementationSpecificSubscriptionPayload</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code>, for example.
+This is an advanced, non-portable feature that is not currently used by any (tier 1) implementations.</p>
+<p>For a bit more flexibility, some implementations use environment variables: <code class="docutils literal notranslate"><span class="pre">RMW_FASTRTPS_*</span></code>, <code class="docutils literal notranslate"><span class="pre">RMW_CONNEXT_*</span></code>, etc.
+The underlying middleware may also be configurable through environment variables: <code class="docutils literal notranslate"><span class="pre">FASTDDS_*</span></code>, <code class="docutils literal notranslate"><span class="pre">ZENOH_*</span></code>, <code class="docutils literal notranslate"><span class="pre">CYCLONEDDS_*</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_*</span></code>, etc.
+For example, the <code class="docutils literal notranslate"><span class="pre">CYCLONEDDS_URI</span></code>, <code class="docutils literal notranslate"><span class="pre">FASTRTPS_DEFAULT_PROFILES_FILE</span></code>, and <code class="docutils literal notranslate"><span class="pre">ZENOH_SESSION_CONFIG_URI</span></code> environment variables can be used to provide a path to a full configuration file if the relevant middleware is used.</p>
+</section>
+<section id="footnotes">
+<h2>Footnotes<a class="headerlink" href="#footnotes" title="Link to this heading"></a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="fn-dds-rpc" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>There now is a DDS RPC specification, but <a class="reference external" href="https://design.ros2.org/articles/ros_on_dds.html#services-and-actions">it was not finalized and wasn’t implemented by DDS vendors back when ROS 2 was initially designed</a>.
+Since the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> interface is also officially DDS-agnostic, services are up to the <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation, which explains why <a class="reference internal" href="../../Concepts/Intermediate/About-Different-Middleware-Vendors.html#different-middleware-vendors-cross-vendor-communication"><span class="std std-ref">cross-DDS vendor communications are not guaranteed</span></a>, even if pub/sub generally works.</p>
+</aside>
+<aside class="footnote brackets" id="fn-gid-remote-matching" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>In practice, this is not always the case, so this requirement is somewhat relaxed.
+See <a class="reference external" href="https://github.com/ros2/rmw_cyclonedds/issues/377">ros2/rmw_cyclonedds#377</a>.</p>
+</aside>
+<aside class="footnote brackets" id="fn-ts-fastrtps" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>For example, the C++ message Fast CDR serialization/deserialization code generated for <a class="reference external" href="https://docs.ros.org/en/jazzy/p/std_msgs/msg/Header.html">std_msgs/msg/Header</a> is at <code class="docutils literal notranslate"><span class="pre">std_msgs/rosidl_typesupport_fastrtps_cpp/std_msgs/msg/detail/dds_fastrtps/header__type_support.cpp</span></code> under the <code class="docutils literal notranslate"><span class="pre">build/</span></code> directory.</p>
+</aside>
+<aside class="footnote brackets" id="fn-ts-dynamic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
+<p>For example, the C++ message introspection code generated for <a class="reference external" href="https://docs.ros.org/en/jazzy/p/std_msgs/msg/Header.html">std_msgs/msg/Header</a> is at <code class="docutils literal notranslate"><span class="pre">std_msgs/rosidl_typesupport_introspection_cpp/std_msgs/msg/detail/header__type_support.cpp</span></code> under the <code class="docutils literal notranslate"><span class="pre">build/</span></code> directory.</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ROS2-Tracing-Trace-and-Analyze.html" class="btn btn-neutral float-left" title="How to use ros2_tracing to trace and analyze an application" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Simulators/Simulation-Main.html" class="btn btn-neutral float-right" title="Simulators" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

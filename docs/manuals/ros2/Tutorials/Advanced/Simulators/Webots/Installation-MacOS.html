@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation (macOS) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Simulators/Webots/Installation-MacOS.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Setting up a robot simulation (Basic)" href="Setting-Up-Simulation-Webots-Basic.html" />
+    <link rel="prev" title="Installation (Windows)" href="Installation-Windows.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Advanced.html">Advanced</a></li>
+          <li class="breadcrumb-item"><a href="../Simulation-Main.html">Simulators</a></li>
+          <li class="breadcrumb-item"><a href="Simulation-Webots.html">Webots</a></li>
+      <li class="breadcrumb-item active">Installation (macOS)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="installation-macos">
+<h1>Installation (macOS)<a class="headerlink" href="#installation-macos" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Install the <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package and run simulation examples on macOS.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-the-vm-image" id="id4">1 Create the VM image</a></p></li>
+<li><p><a class="reference internal" href="#configure-the-vm" id="id5">2 Configure the VM</a></p></li>
+<li><p><a class="reference internal" href="#install-webots-ros2" id="id6">3 Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#launch-the-webots-ros2-universal-robot-example" id="id7">4 Launch the <code class="docutils literal notranslate"><span class="pre">webots_ros2_universal_robot</span></code> example</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package provides an interface between ROS 2 and Webots.
+It includes several sub-packages, including <code class="docutils literal notranslate"><span class="pre">webots_ros2_driver</span></code>, which allows you to start Webots and communicate with it.
+Other sub-packages are mainly examples that show multiple possible implementations using the interface.
+In this tutorial, you are going to install the package and learn how to run one of these examples.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>It is recommended to understand basic ROS principles covered in the beginner <a class="reference internal" href="../../../../Tutorials.html"><span class="doc">Tutorials</span></a>.
+In particular, <a class="reference internal" href="../../../Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html"><span class="doc">Creating a workspace</span></a> and <a class="reference internal" href="../../../Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html"><span class="doc">Creating a package</span></a> are useful prerequisites.</p>
+<p>It is necessary to install Webots natively on the mac in order to use the <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package in the virtual machine as explained below.
+You can follow the <a class="reference external" href="https://cyberbotics.com/doc/guide/installation-procedure">installation procedure</a> or <a class="reference external" href="https://github.com/cyberbotics/webots/wiki/macOS-installation/">build it from sources</a>.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<p>On macOS, a solution based on UTM virtual machines provides an improved user experience with ROS 2 compared to native macOS installation, as it runs ROS in a Linux environment.
+However, Webots should be installed natively on macOS and it will be able to communicate with the ROS nodes running in the Virtual Machine (VM).
+This solution allows for native 3D hardware acceleration for Webots.
+The VM runs all the ROS part (including RViz) and connects to the host machine through TCP to start Webots.
+A shared folder allows the script to transfer the world and other resource files from the VM to macOS where Webots is running.</p>
+<p>The following steps explain how to create the VM image with the installation of the <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> released package.
+It is also possible to install it from sources.</p>
+<section id="create-the-vm-image">
+<h3>1 Create the VM image<a class="headerlink" href="#create-the-vm-image" title="Link to this heading"></a></h3>
+<p>Install UTM on your macOS machine.
+The link can be found on the <a class="reference external" href="https://mac.getutm.app/">official UTM website</a>.</p>
+<p>Download the <code class="docutils literal notranslate"><span class="pre">.iso</span></code> image of <a class="reference external" href="https://cdimage.ubuntu.com/jammy/daily-live/current/">Ubuntu 22.04</a> for Humble and Rolling or <a class="reference external" href="https://cdimage.ubuntu.com/focal/daily-live/pending/">Ubuntu 20.04</a> for Foxy.
+Be sure to download the image corresponding to your CPU architecture.</p>
+<p>In the UTM software:</p>
+<ul class="simple">
+<li><p>Create a new image and choose <code class="docutils literal notranslate"><span class="pre">Virtualize</span></code> option.</p></li>
+<li><p>Select the ISO image you have downloaded in the <code class="docutils literal notranslate"><span class="pre">Boot</span> <span class="pre">ISO</span> <span class="pre">Image</span></code> field.</p></li>
+<li><p>Leave all hardware settings at default (including hardware acceleration disabled).</p></li>
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">Shared</span> <span class="pre">Directory</span></code> window, select a folder that will be used by <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> to transfer all the Webots assets to the host.
+In this example, the selected folder is <code class="docutils literal notranslate"><span class="pre">/Users/username/shared</span></code>.</p></li>
+<li><p>Leave all the remaining parameters as default.</p></li>
+<li><p>Start the VM.
+Note that you can select another shared folder each time you start the VM.</p></li>
+<li><p>During the first launch of the VM, install Ubuntu and choose a username for your account.
+In this example, the username is <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code>.</p></li>
+<li><p>Once Ubuntu is installed, close the VM, remove the iso image from the CD/DVD field and restart the VM.</p></li>
+</ul>
+</section>
+<section id="configure-the-vm">
+<h3>2 Configure the VM<a class="headerlink" href="#configure-the-vm" title="Link to this heading"></a></h3>
+<p>In this section, ROS 2 is installed in the VM and the shared folder is configured.
+The following instructions and commands are all run inside the VM.</p>
+<ul>
+<li><p>Open a terminal in the started VM and install the ROS 2 distribution you need by following the instructions in <a class="reference internal" href="../../../../Installation/Ubuntu-Install-Debs.html"><span class="doc">Ubuntu (deb packages)</span></a>:</p></li>
+<li><p>Create a folder in the VM to use as a shared folder.
+In this example, the shared folder in the VM is <code class="docutils literal notranslate"><span class="pre">/home/ubuntu/shared</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>/home/ubuntu/shared
+</pre></div>
+</div>
+</li>
+<li><p>To mount this folder to the host, execute the following command.
+Don’t forget to modify the path to the shared folder, if it is different in your case.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>9p<span class="w"> </span>-o<span class="w"> </span><span class="nv">trans</span><span class="o">=</span>virtio<span class="w"> </span>share<span class="w"> </span>/home/ubuntu/shared<span class="w"> </span>-oversion<span class="o">=</span>9p2000.L
+</pre></div>
+</div>
+</li>
+<li><p>To automatically mount this folder to the host when starting the VM, add the following line to <code class="docutils literal notranslate"><span class="pre">/etc/fstab</span></code>.
+Don’t forget to modify the path to the shared folder, if it is different in your case.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">share     /home/ubuntu/shared     9p      trans=virtio,version=9p2000.L,rw,_netdev,nofail 0       0</span>
+</pre></div>
+</div>
+</li>
+<li><p>The environment variable <code class="docutils literal notranslate"><span class="pre">WEBOTS_SHARED_FOLDER</span></code> must always be set in order for the package to work properly in the VM.
+This variable specifies the location of the shared folder that is used to exchange data between the host machine and the virtual machine (VM) to the <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package.
+The value to use for this variable should be in the format of <code class="docutils literal notranslate"><span class="pre">&lt;host</span> <span class="pre">shared</span> <span class="pre">folder&gt;:&lt;VM</span> <span class="pre">shared</span> <span class="pre">folder&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;host</span> <span class="pre">shared</span> <span class="pre">folder&gt;</span></code> is the path to the shared folder on the host machine and <code class="docutils literal notranslate"><span class="pre">&lt;VM</span> <span class="pre">shared</span> <span class="pre">folder&gt;</span></code> is the path to the same shared folder on the VM.</p>
+<p>In this example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">WEBOTS_SHARED_FOLDER</span><span class="o">=</span>/Users/username/shared:/home/ubuntu/shared
+</pre></div>
+</div>
+<p>You can add this command line to the <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> file to automatically set this environment variable when starting a new terminal.</p>
+</li>
+</ul>
+</section>
+<section id="install-webots-ros2">
+<h3>3 Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code><a class="headerlink" href="#install-webots-ros2" title="Link to this heading"></a></h3>
+<p>You can either install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> from the official released package, or install it from the latest up-to-date sources from <a class="reference external" href="https://github.com/cyberbotics/webots_ros2">Github</a>.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" role="tab" tabindex="0">Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> distributed package</button><button aria-controls="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" role="tab" tabindex="-1">Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> from sources</button></div><div aria-labelledby="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" class="sphinx-tabs-panel group-tab" id="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" role="tabpanel" tabindex="0"><p>Run the following command in the VM terminal.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-jazzy-webots-ros2
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" role="tabpanel" tabindex="0"><p>Install git.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>git
+</pre></div>
+</div>
+<p>Create a ROS 2 workspace with its <code class="docutils literal notranslate"><span class="pre">src</span></code> directory.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros2_ws/src
+</pre></div>
+</div>
+<p>Source the ROS 2 environment.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+<p>Retrieve the sources from Github.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
+<span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/cyberbotics/webots_ros2.git<span class="w"> </span>src/webots_ros2
+</pre></div>
+</div>
+<p>Install the package dependencies.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-pip<span class="w"> </span>python3-rosdep<span class="w"> </span>python3-colcon-common-extensions
+<span class="gp">$ </span>sudo<span class="w"> </span>rosdep<span class="w"> </span>init<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>update
+<span class="gp">$ </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>--rosdistro<span class="w"> </span>jazzy
+</pre></div>
+</div>
+<p>Build the package using <code class="docutils literal notranslate"><span class="pre">colcon</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build
+</pre></div>
+</div>
+<p>Source this workspace.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="launch-the-webots-ros2-universal-robot-example">
+<h3>4 Launch the <code class="docutils literal notranslate"><span class="pre">webots_ros2_universal_robot</span></code> example<a class="headerlink" href="#launch-the-webots-ros2-universal-robot-example" title="Link to this heading"></a></h3>
+<p>As mentioned in previous sections, the package uses the shared folder to communicate with Webots from the VM to the host.
+In order for Webots to be started on the host from the VM’s ROS package, a local TCP simulation server must be run.</p>
+<p>The server can be downloaded here: <a class="reference external" href="https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py">local_simulation_server.py</a>.
+Specify the Webots installation folder in <code class="docutils literal notranslate"><span class="pre">WEBOTS_HOME</span></code> environment variable (e.g. <code class="docutils literal notranslate"><span class="pre">/Applications/Webots.app</span></code>) and run the server using the following commands in a new terminal on the host (not in the VM):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">WEBOTS_HOME</span><span class="o">=</span>/Applications/Webots.app
+<span class="gp">$ </span>python3<span class="w"> </span>local_simulation_server.py
+</pre></div>
+</div>
+<p>In the VM, open a terminal and execute the following commands to start a package:</p>
+<p>First source the ROS 2 environment, if not done already.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+<p>If installed from sources, source your ROS 2 workspace, if not done already.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+<p>If not already set in <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>, set <code class="docutils literal notranslate"><span class="pre">WEBOTS_SHARED_FOLDER</span></code> (see previous sections for details).
+Be sure to change the paths according to the location of your respective directories.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">WEBOTS_SHARED_FOLDER</span><span class="o">=</span>/Users/username/shared:/home/ubuntu/shared
+</pre></div>
+</div>
+<p>Use the ROS 2 launch command to start demo packages (e.g. <code class="docutils literal notranslate"><span class="pre">webots_ros2_universal_robot</span></code>).</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>webots_ros2_universal_robot<span class="w"> </span>multirobot_launch.py
+</pre></div>
+</div>
+<p>If Webots is closed or the ROS 2 process is interrupted, the local server will automatically wait for a new package launch and the shared folder will be cleaned for the next run.</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Installation-Windows.html" class="btn btn-neutral float-left" title="Installation (Windows)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Setting-Up-Simulation-Webots-Basic.html" class="btn btn-neutral float-right" title="Setting up a robot simulation (Basic)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

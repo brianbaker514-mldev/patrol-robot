@@ -1,0 +1,399 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows (source) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Installation/Alternatives/Windows-Development-Setup.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="RHEL (source)" href="RHEL-Development-Setup.html" />
+    <link rel="prev" title="Ubuntu (binary)" href="Ubuntu-Install-Binary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Installation.html">Installation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Ubuntu-Install-Debs.html">Ubuntu (deb packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Windows-Install-Binary.html">Windows (binary)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RHEL-Install-RPMs.html">RHEL (RPM packages)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Alternatives.html">Alternatives</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Ubuntu-Development-Setup.html">Ubuntu (source)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Ubuntu-Install-Binary.html">Ubuntu (binary)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Windows (source)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RHEL-Development-Setup.html">RHEL (source)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RHEL-Install-Binary.html">RHEL (binary)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="macOS-Development-Setup.html">macOS (source)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Latest-Development-Setup.html">Latest development (source)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Maintaining-a-Source-Checkout.html">Maintain source checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Testing.html">Testing with pre-release binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../RMW-Implementations.html">RMW implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ROS-2-Mirrors.html">Mirrors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Snapshot-Repository.html">Installing from the snapshot repository</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Installation.html">Installation</a></li>
+          <li class="breadcrumb-item"><a href="../Alternatives.html">Alternatives</a></li>
+      <li class="breadcrumb-item active">Windows (source)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="windows-source">
+<h1>Windows (source)<a class="headerlink" href="#windows-source" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#system-requirements" id="id2">System requirements</a></p>
+<ul>
+<li><p><a class="reference internal" href="#language-support" id="id3">Language support</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#create-a-location-for-the-ros-2-installation" id="id4">Create a location for the ROS 2 installation</a></p></li>
+<li><p><a class="reference internal" href="#increase-the-windows-maximum-path-length" id="id5">Increase the Windows maximum path length</a></p></li>
+<li><p><a class="reference internal" href="#install-prerequisites" id="id6">Install prerequisites</a></p>
+<ul>
+<li><p><a class="reference internal" href="#install-msvc" id="id7">Install MSVC</a></p></li>
+<li><p><a class="reference internal" href="#install-pixi" id="id8">Install pixi</a></p></li>
+<li><p><a class="reference internal" href="#install-dependencies" id="id9">Install dependencies</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#build-ros-2" id="id10">Build ROS 2</a></p>
+<ul>
+<li><p><a class="reference internal" href="#source-the-msvc-compiler" id="id11">Source the MSVC compiler</a></p></li>
+<li><p><a class="reference internal" href="#source-the-pixi-environment" id="id12">Source the pixi environment</a></p></li>
+<li><p><a class="reference internal" href="#get-ros-2-code" id="id13">Get ROS 2 code</a></p></li>
+<li><p><a class="reference internal" href="#install-additional-rmw-implementations-optional" id="id14">Install additional RMW implementations (optional)</a></p></li>
+<li><p><a class="reference internal" href="#build-the-code-in-the-workspace" id="id15">Build the code in the workspace</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#setup-environment" id="id16">Setup environment</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id1" id="id17">Source the pixi environment</a></p></li>
+<li><p><a class="reference internal" href="#source-the-ros-2-environment" id="id18">Source the ROS 2 environment</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#try-some-examples" id="id19">Try some examples</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id20">Next steps</a></p></li>
+<li><p><a class="reference internal" href="#stay-up-to-date" id="id21">Stay up to date</a></p></li>
+<li><p><a class="reference internal" href="#troubleshoot" id="id22">Troubleshoot</a></p></li>
+<li><p><a class="reference internal" href="#uninstall" id="id23">Uninstall</a></p></li>
+</ul>
+</nav>
+<p>This page explains how to setup a development environment for ROS 2 on Windows.</p>
+<section id="system-requirements">
+<h2>System requirements<a class="headerlink" href="#system-requirements" title="Link to this heading"></a></h2>
+<p>Only Windows 10 is supported.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>We recommend using a clean Windows environment for the build, such as a fresh install, Docker container, or Virtual Machine.
+This is because existing software, such as other Python versions, can pollute the build configuration and cause compilation errors.</p>
+</div>
+<section id="language-support">
+<h3>Language support<a class="headerlink" href="#language-support" title="Link to this heading"></a></h3>
+<p>Make sure you have a locale which supports <code class="docutils literal notranslate"><span class="pre">UTF-8</span></code>.
+For example, for a Chinese-language Windows 10 installation, you may need to install an <a class="reference external" href="https://support.microsoft.com/en-us/windows/language-packs-for-windows-a5094319-a92d-18de-5b53-1cfc697cfca8">English language pack</a>.</p>
+</section>
+</section>
+<section id="create-a-location-for-the-ros-2-installation">
+<h2>Create a location for the ROS 2 installation<a class="headerlink" href="#create-a-location-for-the-ros-2-installation" title="Link to this heading"></a></h2>
+<p>This location will contain both the installed binary packages, plus the ROS 2 installation itself.</p>
+<p>Start a powershell session (usually by clicking on the start menu, then typing <code class="docutils literal notranslate"><span class="pre">powershell</span></code>).</p>
+<p>Then create a directory to store the installation.
+Because of Windows path-length limitations, this should be as short as possible.
+We’ll use <code class="docutils literal notranslate"><span class="pre">C:\dev</span></code> for the rest of these instructions.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>md<span class="w"> </span>C:<span class="se">\d</span>ev
+</pre></div>
+</div>
+</section>
+<section id="increase-the-windows-maximum-path-length">
+<h2>Increase the Windows maximum path length<a class="headerlink" href="#increase-the-windows-maximum-path-length" title="Link to this heading"></a></h2>
+<p>By default, Windows is restricted to a maximum path length (MAX_PATH) of 260 characters.
+The ROS 2 build will use significantly longer path lengths, so we will increase that.
+Using the powershell session you started above, run the following:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>New-ItemProperty<span class="w"> </span>-Path<span class="w"> </span><span class="s2">&quot;HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem&quot;</span><span class="w"> </span>-Name<span class="w"> </span><span class="s2">&quot;LongPathsEnabled&quot;</span><span class="w"> </span>-Value<span class="w"> </span><span class="m">1</span><span class="w"> </span>-PropertyType<span class="w"> </span>DWORD<span class="w"> </span>-Force
+</pre></div>
+</div>
+<p>You can read more about this limitation in <a class="reference external" href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=registry">Microsoft’s documentation</a>.</p>
+</section>
+<section id="install-prerequisites">
+<h2>Install prerequisites<a class="headerlink" href="#install-prerequisites" title="Link to this heading"></a></h2>
+<section id="install-msvc">
+<h3>Install MSVC<a class="headerlink" href="#install-msvc" title="Link to this heading"></a></h3>
+<p>In order to compile the ROS 2 code, the MSVC compiler must be installed.
+Currently it is recommended to use MSVC 2019.</p>
+<p>Continue using the previous powershell session, and run the following command to download it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>irm<span class="w"> </span>https://aka.ms/vs/16/release/vs_buildtools.exe<span class="w"> </span>-OutFile<span class="w"> </span>vs_buildtools_2019.exe
+</pre></div>
+</div>
+<p>Now install MSVC 2019:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>.<span class="se">\v</span>s_buildtools_2019.exe<span class="w"> </span>--quiet<span class="w"> </span>--wait<span class="w"> </span>--norestart<span class="w"> </span>--add<span class="w"> </span>Microsoft.Component.MSBuild<span class="w"> </span>--add<span class="w"> </span>Microsoft.Net.Component.4.6.1.TargetingPack<span class="w"> </span>--add<span class="w"> </span>Microsoft.Net.Component.4.8.SDK<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.CoreBuildTools<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.Roslyn.Compiler<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.TextTemplating<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.VC.CLI.Support<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.VC.CoreBuildTools<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.VC.CoreIde<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.VC.Redist.14.Latest<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.VC.Tools.x86.x64<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.Windows10SDK<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Component.Windows10SDK.19041<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Core<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Workload.MSBuildTools<span class="w"> </span>--add<span class="w"> </span>Microsoft.VisualStudio.Workload.VCTools
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The installation of MSVC can take a long time, and there is no feedback while it is progressing.</p>
+</div>
+</section>
+<section id="install-pixi">
+<h3>Install pixi<a class="headerlink" href="#install-pixi" title="Link to this heading"></a></h3>
+<p>ROS 2 uses <a class="reference external" href="https://conda-forge.org/">conda-forge</a> as a backend for packages, with <a class="reference external" href="https://pixi.sh/latest/">pixi</a> as the frontend.</p>
+<p>Continue using the previous powershell session, and use the instructions from <a class="reference external" href="https://pixi.sh/latest/">https://pixi.sh/latest/</a> to install <code class="docutils literal notranslate"><span class="pre">pixi</span></code>.
+Once <code class="docutils literal notranslate"><span class="pre">pixi</span></code> has been installed, close the powershell session and start it again, which will ensure <code class="docutils literal notranslate"><span class="pre">pixi</span></code> is on the PATH.</p>
+</section>
+<section id="install-dependencies">
+<h3>Install dependencies<a class="headerlink" href="#install-dependencies" title="Link to this heading"></a></h3>
+<p>Download the pixi configuration file in the existing powershell session:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\d</span>ev
+<span class="gp">$ </span>irm<span class="w"> </span>https://raw.githubusercontent.com/ros2/ros2/refs/heads/jazzy/pixi.toml<span class="w"> </span>-OutFile<span class="w"> </span>pixi.toml
+</pre></div>
+</div>
+<p>Install dependencies:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>install
+</pre></div>
+</div>
+<p>You should now close the powershell session, as the rest of the instructions will use the Windows command prompt.</p>
+</section>
+</section>
+<section id="build-ros-2">
+<h2>Build ROS 2<a class="headerlink" href="#build-ros-2" title="Link to this heading"></a></h2>
+<p>Start a new Windows command prompt, which will be used for the build.</p>
+<section id="source-the-msvc-compiler">
+<h3>Source the MSVC compiler<a class="headerlink" href="#source-the-msvc-compiler" title="Link to this heading"></a></h3>
+<p>This is required in the command prompt you’ll use to compile ROS 2, but it is <em>not</em> required when running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span><span class="s2">&quot;C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvarsall.bat&quot;</span><span class="w"> </span>x86_amd64
+</pre></div>
+</div>
+</section>
+<section id="source-the-pixi-environment">
+<h3>Source the pixi environment<a class="headerlink" href="#source-the-pixi-environment" title="Link to this heading"></a></h3>
+<p>This is required in every command prompt you open to set up paths to the dependencies:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\d</span>ev
+<span class="gp">$ </span>pixi<span class="w"> </span>shell
+</pre></div>
+</div>
+</section>
+<section id="get-ros-2-code">
+<h3>Get ROS 2 code<a class="headerlink" href="#get-ros-2-code" title="Link to this heading"></a></h3>
+<p>Now that we have the development tools we can get the ROS 2 source code.</p>
+<p>Setup a development folder, for example <code class="docutils literal notranslate"><span class="pre">C:\dev\jazzy</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>md<span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\j</span>azzy<span class="se">\s</span>rc
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\j</span>azzy
+</pre></div>
+</div>
+<p>Get the <code class="docutils literal notranslate"><span class="pre">ros2.repos</span></code> file which defines the repositories to clone from:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vcs<span class="w"> </span>import<span class="w"> </span>--input<span class="w"> </span>https://raw.githubusercontent.com/ros2/ros2/jazzy/ros2.repos<span class="w"> </span>src
+</pre></div>
+</div>
+</section>
+<section id="install-additional-rmw-implementations-optional">
+<h3>Install additional RMW implementations (optional)<a class="headerlink" href="#install-additional-rmw-implementations-optional" title="Link to this heading"></a></h3>
+<p>The default middleware that ROS 2 uses is <code class="docutils literal notranslate"><span class="pre">Fast</span> <span class="pre">DDS</span></code>, but the middleware (RMW) can be replaced at build or runtime.
+See the <a class="reference internal" href="../../How-To-Guides/Working-with-multiple-RMW-implementations.html"><span class="doc">guide</span></a> on how to work with multiple RMWs.</p>
+</section>
+<section id="build-the-code-in-the-workspace">
+<h3>Build the code in the workspace<a class="headerlink" href="#build-the-code-in-the-workspace" title="Link to this heading"></a></h3>
+<p id="windows-dev-build-ros2">To build the <code class="docutils literal notranslate"><span class="pre">\jazzy</span></code> folder tree:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span>--merge-install
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We’re using <code class="docutils literal notranslate"><span class="pre">--merge-install</span></code> here to avoid a <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable that is too long at the end of the build.
+If you’re adapting these instructions to build a smaller workspace then you might be able to use the default behavior which is isolated install, i.e. where each package is installed to a different folder.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Source installation can take a long time given the large number of packages being pulled into the workspace.</p>
+</div>
+</section>
+</section>
+<section id="setup-environment">
+<h2>Setup environment<a class="headerlink" href="#setup-environment" title="Link to this heading"></a></h2>
+<p>Start a new Windows command prompt, which will be used in the examples.</p>
+<section id="id1">
+<h3>Source the pixi environment<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>This is required in every command prompt you open to set up paths to the dependencies:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\d</span>ev
+<span class="gp">$ </span>pixi<span class="w"> </span>shell
+</pre></div>
+</div>
+</section>
+<section id="source-the-ros-2-environment">
+<h3>Source the ROS 2 environment<a class="headerlink" href="#source-the-ros-2-environment" title="Link to this heading"></a></h3>
+<p>This is required in every command prompt you open to setup the ROS 2 workspace:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\j</span>azzy<span class="se">\i</span>nstall<span class="se">\l</span>ocal_setup.bat
+</pre></div>
+</div>
+<p>This will automatically set up the environment for any DDS vendors that support was built for.</p>
+<p>It is normal that the previous command, if nothing else went wrong, outputs <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">system</span> <span class="pre">cannot</span> <span class="pre">find</span> <span class="pre">the</span> <span class="pre">path</span> <span class="pre">specified.</span></code> exactly once.</p>
+</section>
+</section>
+<section id="try-some-examples">
+<h2>Try some examples<a class="headerlink" href="#try-some-examples" title="Link to this heading"></a></h2>
+<p>Note that the first time you run any executable you will have to allow access to the network through a Windows Firewall popup.</p>
+<p>You can run the tests using this command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--merge-install
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">--merge-install</span></code> should only be used if it was also used in the build step.</p>
+</div>
+<p>Afterwards you can get a summary of the tests using this command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>test-result
+</pre></div>
+</div>
+<p>To run the examples, first open a clean new <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> and set up the workspace by sourcing the <code class="docutils literal notranslate"><span class="pre">local_setup.bat</span></code> file.
+Then, run a C++ <code class="docutils literal notranslate"><span class="pre">talker</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>install<span class="se">\l</span>ocal_setup.bat
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</pre></div>
+</div>
+<p>In a separate command prompt you can do the same, but instead run a Python <code class="docutils literal notranslate"><span class="pre">listener</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>install<span class="se">\l</span>ocal_setup.bat
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_py<span class="w"> </span>listener
+</pre></div>
+</div>
+<p>You should see the <code class="docutils literal notranslate"><span class="pre">talker</span></code> saying that it’s <code class="docutils literal notranslate"><span class="pre">Publishing</span></code> messages and the <code class="docutils literal notranslate"><span class="pre">listener</span></code> saying <code class="docutils literal notranslate"><span class="pre">I</span> <span class="pre">heard</span></code> those messages.
+This verifies both the C++ and Python APIs are working properly.
+Hooray!</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is not recommended to build in the same cmd prompt that you’ve sourced the <code class="docutils literal notranslate"><span class="pre">local_setup.bat</span></code>.</p>
+</div>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>Continue with the <a class="reference internal" href="../../Tutorials.html"><span class="doc">tutorials and demos</span></a> to configure your environment, create your own workspace and packages, and learn ROS 2 core concepts.</p>
+</section>
+<section id="stay-up-to-date">
+<h2>Stay up to date<a class="headerlink" href="#stay-up-to-date" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="../Maintaining-a-Source-Checkout.html"><span class="doc">Maintain source checkout</span></a> to periodically refresh your source installation.</p>
+</section>
+<section id="troubleshoot">
+<h2>Troubleshoot<a class="headerlink" href="#troubleshoot" title="Link to this heading"></a></h2>
+<p>Troubleshooting techniques can be found <a class="reference internal" href="../../How-To-Guides/Installation-Troubleshooting.html#windows-troubleshooting"><span class="std std-ref">here</span></a>.</p>
+</section>
+<section id="uninstall">
+<h2>Uninstall<a class="headerlink" href="#uninstall" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>If you installed your workspace with colcon as instructed above, “uninstalling” could be just a matter of opening a new terminal and not sourcing the workspace’s <code class="docutils literal notranslate"><span class="pre">setup</span></code> file.
+This way, your environment will behave as though there is no Jazzy install on your system.</p></li>
+<li><p>If you’re also trying to free up space, you can delete the entire workspace directory with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rmdir<span class="w"> </span>/s<span class="w"> </span>/q<span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\j</span>azzy
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Ubuntu-Install-Binary.html" class="btn btn-neutral float-left" title="Ubuntu (binary)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="RHEL-Development-Setup.html" class="btn btn-neutral float-right" title="RHEL (source)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

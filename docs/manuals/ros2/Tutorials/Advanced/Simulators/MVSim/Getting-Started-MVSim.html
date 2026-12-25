@@ -1,0 +1,286 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting started with MVSim &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Simulators/MVSim/Getting-Started-MVSim.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Defining worlds, robots, and sensors" href="Defining-Worlds-MVSim.html" />
+    <link rel="prev" title="Installation (Ubuntu)" href="Installation-Ubuntu.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Advanced.html">Advanced</a></li>
+          <li class="breadcrumb-item"><a href="../Simulation-Main.html">Simulators</a></li>
+          <li class="breadcrumb-item"><a href="Simulation-MVSim.html">MVSim</a></li>
+      <li class="breadcrumb-item active">Getting started with MVSim</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="getting-started-with-mvsim">
+<h1>Getting started with MVSim<a class="headerlink" href="#getting-started-with-mvsim" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Launch MVSim demo worlds both standalone and with ROS 2, and learn how to interact with simulated robots.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#launch-demo-worlds-with-the-standalone-cli" id="id4">1 Launch demo worlds with the standalone CLI</a></p></li>
+<li><p><a class="reference internal" href="#controlling-the-robot" id="id5">2 Controlling the robot</a></p></li>
+<li><p><a class="reference internal" href="#launch-with-ros-2" id="id6">3 Launch with ROS 2</a></p></li>
+<li><p><a class="reference internal" href="#inspect-ros-2-topics" id="id7">4 Inspect ROS 2 topics</a></p></li>
+<li><p><a class="reference internal" href="#visualize-in-rviz2" id="id8">5 Visualize in RViz2</a></p></li>
+<li><p><a class="reference internal" href="#headless-mode" id="id9">6 Headless mode</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id10">Summary</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>MVSim ships with a collection of demo worlds that showcase different features such as multi-robot simulation,
+sensor configurations, terrain types, human actors, articulated vehicles and environment layouts.
+You can run these demos either as a standalone application using the <code class="docutils literal notranslate"><span class="pre">mvsim</span></code> CLI,
+or as a ROS 2 node that publishes sensor data and accepts velocity commands through standard ROS 2 topics.</p>
+<img alt="MVSim demo screenshots" src="../../../../_images/mvsim_demos_screenshot.jpg" />
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>You should have MVSim installed following the <a class="reference internal" href="Installation-Ubuntu.html"><span class="doc">Installation (Ubuntu)</span></a> tutorial.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="launch-demo-worlds-with-the-standalone-cli">
+<h3>1 Launch demo worlds with the standalone CLI<a class="headerlink" href="#launch-demo-worlds-with-the-standalone-cli" title="Link to this heading"></a></h3>
+<p>MVSim includes a standalone launcher that does not require ROS 2.
+This is useful for quickly testing world files or for non-ROS use cases.</p>
+<p>To launch the warehouse demo:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mvsim<span class="w"> </span>launch<span class="w"> </span>~/ros2_ws/src/mvsim/mvsim_tutorial/demo_warehouse.world.xml
+</pre></div>
+</div>
+<p>If you installed from binary packages, the demo files are typically found under
+<code class="docutils literal notranslate"><span class="pre">/opt/ros/jazzy/share/mvsim/mvsim_tutorial/</span></code>.</p>
+<p>Some other demo worlds you can try:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">demo_turtlebot_world.world.xml</span></code> – A TurtleBot3 in a classic ROS-style environment with obstacles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demo_2robots.world.xml</span></code> – Two robots navigating among furniture blocks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demo_elevation_map.world.xml</span></code> – A Jackal robot driving over terrain with elevation data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demo_greenhouse.world.xml</span></code> – A complex greenhouse environment demonstrating XML loops for procedural content.</p></li>
+</ul>
+</section>
+<section id="controlling-the-robot">
+<h3>2 Controlling the robot<a class="headerlink" href="#controlling-the-robot" title="Link to this heading"></a></h3>
+<p>Once a world is running, you can control the robot using:</p>
+<ul class="simple">
+<li><p><strong>Keyboard:</strong> Press W/S to move forward/backward, A/D to turn left/right, and spacebar to stop.
+If the world has multiple robots, click on a robot in the GUI to select it before using keyboard controls.</p></li>
+<li><p><strong>Joystick:</strong> If a gamepad is connected, it will be automatically detected.</p></li>
+</ul>
+<img alt="MVSim GUI control reference" src="../../../../_images/mvsim_gui_controls.jpg" />
+<p>The GUI also provides controls for camera view, simulation speed, and visualization options.
+You can toggle orthographic/perspective view and enable visualization of sensor data directly in the 3D window.
+Camera sensors show live previews in the GUI.
+The GUI sub-windows can be hidden at startup with <code class="docutils literal notranslate"><span class="pre">&lt;show_gui_panels&gt;false&lt;/show_gui_panels&gt;</span></code> in the <code class="docutils literal notranslate"><span class="pre">&lt;gui&gt;</span></code> section of the world file,
+and the depth preview of RGBD cameras can be disabled per sensor with <code class="docutils literal notranslate"><span class="pre">&lt;preview_depth&gt;false&lt;/preview_depth&gt;</span></code>.</p>
+</section>
+<section id="launch-with-ros-2">
+<h3>3 Launch with ROS 2<a class="headerlink" href="#launch-with-ros-2" title="Link to this heading"></a></h3>
+<p>To launch MVSim as a ROS 2 node, use the provided launch files:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>mvsim<span class="w"> </span>demo_warehouse.launch.py
+</pre></div>
+</div>
+<p>This starts the simulator and creates ROS 2 topics for each vehicle and sensor.</p>
+</section>
+<section id="inspect-ros-2-topics">
+<h3>4 Inspect ROS 2 topics<a class="headerlink" href="#inspect-ros-2-topics" title="Link to this heading"></a></h3>
+<p>With the demo running, open a new terminal and list the available topics:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+</pre></div>
+</div>
+<p>You should see topics such as:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/robot1/cmd_vel</span></code> – Send <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/Twist</span></code> commands to control the robot.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/robot1/odom</span></code> – Odometry from wheel encoders (<code class="docutils literal notranslate"><span class="pre">nav_msgs/msg/Odometry</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/robot1/base_pose_ground_truth</span></code> – Perfect ground truth pose.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/robot1/&lt;sensor_name&gt;</span></code> – Sensor-specific topics (e.g., <code class="docutils literal notranslate"><span class="pre">/robot1/lidar1_points</span></code> for 3D LiDAR point clouds, <code class="docutils literal notranslate"><span class="pre">/robot1/laser1</span></code> for 2D scans).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/tf</span></code> and <code class="docutils literal notranslate"><span class="pre">/tf_static</span></code> – TF2 transforms following <a class="reference external" href="https://www.ros.org/reps/rep-0105.html">REP-105</a> (<code class="docutils literal notranslate"><span class="pre">map</span></code> → <code class="docutils literal notranslate"><span class="pre">odom</span></code> → <code class="docutils literal notranslate"><span class="pre">base_link</span></code>).</p></li>
+</ul>
+<p>You can send velocity commands from the command line:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/robot1/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="s2">&quot;{linear: {x: 0.5}, angular: {z: 0.3}}&quot;</span>
+</pre></div>
+</div>
+<p>Or use <code class="docutils literal notranslate"><span class="pre">teleop_twist_keyboard</span></code> for interactive control:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>teleop_twist_keyboard<span class="w"> </span>teleop_twist_keyboard<span class="w"> </span>--ros-args<span class="w"> </span>-r<span class="w"> </span>cmd_vel:<span class="o">=</span>/robot1/cmd_vel
+</pre></div>
+</div>
+</section>
+<section id="visualize-in-rviz2">
+<h3>5 Visualize in RViz2<a class="headerlink" href="#visualize-in-rviz2" title="Link to this heading"></a></h3>
+<p>You can visualize MVSim sensor data in RViz2.
+Some launch files include an <code class="docutils literal notranslate"><span class="pre">use_rviz</span></code> option:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>mvsim<span class="w"> </span>demo_warehouse.launch.py<span class="w"> </span>use_rviz:<span class="o">=</span>True
+</pre></div>
+</div>
+<p>Alternatively, open RViz2 manually and add displays for the topics of interest (e.g., <code class="docutils literal notranslate"><span class="pre">LaserScan</span></code>, <code class="docutils literal notranslate"><span class="pre">PointCloud2</span></code>, <code class="docutils literal notranslate"><span class="pre">Image</span></code>, <code class="docutils literal notranslate"><span class="pre">Odometry</span></code>).</p>
+<img alt="MVSim warehouse demo sensors visualized in RViz2" src="../../../../_images/mvsim_rviz_warehouse.jpg" />
+</section>
+<section id="headless-mode">
+<h3>6 Headless mode<a class="headerlink" href="#headless-mode" title="Link to this heading"></a></h3>
+<p>For CI pipelines or remote servers without a display, MVSim supports headless operation:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>mvsim<span class="w"> </span>demo_warehouse.launch.py<span class="w"> </span>headless:<span class="o">=</span>True
+</pre></div>
+</div>
+<p>This runs the full simulation without opening a GUI window.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>In this tutorial, you launched MVSim demo worlds both standalone and with ROS 2.
+You learned how to control robots with keyboard and ROS 2 topics, inspect the published topics, and visualize data in RViz2.
+The next tutorial covers how to define your own worlds with custom robots and sensors.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Installation-Ubuntu.html" class="btn btn-neutral float-left" title="Installation (Ubuntu)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Defining-Worlds-MVSim.html" class="btn btn-neutral float-right" title="Defining worlds, robots, and sensors" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

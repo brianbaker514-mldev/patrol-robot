@@ -1,0 +1,257 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using ros1_bridge with upstream ROS on Ubuntu 22.04 &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Using-ros1_bridge-Jammy-upstream.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Configure Zero Copy Loaned Messages" href="Configure-ZeroCopy-loaned-messages.html" />
+    <link rel="prev" title="Using the ros2 param command-line tool" href="Using-ros2-param.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-ros1-bridge-with-upstream-ros-on-ubuntu-22-04">
+<h1>Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04<a class="headerlink" href="#using-ros1-bridge-with-upstream-ros-on-ubuntu-22-04" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ros-2-via-deb-packages" id="id1">ROS 2 via deb packages</a></p></li>
+<li><p><a class="reference internal" href="#ros-2-from-source" id="id2">ROS 2 from source</a></p></li>
+</ul>
+</nav>
+<p>The release of ROS 2 Humble (and Rolling) on Ubuntu 22.04 Jammy Jellyfish marks the first ROS 2 release on a platform with no official ROS 1 release.
+While ROS 1 Noetic will continue to be supported through the duration of its <a class="reference external" href="https://reps.openrobotics.org/rep-0003/#noetic-ninjemys-may-2020---may-2025">long term support window</a>, it will only target Ubuntu 20.04.
+Alternatively, there are <a class="reference external" href="https://packages.ubuntu.com/jammy/ros-desktop">upstream variants of ROS 1 packages</a> in Debian and Ubuntu that are not maintained as an official distribution by the ROS maintainers.</p>
+<p>This guide outlines the current mechanism for bridging ROS 2 releases with these upstream packages on Ubuntu 22.04 Jammy Jellyfish.
+This provides a migration path for users who still depend on ROS 1, but desire moving to newer ROS 2 and Ubuntu releases.</p>
+<section id="ros-2-via-deb-packages">
+<h2>ROS 2 via deb packages<a class="headerlink" href="#ros-2-via-deb-packages" title="Link to this heading"></a></h2>
+<p>Installing <a class="reference internal" href="../Installation/Ubuntu-Install-Debs.html"><span class="doc">ROS 2 from deb packages</span></a> currently does not work for ROS 2 on Ubuntu Jammy.
+The version of <code class="docutils literal notranslate"><span class="pre">catkin-pkg-modules</span></code> available in the Ubuntu repository conflicts with that in the ROS 2 package repository.</p>
+<p>If the ROS 2 apt repository is in the available apt repositories (<code class="docutils literal notranslate"><span class="pre">/etc/apt/sources.list.d</span></code>), no ROS 1 packages will be installable.
+The error will be:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>apt<span class="w"> </span>install<span class="w"> </span>ros-core-dev
+<span class="go">Reading package lists... Done</span>
+<span class="go">Building dependency tree... Done</span>
+<span class="go">Reading state information... Done</span>
+<span class="go">Some packages could not be installed. This may mean that you have</span>
+<span class="go">requested an impossible situation or if you are using the unstable</span>
+<span class="go">distribution that some required packages have not yet been created</span>
+<span class="go">or been moved out of Incoming.</span>
+<span class="go">The following information may help to resolve the situation:</span>
+
+<span class="go">The following packages have unmet dependencies:</span>
+<span class="go"> ros-core-dev : Depends: catkin but it is not installable</span>
+<span class="go">E: Unable to correct problems, you have held broken packages.</span>
+</pre></div>
+</div>
+<p>To correct this, remove packages.ros.org from your <code class="docutils literal notranslate"><span class="pre">sources.list</span></code>.
+If you were following the ROS 2 installation guide, simply remove <code class="docutils literal notranslate"><span class="pre">/etc/apt/sources.list.d/ros2.list</span></code></p>
+<p>For now, to support <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code>, follow the instructions below for building ROS 2 from source.</p>
+</section>
+<section id="ros-2-from-source">
+<h2>ROS 2 from source<a class="headerlink" href="#ros-2-from-source" title="Link to this heading"></a></h2>
+<p>Installing <a class="reference internal" href="../Installation/Alternatives/Ubuntu-Development-Setup.html"><span class="doc">ROS 2 from Source</span></a> is the only configuration that works for ROS 2 on Ubuntu Jammy.</p>
+<p>Below is a summary of the necessary instructions from the source build instructions.
+The substantial deviation is that we skip using the ROS 2 apt repositories because of conflicting packages.</p>
+<section id="install-development-tools-and-ros-tools">
+<h3>Install development tools and ROS tools<a class="headerlink" href="#install-development-tools-and-ros-tools" title="Link to this heading"></a></h3>
+<p>Since we aren’t using the ROS 2 apt repositories, <code class="docutils literal notranslate"><span class="pre">colcon</span></code> must be installed via <code class="docutils literal notranslate"><span class="pre">pip</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>build-essential<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cmake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>git<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-blind-except<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-builtins<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-class-newline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-comprehensions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-deprecated<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-docstrings<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-import-order<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-flake8-quotes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pytest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pytest-cov<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pytest-repeat<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pytest-rerunfailures<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-rosdep<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-setuptools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>wget
+
+<span class="gp"># </span>Install<span class="w"> </span>colcon<span class="w"> </span>from<span class="w"> </span>PyPI,<span class="w"> </span>rather<span class="w"> </span>than<span class="w"> </span>apt<span class="w"> </span>packages
+<span class="go">python3 -m pip install -U colcon-common-extensions vcs2l</span>
+</pre></div>
+</div>
+<p>From here, continue with the <a class="reference internal" href="../Installation/Alternatives/Ubuntu-Development-Setup.html"><span class="doc">source install guide</span></a> to build ROS 2.</p>
+</section>
+<section id="install-ros-1-from-ubuntu-packages">
+<h3>Install ROS 1 from Ubuntu packages<a class="headerlink" href="#install-ros-1-from-ubuntu-packages" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ros-core-dev
+</pre></div>
+</div>
+</section>
+<section id="build-ros1-bridge">
+<h3>Build <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code><a class="headerlink" href="#build-ros1-bridge" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros1_bridge/src<span class="w"> </span><span class="c1"># Create a workspace for the ros1_bridge</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros1_bridge/src
+<span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ros2/ros1_bridge
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros1_bridge
+<span class="gp">$</span>.<span class="w"> </span>~/ros2_humble/install/local_setup.bash<span class="w"> </span><span class="c1"># Source the ROS 2 workspace</span>
+<span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="c1"># Build</span>
+</pre></div>
+</div>
+<p>After building all of <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code>, the remainder of the <a class="reference external" href="https://github.com/ros2/ros1_bridge#example-1-run-the-bridge-and-the-example-talker-and-listener">ros1_bridge examples</a> should work with your new installation</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Using-ros2-param.html" class="btn btn-neutral float-left" title="Using the ros2 param command-line tool" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Configure-ZeroCopy-loaned-messages.html" class="btn btn-neutral float-right" title="Configure Zero Copy Loaned Messages" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

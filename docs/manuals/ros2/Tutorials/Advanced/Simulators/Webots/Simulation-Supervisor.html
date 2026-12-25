@@ -1,0 +1,281 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ros2Supervisor Node &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Simulators/Webots/Simulation-Supervisor.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Gazebo" href="../Gazebo/Simulation-Gazebo.html" />
+    <link rel="prev" title="Setting up a Reset Handler" href="Simulation-Reset-Handler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Advanced.html">Advanced</a></li>
+          <li class="breadcrumb-item"><a href="../Simulation-Main.html">Simulators</a></li>
+          <li class="breadcrumb-item"><a href="Simulation-Webots.html">Webots</a></li>
+      <li class="breadcrumb-item active">The Ros2Supervisor Node</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="the-ros2supervisor-node">
+<h1>The Ros2Supervisor Node<a class="headerlink" href="#the-ros2supervisor-node" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Extend the interface with a default Supervisor robot, named <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code>.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id2">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id3">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#the-ros2supervisor" id="id4">The <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code></a></p></li>
+<li><p><a class="reference internal" href="#clock-topic" id="id5">Clock topic</a></p></li>
+<li><p><a class="reference internal" href="#import-a-webots-node" id="id6">Import a Webots node</a></p></li>
+<li><p><a class="reference internal" href="#remove-a-webots-imported-node" id="id7">Remove a Webots imported node</a></p></li>
+<li><p><a class="reference internal" href="#record-animations" id="id8">Record animations</a></p></li>
+<li><p><a class="reference internal" href="#summary" id="id9">Summary</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>In this tutorial, you will learn how to enable the <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> node which enhances the interface by creating additional services and topics to interact with the simulation.
+You can, for example, record animations or spawn Webots nodes directly from the ROS 2 interface while the simulation is running.
+These instructions list in detail the current implemented features and how to use them.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>Before proceeding with this tutorial, make sure you have completed the following:</p>
+<ul class="simple">
+<li><p>Understanding of ROS 2 nodes and topics covered in the beginner <a class="reference internal" href="../../../../Tutorials.html"><span class="doc">Tutorials</span></a>.</p></li>
+<li><p>Knowledge of Webots and ROS 2 and its interface package.</p></li>
+<li><p>Familiarity with <a class="reference internal" href="Setting-Up-Simulation-Webots-Basic.html"><span class="doc">Setting up a robot simulation (Basic)</span></a>.</p></li>
+</ul>
+</section>
+<section id="the-ros2supervisor">
+<h2>The <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code><a class="headerlink" href="#the-ros2supervisor" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> is made of two main parts:</p>
+<ul class="simple">
+<li><p>A Webots Robot node added to the simulation world.
+Its <code class="docutils literal notranslate"><span class="pre">supervisor</span></code> field is set to TRUE.</p></li>
+<li><p>A ROS 2 node that connects to the Webots Robot as an external controller (in a similar way to your own robot plugin).</p></li>
+</ul>
+<p>The ROS 2 node acts as a controller that calls Supervisor API functions to control or interact with the simulation world.
+User interactions with the ROS 2 node are mainly performed through services and topics.</p>
+<p>These nodes can be automatically created at the Webots launch using the <code class="docutils literal notranslate"><span class="pre">ros2_supervisor</span></code> parameter in the <code class="docutils literal notranslate"><span class="pre">WebotsLauncher</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">webots</span> <span class="o">=</span> <span class="n">WebotsLauncher</span><span class="p">(</span>
+    <span class="n">world</span><span class="o">=</span><span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">package_dir</span><span class="p">,</span> <span class="s1">&#39;worlds&#39;</span><span class="p">,</span> <span class="n">world</span><span class="p">]),</span>
+    <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span>
+    <span class="n">ros2_supervisor</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">webots._supervisor</span></code> object must also be included in the <code class="docutils literal notranslate"><span class="pre">LaunchDescription</span></code> returned by the launch file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+    <span class="n">webots</span><span class="p">,</span>
+    <span class="n">webots</span><span class="o">.</span><span class="n">_supervisor</span><span class="p">,</span>
+
+    <span class="c1"># This action will kill all nodes once the Webots simulation has exited</span>
+    <span class="n">launch</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">RegisterEventHandler</span><span class="p">(</span>
+        <span class="n">event_handler</span><span class="o">=</span><span class="n">launch</span><span class="o">.</span><span class="n">event_handlers</span><span class="o">.</span><span class="n">OnProcessExit</span><span class="p">(</span>
+            <span class="n">target_action</span><span class="o">=</span><span class="n">webots</span><span class="p">,</span>
+            <span class="n">on_exit</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">launch</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">EmitEvent</span><span class="p">(</span><span class="n">event</span><span class="o">=</span><span class="n">launch</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">Shutdown</span><span class="p">())</span>
+            <span class="p">],</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+<span class="p">])</span>
+</pre></div>
+</div>
+<p>More information about launch files for <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> projects can be found in <a class="reference internal" href="Setting-Up-Simulation-Webots-Basic.html"><span class="doc">Setting up a robot simulation (Basic)</span></a>.</p>
+</section>
+<section id="clock-topic">
+<h2>Clock topic<a class="headerlink" href="#clock-topic" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> node is responsible to get the time of the Webots simulation and publish it to the <code class="docutils literal notranslate"><span class="pre">/clock</span></code> topic.
+This means that it is mandatory to spawn the <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> if some other nodes have their <code class="docutils literal notranslate"><span class="pre">use_sim_time</span></code> parameter set to <code class="docutils literal notranslate"><span class="pre">true</span></code>.
+More information about the <code class="docutils literal notranslate"><span class="pre">/clock</span></code> topic can be found in the <a class="reference external" href="http://wiki.ros.org/Clock">ROS wiki</a>.</p>
+</section>
+<section id="import-a-webots-node">
+<h2>Import a Webots node<a class="headerlink" href="#import-a-webots-node" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> node also allows you to spawn Webots nodes from strings through a service.</p>
+<p>The service is named <code class="docutils literal notranslate"><span class="pre">/Ros2Supervisor/spawn_node_from_string</span></code> and is of type <code class="docutils literal notranslate"><span class="pre">webots_ros2_msgs/srv/SpawnNodeFromString</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">SpawnNodeFromString</span></code> type expects a <code class="docutils literal notranslate"><span class="pre">data</span></code> string as input and returns a <code class="docutils literal notranslate"><span class="pre">success</span></code> boolean.</p>
+<p>From the given string, the Supervisor node is getting the name of the imported node and adding it to an internal list for potential later removal (see <a class="reference internal" href="#remove-a-webots-imported-node"><span class="std std-ref">Remove a Webots imported node</span></a>).</p>
+<p>The node is imported using the <code class="docutils literal notranslate"><span class="pre">importMFNodeFromString(nodeString)</span></code> <a class="reference external" href="https://cyberbotics.com/doc/reference/supervisor?tab-language=python#wb_supervisor_field_import_mf_node_from_string">API function</a>.</p>
+<p>Here is an example to import a simple Robot named <code class="docutils literal notranslate"><span class="pre">imported_robot</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/Ros2Supervisor/spawn_node_from_string<span class="w"> </span>webots_ros2_msgs/srv/SpawnNodeFromString<span class="w"> </span><span class="s2">&quot;data: Robot { name \&quot;imported_robot\&quot; }&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you try to import some PROTOs in the node string, their respective URLs must be declared in the <code class="docutils literal notranslate"><span class="pre">.wbt</span></code> world file as EXTERNPROTO or as IMPORTABLE EXTERNPROTO.</p>
+</div>
+</section>
+<section id="remove-a-webots-imported-node">
+<span id="id1"></span><h2>Remove a Webots imported node<a class="headerlink" href="#remove-a-webots-imported-node" title="Link to this heading"></a></h2>
+<p>Once a node has been imported with the <code class="docutils literal notranslate"><span class="pre">/Ros2Supervisor/spawn_node_from_string</span></code> service, it can also be removed.</p>
+<p>This can be achieved by sending the name of the node to the topic named <code class="docutils literal notranslate"><span class="pre">/Ros2Supervisor/remove_node</span></code> of type <code class="docutils literal notranslate"><span class="pre">std_msgs/msg/String</span></code>.</p>
+<p>If the node is indeed in the imported list, it is removed with the <code class="docutils literal notranslate"><span class="pre">remove()</span></code> <a class="reference external" href="https://cyberbotics.com/doc/reference/supervisor?tab-language=python#wb_supervisor_node_remove">API method</a>.</p>
+<p>Here is an example on how to remove the <code class="docutils literal notranslate"><span class="pre">imported_robot</span></code> Robot:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/Ros2Supervisor/remove_node<span class="w"> </span>std_msgs/msg/String<span class="w"> </span><span class="s2">&quot;{data: imported_robot}&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="record-animations">
+<h2>Record animations<a class="headerlink" href="#record-animations" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> node also creates two additional services to record HTML5 animations.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">/Ros2Supervisor/animation_start_recording</span></code> service is of type <code class="docutils literal notranslate"><span class="pre">webots_ros2_msgs/srv/SetString</span></code> and allows to start the animation.
+The <code class="docutils literal notranslate"><span class="pre">SetString</span></code> type expects a <code class="docutils literal notranslate"><span class="pre">value</span></code> string as input and returns a <code class="docutils literal notranslate"><span class="pre">success</span></code> boolean.
+The input <code class="docutils literal notranslate"><span class="pre">value</span></code> represents the absolute path to the directory where the animations files should be saved.</p>
+<p>Here is an example on how to start an animation:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/Ros2Supervisor/animation_start_recording<span class="w"> </span>webots_ros2_msgs/srv/SetString<span class="w"> </span><span class="s2">&quot;{value: &quot;</span>&lt;ABSOLUTE_PATH&gt;/index.html<span class="s2">&quot;}&quot;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">/Ros2Supervisor/animation_stop_recording</span></code> service is of type <code class="docutils literal notranslate"><span class="pre">webots_ros2_msgs/srv/GetBool</span></code> and allows to stop the animation.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/Ros2Supervisor/animation_stop_recording<span class="w"> </span>webots_ros2_msgs/srv/GetBool<span class="w"> </span><span class="s2">&quot;{ask: True}&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>In this tutorial, you learned how to enable the <code class="docutils literal notranslate"><span class="pre">Ros2Supervisor</span></code> and how to extend the interface with the Webots simulation.
+The node creates multiple services and topics to interact with and modify the simulation.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Simulation-Reset-Handler.html" class="btn btn-neutral float-left" title="Setting up a Reset Handler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Gazebo/Simulation-Gazebo.html" class="btn btn-neutral float-right" title="Gazebo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

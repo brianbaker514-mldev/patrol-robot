@@ -1,0 +1,397 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the Node Interfaces Template Class (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Using-Node-Interfaces-Template-Class.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using Subordinate Nodes (C++)" href="Using-Sub-Nodes.html" />
+    <link rel="prev" title="Composing multiple nodes in a single process" href="Composition.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Intermediate.html">Intermediate</a></li>
+      <li class="breadcrumb-item active">Using the Node Interfaces Template Class (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-the-node-interfaces-template-class-c">
+<h1>Using the Node Interfaces Template Class (C++)<a class="headerlink" href="#using-the-node-interfaces-template-class-c" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to access <code class="docutils literal notranslate"><span class="pre">Node</span></code> information using <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code></p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id1">Overview</a></p></li>
+<li><p><a class="reference internal" href="#accessing-node-information-with-a-sharedptr" id="id2">1 Accessing Node Information with a <code class="docutils literal notranslate"><span class="pre">SharedPtr</span></code></a></p></li>
+<li><p><a class="reference internal" href="#explicitly-pass-rclcpp-node-interfaces" id="id3">2 Explicitly pass <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces</span></code></a></p></li>
+<li><p><a class="reference internal" href="#using-rclcpp-nodeinterfaces" id="id4">3 Using <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code></a></p>
+<ul>
+<li><p><a class="reference internal" href="#examine-the-code" id="id5">3.1 Examine the code</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Not all ROS Nodes are created equally!
+The <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code> classes do not share an inheritance tree, which means ROS developers can run into compile time type issues when they want to write a function that takes in a ROS node pointer as an argument.
+To address this issue, <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> includes the <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code> template type that should be used as the preferred convention for passing for both conventional and lifecycle nodes to functions.
+This <a class="reference external" href="https://vimeo.com/879001243#t=16m0s">ROSCon 2023 lightning talk</a> summarizes the issue and remedy succinctly.
+The following tutorial will show you how to use <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code> as reliable and compact interface for all ROS node types.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code> template class provides a compact and efficient way to manage Node Interfaces in ROS 2.
+This is particularly useful when working with different types of <code class="docutils literal notranslate"><span class="pre">Nodes</span></code>, such as <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code>, which do not share the same inheritance tree.</p>
+</section>
+<section id="accessing-node-information-with-a-sharedptr">
+<h2>1 Accessing Node Information with a <code class="docutils literal notranslate"><span class="pre">SharedPtr</span></code><a class="headerlink" href="#accessing-node-information-with-a-sharedptr" title="Link to this heading"></a></h2>
+<p>In the example below, we create a simple <code class="docutils literal notranslate"><span class="pre">Node</span></code> called <code class="docutils literal notranslate"><span class="pre">Simple_Node</span></code> and define a function <code class="docutils literal notranslate"><span class="pre">node_info</span></code> that accepts a <code class="docutils literal notranslate"><span class="pre">SharedPtr</span></code> to the <code class="docutils literal notranslate"><span class="pre">Node</span></code>.
+The function retrieves and prints the name of the <code class="docutils literal notranslate"><span class="pre">Node</span></code>.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp/rclcpp.hpp&quot;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">node_info</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">node</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;Node name: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">get_name</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">SimpleNode</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">SimpleNode</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="n">node</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[INFO] [Simple_Node]: Node name: Simple_Node</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">rclcpp/rclcpp.hpp</span></code> is a <em>convenience</em> header.
+It pulls in the whole <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> API at once — nodes, publishers, subscriptions, services, timers, parameters, executors, rates, wait sets, and more — so every translation unit that includes it is compiled against features it never uses.</p>
+<p>Outside of the tutorials, prefer including only the headers for the specific API calls you actually use.
+For example, <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> is declared in <code class="docutils literal notranslate"><span class="pre">rclcpp/node.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rclcpp::spin</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp/executors.hpp</span></code>, and <code class="docutils literal notranslate"><span class="pre">rclcpp::init</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp::shutdown</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp/utilities.hpp</span></code>.
+The saving is largest in translation units that never create or spin a node — headers, plugins, and helper libraries that only need something small like <code class="docutils literal notranslate"><span class="pre">rclcpp/qos.hpp</span></code> or <code class="docutils literal notranslate"><span class="pre">rclcpp/time.hpp</span></code> — because <code class="docutils literal notranslate"><span class="pre">rclcpp/node.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp/executors.hpp</span></code> are large in their own right.
+<code class="docutils literal notranslate"><span class="pre">rclcpp/rclcpp.hpp</span></code> is little more than a list of these headers, so it is a good place to start when working out which ones you need.</p>
+</div>
+<p>While this approach works well for arguments of type <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code>, it does not work for other node types like <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code>.</p>
+</section>
+<section id="explicitly-pass-rclcpp-node-interfaces">
+<h2>2 Explicitly pass <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces</span></code><a class="headerlink" href="#explicitly-pass-rclcpp-node-interfaces" title="Link to this heading"></a></h2>
+<p>A more robust approach, applicable to all node types, is to explicitly pass <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces</span></code> as function arguments, as demonstrated in the example below.
+In the example that follows, we create function called <code class="docutils literal notranslate"><span class="pre">node_info</span></code> that take as arguments two <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces</span></code>, <code class="docutils literal notranslate"><span class="pre">NodeBaseInterface</span></code> and <code class="docutils literal notranslate"><span class="pre">NodeLoggingInterface</span></code> and prints the <code class="docutils literal notranslate"><span class="pre">Node</span></code> name.
+We then create two nodes of type <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> and pass their interfaces in <code class="docutils literal notranslate"><span class="pre">node_info</span></code>.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">node_info</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeBaseInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">base_interface</span><span class="p">,</span>
+<span class="w">               </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeLoggingInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">logging_interface</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">logging_interface</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;Node name: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">base_interface</span><span class="o">-&gt;</span><span class="n">get_name</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">SimpleNode</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LifecycleTalker</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">LifecycleNode</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="n">LifecycleTalker</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">intra_process_comms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">LifecycleNode</span><span class="p">(</span><span class="n">node_name</span><span class="p">,</span>
+<span class="w">      </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">NodeOptions</span><span class="p">().</span><span class="n">use_intra_process_comms</span><span class="p">(</span><span class="n">intra_process_comms</span><span class="p">))</span>
+<span class="w">  </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">executors</span><span class="o">::</span><span class="n">SingleThreadedExecutor</span><span class="w"> </span><span class="n">exe</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">SimpleNode</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">lc_node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">LifecycleTalker</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_LifeCycle_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">get_node_base_interface</span><span class="p">(),</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">get_node_logging_interface</span><span class="p">());</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="n">lc_node</span><span class="o">-&gt;</span><span class="n">get_node_base_interface</span><span class="p">(),</span><span class="n">lc_node</span><span class="o">-&gt;</span><span class="n">get_node_logging_interface</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[INFO] [Simple_Node]: Node name: Simple_Node</span>
+<span class="go">[INFO] [Simple_LifeCycle_Node]: Node name: Simple_LifeCycle_Node</span>
+</pre></div>
+</div>
+<p>As functions grow in complexity, the number of <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces</span></code> arguments also increases, leading to readability and compactness issues.
+To make the code more flexible and compatible with different node types, we use <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code>.</p>
+</section>
+<section id="using-rclcpp-nodeinterfaces">
+<h2>3 Using <code class="docutils literal notranslate"><span class="pre">rclcpp::NodeInterfaces&lt;&gt;</span></code><a class="headerlink" href="#using-rclcpp-nodeinterfaces" title="Link to this heading"></a></h2>
+<p>The recommended way of accessing a <code class="docutils literal notranslate"><span class="pre">Node</span></code> type’s information is through the <code class="docutils literal notranslate"><span class="pre">Node</span> <span class="pre">Interfaces</span></code>.</p>
+<p>Below, similar to the previous example, a <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code> and a <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> are created.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;lifecycle_msgs/msg/transition.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp/rclcpp.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp_lifecycle/lifecycle_node.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp_lifecycle/lifecycle_publisher.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp/node_interfaces/node_interfaces.hpp&quot;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="n">MyNodeInterfaces</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeInterfaces</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeBaseInterface</span><span class="p">,</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeLoggingInterface</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">node_info</span><span class="p">(</span><span class="n">MyNodeInterfaces</span><span class="w"> </span><span class="n">interfaces</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">base_interface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interfaces</span><span class="p">.</span><span class="n">get_node_base_interface</span><span class="p">();</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">logging_interface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interfaces</span><span class="p">.</span><span class="n">get_node_logging_interface</span><span class="p">();</span>
+<span class="w">  </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">logging_interface</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;Node name: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">base_interface</span><span class="o">-&gt;</span><span class="n">get_name</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">SimpleNode</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LifecycleTalker</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">LifecycleNode</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="n">LifecycleTalker</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">intra_process_comms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">LifecycleNode</span><span class="p">(</span><span class="n">node_name</span><span class="p">,</span>
+<span class="w">      </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">NodeOptions</span><span class="p">().</span><span class="n">use_intra_process_comms</span><span class="p">(</span><span class="n">intra_process_comms</span><span class="p">))</span>
+<span class="w">  </span><span class="p">{}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">executors</span><span class="o">::</span><span class="n">SingleThreadedExecutor</span><span class="w"> </span><span class="n">exe</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">SimpleNode</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">lc_node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">LifecycleTalker</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_LifeCycle_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="o">*</span><span class="n">node</span><span class="p">);</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="o">*</span><span class="n">lc_node</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[INFO] [Simple_Node]: Node name: Simple_Node</span>
+<span class="go">[INFO] [Simple_LifeCycle_Node]: Node name: Simple_LifeCycle_Node</span>
+</pre></div>
+</div>
+<section id="examine-the-code">
+<h3>3.1 Examine the code<a class="headerlink" href="#examine-the-code" title="Link to this heading"></a></h3>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">MyNodeInterfaces</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeInterfaces</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeBaseInterface</span><span class="p">,</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">NodeLoggingInterface</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">node_info</span><span class="p">(</span><span class="n">MyNodeInterfaces</span><span class="w"> </span><span class="n">interfaces</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">base_interface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interfaces</span><span class="p">.</span><span class="n">get_node_base_interface</span><span class="p">();</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">logging_interface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interfaces</span><span class="p">.</span><span class="n">get_node_logging_interface</span><span class="p">();</span>
+<span class="w">  </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">logging_interface</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;Node name: %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">base_interface</span><span class="o">-&gt;</span><span class="n">get_name</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Instead of accepting <code class="docutils literal notranslate"><span class="pre">SharedPtr</span></code> or a node interface, this function takes a reference to a <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces::NodeInterfaces</span></code> object.
+Another advantage of using this approach is the support for implicit conversion of node-like objects.
+This means that it is possible to directly pass any node-like object to a function expecting a <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces::NodeInterfaces</span></code> object.</p>
+<p>It extracts:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NodeBaseInterface</span></code> Provides basic node functionalities.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NodeLoggingInterface</span></code> Enables logging.</p></li>
+</ul>
+<p>Then, it retrieves and prints the node name.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SimpleNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">SimpleNode</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">node_name</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LifecycleTalker</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">LifecycleNode</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="n">LifecycleTalker</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">node_name</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">intra_process_comms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">LifecycleNode</span><span class="p">(</span><span class="n">node_name</span><span class="p">,</span>
+<span class="w">      </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">NodeOptions</span><span class="p">().</span><span class="n">use_intra_process_comms</span><span class="p">(</span><span class="n">intra_process_comms</span><span class="p">))</span>
+<span class="w">  </span><span class="p">{}</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Next, we create a <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> as well as a <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code> class.
+The <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code> class often includes functions for the state transitions  <code class="docutils literal notranslate"><span class="pre">Unconfigured</span></code>, <code class="docutils literal notranslate"><span class="pre">Inactive</span></code>, <code class="docutils literal notranslate"><span class="pre">Active</span></code>, and <code class="docutils literal notranslate"><span class="pre">Finalized</span></code>.
+However, they are not included for demonstration purposes.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">executors</span><span class="o">::</span><span class="n">SingleThreadedExecutor</span><span class="w"> </span><span class="n">exe</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">SimpleNode</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">lc_node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">LifecycleTalker</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Simple_LifeCycle_Node&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="o">*</span><span class="n">node</span><span class="p">);</span>
+<span class="w">  </span><span class="n">node_info</span><span class="p">(</span><span class="o">*</span><span class="n">lc_node</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In the main function, a <code class="docutils literal notranslate"><span class="pre">SharedPtr</span></code> to both <code class="docutils literal notranslate"><span class="pre">rclcpp_lifecycle::LifecycleNode</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> is created.
+The function declared above is called once with each node type as an argument.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">SharedPtr</span></code> needs to be dereferenced as the template accepts a reference to the <code class="docutils literal notranslate"><span class="pre">NodeT</span></code> object.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Composition.html" class="btn btn-neutral float-left" title="Composing multiple nodes in a single process" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Using-Sub-Nodes.html" class="btn btn-neutral float-right" title="Using Subordinate Nodes (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release Team / Repository &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Releasing/Release-Team-Repository.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Release Track" href="Release-Track.html" />
+    <link rel="prev" title="Subsequent Releases" href="Subsequent-Releases.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="Releasing-a-Package.html">Releasing a Package</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Index-Your-Packages.html">Index Your Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="First-Time-Release.html">First Time Release</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Subsequent-Releases.html">Subsequent Releases</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Release Team / Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Release-Track.html">Release Track</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../How-To-Guides.html">How-to Guides</a></li>
+          <li class="breadcrumb-item"><a href="Releasing-a-Package.html">Releasing a Package</a></li>
+      <li class="breadcrumb-item active">Release Team / Repository</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="release-team-repository">
+<h1>Release Team / Repository<a class="headerlink" href="#release-team-repository" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#what-is-ros-2-gbp" id="id8">What is ROS 2 GBP?</a></p></li>
+<li><p><a class="reference internal" href="#what-is-a-release-team" id="id9">What is a release team?</a></p>
+<ul>
+<li><p><a class="reference internal" href="#join-a-release-team" id="id10">Join a release team</a></p></li>
+<li><p><a class="reference internal" href="#start-a-new-release-team" id="id11">Start a new release team</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#what-is-a-release-repository" id="id12">What is a release repository?</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-a-new-release-repository" id="id13">Create a new release repository</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#what-if-my-existing-release-repo-isn-t-on-ros2-gbp" id="id14">What if my existing release repo isn’t on ros2-gbp?</a></p></li>
+</ul>
+</nav>
+<p>This page explains the recommended method of hosting your release repositories on <a class="reference external" href="https://github.com/ros2-gbp">ros2-gbp</a>.</p>
+<section id="what-is-ros-2-gbp">
+<h2>What is ROS 2 GBP?<a class="headerlink" href="#what-is-ros-2-gbp" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/ros2-gbp">ros2-gbp</a> is a GitHub organization that hosts the release repositories for ROS packages.
+It also maintains a list of release teams, the list of members per release team and the list of release repositories maintained by the release teams in <a class="reference external" href="https://github.com/ros2-gbp/ros2-gbp-github-org">https://github.com/ros2-gbp/ros2-gbp-github-org</a>.
+Interactions with ros2-gbp-github-org are done through raising GitHub issues.
+It is recommended that you request to join a release team and set up a release repository early as it can take some time for the ros2-gbp maintainers to respond to your requests.</p>
+</section>
+<section id="what-is-a-release-team">
+<span id="id2"></span><h2>What is a release team?<a class="headerlink" href="#what-is-a-release-team" title="Link to this heading"></a></h2>
+<p>A release team is a <a class="reference external" href="https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams">GitHub team</a> that consists of a group of people who are responsible for the release process of one or more repositories.
+Release teams are often made up of an organization, a working group, or even an individual, and are named after the team or group that they represent.
+The list of release teams and their associated release repositories are maintained at <a class="reference external" href="https://github.com/ros2-gbp/ros2-gbp-github-org">ros2-gbp-github-org</a>.</p>
+<p><strong>You must be a part of the release team that you are planning on releasing the project for.</strong>
+If you intend to release the repository under an existing team, follow <a class="reference internal" href="#join-a-release-team"><span class="std std-ref">Join a release team</span></a>.
+If you intend to start a new team, follow <a class="reference internal" href="#start-a-new-release-team"><span class="std std-ref">Start a new release team</span></a>.</p>
+<section id="join-a-release-team">
+<span id="id3"></span><h3>Join a release team<a class="headerlink" href="#join-a-release-team" title="Link to this heading"></a></h3>
+<p>Fill the <a class="reference external" href="https://github.com/ros2-gbp/ros2-gbp-github-org/issues/new?assignees=&amp;labels=&amp;template=update_release_team_membership.md&amp;title=Update+release+team+membership">Update Release Team Membership issue</a> issue template
+if a release team already exists for your project but you are not part of it.</p>
+</section>
+<section id="start-a-new-release-team">
+<span id="id4"></span><h3>Start a new release team<a class="headerlink" href="#start-a-new-release-team" title="Link to this heading"></a></h3>
+<p>If no release team exists for your project yet, fill out the <a class="reference external" href="https://github.com/ros2-gbp/ros2-gbp-github-org/issues/new?assignees=&amp;labels=&amp;template=new_release_team.md&amp;title=Add+release+team">New Release Team issue</a> issue template to request one be created.</p>
+</section>
+</section>
+<section id="what-is-a-release-repository">
+<span id="id5"></span><h2>What is a release repository?<a class="headerlink" href="#what-is-a-release-repository" title="Link to this heading"></a></h2>
+<p>A release repository is a repository that</p>
+<ul class="simple">
+<li><p>stores files generated from the release process, for the ROS buildfarm to use</p></li>
+<li><p>caches configurations from the release process to simplify subsequent releases of the repository in the future</p></li>
+</ul>
+<p>Having a release repository separate from your source code repository is a requirement for making a release in ROS 2.</p>
+<section id="create-a-new-release-repository">
+<span id="id6"></span><h3>Create a new release repository<a class="headerlink" href="#create-a-new-release-repository" title="Link to this heading"></a></h3>
+<p>If your repository is new to the ROS community, you should first open a pull request on <a class="reference external" href="https://github.com/ros/rosdistro">ros/rosdistro</a> adding a <code class="docutils literal notranslate"><span class="pre">source</span></code> entry for your repository (e.g. <a class="reference external" href="https://github.com/ros/rosdistro/pull/39513">https://github.com/ros/rosdistro/pull/39513</a>).
+The review process for the rosdistro database will ensure your repository and packages conform to the <a class="reference external" href="https://reps.openrobotics.org/rep-0144/">REP 144 package naming conventions</a> and other requirements before release.
+Once your package name has been approved and merged, fill in the <a class="reference external" href="https://github.com/ros2-gbp/ros2-gbp-github-org/issues/new?assignees=&amp;labels=&amp;template=new_release_repository.md&amp;title=Add+new+release+repositories">Add New Release Repositories issue</a> issue template
+if you don’t have a release repo for your project yet.</p>
+</section>
+</section>
+<section id="what-if-my-existing-release-repo-isn-t-on-ros2-gbp">
+<h2>What if my existing release repo isn’t on ros2-gbp?<a class="headerlink" href="#what-if-my-existing-release-repo-isn-t-on-ros2-gbp" title="Link to this heading"></a></h2>
+<p>Packages released before ros2-gbp existed may have their release repositories hosted elsewhere.
+It is now strongly recommended for release repositories to live in this dedicated GitHub organization.
+If you are porting a ROS 1 package to ROS 2 and planning on releasing your packages into ROS 2 for the first time, follow standard procedure to request for a new release repository for your ROS 2 releases.
+If you have previously released your packages for ROS 2, when raising the <a class="reference external" href="https://github.com/ros2-gbp/ros2-gbp-github-org/issues/new?assignees=&amp;labels=&amp;template=new_release_repository.md&amp;title=Add+new+release+repositories">Add New Release Repositories issue</a>, <strong>specify your current release repository url</strong>, and follow standard procedure for the rest.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>When releasing your packages into the Rolling distribution, you must use a release repository hosted in the ros2-gbp organization</strong>.
+Release repositories hosted elsewhere are still supported for stable distributions if you are not planning to release the repository into Rolling.
+Since stable distributions created from Rolling will start with release repositories in the ros2-gbp organization it is recommend that you use the ros2-gbp release repositories for all ROS 2 distributions to avoid fragmenting the release information.</p>
+<p>A ros2-gbp release repository may become a hard requirement for all distros in the future and maintaining a single release repository for all ROS 2 distributions simplifies the maintenance of releases for both the Rolling distribution maintainers and package maintainers.</p>
+</div>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Subsequent-Releases.html" class="btn btn-neutral float-left" title="Subsequent Releases" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Release-Track.html" class="btn btn-neutral float-right" title="Release Track" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirrors &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Installation/ROS-2-Mirrors.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Installing from the snapshot repository" href="Snapshot-Repository.html" />
+    <link rel="prev" title="Zenoh" href="RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../Installation.html">Installation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Ubuntu-Install-Debs.html">Ubuntu (deb packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Windows-Install-Binary.html">Windows (binary)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RHEL-Install-RPMs.html">RHEL (RPM packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Maintaining-a-Source-Checkout.html">Maintain source checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Testing.html">Testing with pre-release binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RMW-Implementations.html">RMW implementations</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Mirrors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Snapshot-Repository.html">Installing from the snapshot repository</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../Installation.html">Installation</a></li>
+      <li class="breadcrumb-item active">Mirrors</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="mirrors">
+<h1>Mirrors<a class="headerlink" href="#mirrors" title="Link to this heading"></a></h1>
+<nav class="contents" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mirrors" id="id1">Mirrors</a></p>
+<ul>
+<li><p><a class="reference internal" href="#docs-mirrors" id="id2">Docs Mirrors</a></p></li>
+<li><p><a class="reference internal" href="#debian-ubuntu-apt-repository-mirrors" id="id3">Debian/Ubuntu (APT) Repository Mirrors</a></p>
+<ul>
+<li><p><a class="reference internal" href="#asia" id="id4">Asia</a></p></li>
+<li><p><a class="reference internal" href="#europe" id="id5">Europe</a></p></li>
+<li><p><a class="reference internal" href="#north-america" id="id6">North America</a></p></li>
+<li><p><a class="reference internal" href="#oceania" id="id7">Oceania</a></p></li>
+<li><p><a class="reference internal" href="#south-america-and-africa" id="id8">South America and Africa</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#creating-a-mirror" id="id9">Creating a mirror</a></p>
+<ul>
+<li><p><a class="reference internal" href="#using-a-mirror" id="id10">Using a Mirror</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#setting-up-a-mirror" id="id11">Setting up a Mirror</a></p>
+<ul>
+<li><p><a class="reference internal" href="#adding-your-mirror-to-this-list" id="id12">Adding your mirror to this list</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#mirroring-docs-ros-org" id="id13">Mirroring docs.ros.org</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="docs-mirrors">
+<h2>Docs Mirrors<a class="headerlink" href="#docs-mirrors" title="Link to this heading"></a></h2>
+<p>Mirrors of the ROS Docs act as a backup when the <a class="reference external" href="http://docs.ros.org">main site</a> is unavailable, and may provide faster access to users who are geographically closer to the mirror.</p>
+</section>
+<section id="debian-ubuntu-apt-repository-mirrors">
+<h2>Debian/Ubuntu (APT) Repository Mirrors<a class="headerlink" href="#debian-ubuntu-apt-repository-mirrors" title="Link to this heading"></a></h2>
+<p>To use these mirrors, replace the official ROS repository URL with the one listed below in your APT configuration.</p>
+<section id="asia">
+<h3>Asia<a class="headerlink" href="#asia" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Tsinghua University (TUNA)</p></td>
+<td><p>China</p></td>
+<td><p><a class="reference external" href="https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu/">https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu/</a></p></td>
+</tr>
+<tr class="row-even"><td><p>USTC</p></td>
+<td><p>China</p></td>
+<td><p><a class="reference external" href="https://mirrors.ustc.edu.cn/ros2/ubuntu/">https://mirrors.ustc.edu.cn/ros2/ubuntu/</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Alibaba Cloud (Aliyun)</p></td>
+<td><p>China</p></td>
+<td><p><a class="reference external" href="https://mirrors.aliyun.com/ros2/ubuntu/">https://mirrors.aliyun.com/ros2/ubuntu/</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Qilu University of Technology (QLU)</p></td>
+<td><p>China</p></td>
+<td><p><a class="reference external" href="https://mirrors.qlu.edu.cn/ros2/ubuntu/">https://mirrors.qlu.edu.cn/ros2/ubuntu/</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Chongqing University (CQU)</p></td>
+<td><p>China</p></td>
+<td><p><a class="reference external" href="https://mirrors.cqu.edu.cn/ros2/ubuntu/">https://mirrors.cqu.edu.cn/ros2/ubuntu/</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="europe">
+<h3>Europe<a class="headerlink" href="#europe" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Delft University of Technology</p></td>
+<td><p>the Netherlands</p></td>
+<td><p><a class="reference external" href="http://ftp.tudelft.nl/ros2/ubuntu/">http://ftp.tudelft.nl/ros2/ubuntu/</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="north-america">
+<h3>North America<a class="headerlink" href="#north-america" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>University of Maryland (UMD)</p></td>
+<td><p>USA</p></td>
+<td><p><a class="reference external" href="http://mirror.umd.edu/packages.ros.org/ros2/ubuntu/">http://mirror.umd.edu/packages.ros.org/ros2/ubuntu/</a></p></td>
+</tr>
+<tr class="row-even"><td><p>nulled LLC</p></td>
+<td><p>USA</p></td>
+<td><p><a class="reference external" href="http://mirror.nulled.llc/ros2/ubuntu/">http://mirror.nulled.llc/ros2/ubuntu/</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="oceania">
+<h3>Oceania<a class="headerlink" href="#oceania" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>AARNet</p></td>
+<td><p>Australia</p></td>
+<td><p><a class="reference external" href="https://mirror.aarnet.edu.au/pub/ros2-packages/ubuntu/">https://mirror.aarnet.edu.au/pub/ros2-packages/ubuntu/</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="south-america-and-africa">
+<h3>South America and Africa<a class="headerlink" href="#south-america-and-africa" title="Link to this heading"></a></h3>
+<p>There are currently no officially verified ROS 2 mirrors for these regions.
+If you are hosting a mirror in South America or Africa and would like it listed here, please see the <strong>Hosting a Mirror</strong> section below.</p>
+</section>
+</section>
+<section id="creating-a-mirror">
+<h2>Creating a mirror<a class="headerlink" href="#creating-a-mirror" title="Link to this heading"></a></h2>
+<p>If you are maintaining a mirror please join the Mirrors category on discourse.openrobotics.org: <a class="reference external" href="https://discourse.openrobotics.org/c/infrastructure-project/infra-mirrors/">https://discourse.openrobotics.org/c/infrastructure-project/infra-mirrors/</a> for both feedback and prompt updates.</p>
+<section id="using-a-mirror">
+<h3>Using a Mirror<a class="headerlink" href="#using-a-mirror" title="Link to this heading"></a></h3>
+<p>To use a mirror, replace <code class="docutils literal notranslate"><span class="pre">packages.ros.org</span></code> with the mirror URL in your <code class="docutils literal notranslate"><span class="pre">ros2-latest.list</span></code> file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example for TUNA mirror</span>
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s|http://packages.ros.org/ros2/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu|g&#39;</span><span class="w"> </span>/etc/apt/sources.list.d/ros2-latest.list
+sudo<span class="w"> </span>apt<span class="w"> </span>update
+</pre></div>
+</div>
+</section>
+</section>
+<section id="setting-up-a-mirror">
+<h2>Setting up a Mirror<a class="headerlink" href="#setting-up-a-mirror" title="Link to this heading"></a></h2>
+<p>The ROS infrastructure uses <code class="docutils literal notranslate"><span class="pre">rsync</span></code> to distribute packages.
+To create a local mirror of the ROS 2 repositories:</p>
+<ol class="arabic simple">
+<li><p><strong>Storage Requirement:</strong> Ensure you have at least 500GB of available disk space.</p></li>
+<li><p><strong>Sync Command:</strong> Use <code class="docutils literal notranslate"><span class="pre">rsync</span></code> to pull from the official OSUOSL endpoints:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sync the main ROS 2 repository</span>
+rsync<span class="w"> </span>-azv<span class="w"> </span>rsync.osuosl.org::ros2-main<span class="w"> </span>/your/local/path<span class="w"> </span>--delete
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p><strong>Maintenance:</strong> Set up a <code class="docutils literal notranslate"><span class="pre">cron</span></code> job to sync every 6-12 hours.</p></li>
+</ol>
+<section id="adding-your-mirror-to-this-list">
+<h3>Adding your mirror to this list<a class="headerlink" href="#adding-your-mirror-to-this-list" title="Link to this heading"></a></h3>
+<p>To be officially listed, your mirror must meet the following requirements:</p>
+<ul class="simple">
+<li><p>Support <strong>HTTPS</strong>.</p></li>
+<li><p>Sync at least once every 24 hours.</p></li>
+<li><p>Provide a contact email for infrastructure alerts.</p></li>
+</ul>
+<p>Once verified, please open a Pull Request against this page or post in the <a class="reference external" href="https://discourse.openrobotics.org/c/infrastructure-project/infra-mirrors/">Mirrors Discourse</a>.</p>
+</section>
+</section>
+<section id="mirroring-docs-ros-org">
+<h2>Mirroring docs.ros.org<a class="headerlink" href="#mirroring-docs-ros-org" title="Link to this heading"></a></h2>
+<p>Mirroring the documentation site requires specific configuration to prevent search engine fragmentation.
+If you are interested in hosting a regional mirror of the documentation, please <strong>contact the infrastructure team</strong> via Discourse before proceeding.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html" class="btn btn-neutral float-left" title="Zenoh" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Snapshot-Repository.html" class="btn btn-neutral float-right" title="Installing from the snapshot repository" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

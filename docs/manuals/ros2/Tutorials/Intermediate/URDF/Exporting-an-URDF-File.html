@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generating an URDF File &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/URDF/Exporting-an-URDF-File.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RViz" href="../RViz/RViz-Main.html" />
+    <link rel="prev" title="Using URDF with robot_state_publisher (Python)" href="Using-URDF-with-Robot-State-Publisher-py.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="URDF-Main.html">URDF</a></li>
+      <li class="breadcrumb-item active">Generating an URDF File</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="generating-an-urdf-file">
+<h1>Generating an URDF File<a class="headerlink" href="#generating-an-urdf-file" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to Export an URDF File</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>Most roboticists work in teams, and often those teams include a mechanical engineer who develops a CAD model of robot.
+Instead of crafting an URDF by hand it is possible to export an URDF model from many different CAD and modeling programs.
+These export tools are often developed by individuals that are familiar with the particular CAD program they use.
+Below you will find a list of available URDF exporters for a variety of CAD and 3D modeling software systems.
+<em>The ROS core maintainers do not maintain these packages.
+As such we make no claims about their performance or ease of use.</em>
+However, we figured it would be helpful to produce a list of available URDF exporters.</p>
+<p><strong>CAD Exporters</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/dfki-ric/phobos">Blender URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/icub-tech-iit/creo2urdf">CREO Parametric URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/galou/freecad.cross">FreeCAD ROS Workbench</a></p></li>
+<li><p><a class="reference external" href="https://github.com/drfenixion/freecad.overcross">RobotCAD (FreeCAD OVERCROSS)</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Dave-Elec/freecad_to_gazebo">Freecad to Gazebo Exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/dheena2k2/fusion2urdf-ros2">Fusion 360 URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Adriaeik/fusion2URDF">fusion2URDF (Fusion 360, ros2_control, closed loops)</a></p></li>
+<li><p><a class="reference external" href="https://github.com/andreasBihlmaier/FusionSDF">FusionSDF: Fusion 360 to SDF exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Rhoban/onshape-to-robot">OnShape URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/ros/solidworks_urdf_exporter">SolidWorks URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://github.com/jsk-ros-pkg/solidworks_urdf_exporter2">sw2robot (SolidWorks mate-based exporter + cross-platform URDF editor)</a></p></li>
+<li><p><a class="reference external" href="https://github.com/daviddorf2023/ExportURDF">ExportURDF Library (Fusion360, OnShape, Solidworks)</a></p></li>
+</ul>
+</div></blockquote>
+<p><strong>Other URDF Export and Conversion Tools</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros/sdformat_urdf/tree/jazzy">Gazebo SDFormat to URDF Parser</a></p></li>
+<li><p><a class="reference external" href="https://github.com/andreasBihlmaier/pysdf">SDF to URDF Converter in Python</a></p></li>
+<li><p><a class="reference external" href="https://github.com/cyberbotics/urdf2webots">URDF to Webots Simulator Format</a></p></li>
+<li><p>The <a class="reference external" href="https://github.com/robotology/blender-robotics-utils/">Blender Robotics Tools</a> repository includes a number of useful tools, including a tool to export <a class="reference external" href="https://github.com/robotology/blender-robotics-utils/tree/master?tab=readme-ov-file#urdftoblender">URDF files from Blender.</a></p></li>
+<li><p><a class="reference external" href="https://manual.coppeliarobotics.com/en/importExport.htm#urdf">CoppeliaSim URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://docs.omniverse.nvidia.com/isaacsim/latest/advanced_tutorials/tutorial_advanced_export_urdf.html">Isaac Sim URDF Exporter</a></p></li>
+<li><p><a class="reference external" href="https://protojoint.ai/cad-to-urdf/">ProtoJoint (browser-based CAD that exports URDF, MJCF and ROS 2 packages)</a></p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Viewing URDF &amp; SDF Files</strong></dt><dd><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros/urdf_launch">Examples of Common URDF Launch Files</a></p></li>
+<li><p>Web Viewer for URDF Files: <a class="reference external" href="https://github.com/gkjohnson/urdf-loaders/">GitHub Repo</a> &amp; <a class="reference external" href="https://gkjohnson.github.io/urdf-loaders/javascript/example/bundle/index.html">Live Website</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Yadunund/view_sdf_rviz">View SDF Models in RViz</a></p></li>
+<li><p><a class="reference external" href="https://github.com/IsabelParedes/jupyterlab-urdf">Jupyterlab URDF Viewer</a></p></li>
+</ul>
+</dd>
+</dl>
+<p>If you have an URDF tool you like please consider adding it to the list above!</p>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Using-URDF-with-Robot-State-Publisher-py.html" class="btn btn-neutral float-left" title="Using URDF with robot_state_publisher (Python)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../RViz/RViz-Main.html" class="btn btn-neutral float-right" title="RViz" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

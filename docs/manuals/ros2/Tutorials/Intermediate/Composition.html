@@ -1,0 +1,501 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composing multiple nodes in a single process &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Composition.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using the Node Interfaces Template Class (C++)" href="Using-Node-Interfaces-Template-Class.html" />
+    <link rel="prev" title="Writing a Composable Node (C++)" href="Writing-a-Composable-Node.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Intermediate.html">Intermediate</a></li>
+      <li class="breadcrumb-item active">Composing multiple nodes in a single process</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="composing-multiple-nodes-in-a-single-process">
+<h1>Composing multiple nodes in a single process<a class="headerlink" href="#composing-multiple-nodes-in-a-single-process" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id2">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id3">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#run-the-demos" id="id4">Run the demos</a></p>
+<ul>
+<li><p><a class="reference internal" href="#discover-available-components" id="id5">Discover available components</a></p></li>
+<li><p><a class="reference internal" href="#run-time-composition-using-ros-services-with-a-publisher-and-subscriber" id="id6">Run-time composition using ROS services with a publisher and subscriber</a></p></li>
+<li><p><a class="reference internal" href="#run-time-composition-using-ros-services-with-a-server-and-client" id="id7">Run-time composition using ROS services with a server and client</a></p></li>
+<li><p><a class="reference internal" href="#compile-time-composition-with-hardcoded-nodes" id="id8">Compile-time composition with hardcoded nodes</a></p></li>
+<li><p><a class="reference internal" href="#run-time-composition-using-dlopen" id="id9">Run-time composition using dlopen</a></p></li>
+<li><p><a class="reference internal" href="#composition-using-launch-actions" id="id10">Composition using launch actions</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#advanced-topics" id="id11">Advanced Topics</a></p>
+<ul>
+<li><p><a class="reference internal" href="#component-container-types" id="id12">Component container types</a></p></li>
+<li><p><a class="reference internal" href="#unloading-components" id="id13">Unloading components</a></p></li>
+<li><p><a class="reference internal" href="#remapping-container-name-and-namespace" id="id14">Remapping container name and namespace</a></p></li>
+<li><p><a class="reference internal" href="#remap-component-names-and-namespaces" id="id15">Remap component names and namespaces</a></p></li>
+<li><p><a class="reference internal" href="#passing-parameter-values-into-components" id="id16">Passing parameter values into components</a></p></li>
+<li><p><a class="reference internal" href="#passing-additional-arguments-into-components" id="id17">Passing additional arguments into components</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#composable-nodes-as-shared-libraries" id="id18">Composable nodes as shared libraries</a></p></li>
+<li><p><a class="reference internal" href="#composing-non-node-derived-components" id="id19">Composing Non-Node Derived Components</a></p></li>
+</ul>
+</nav>
+<p><strong>Goal:</strong> Compose multiple nodes into a single process.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="../../Concepts/Intermediate/About-Composition.html"><span class="doc">conceptual article</span></a>.</p>
+<p>For information on how to write a composable node, <a class="reference internal" href="Writing-a-Composable-Node.html"><span class="doc">check out this tutorial</span></a>.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>This tutorial uses executables from the <a class="reference external" href="https://github.com/ros2/rclcpp/tree/jazzy/rclcpp_components">rclcpp_components</a>, <a class="reference external" href="https://github.com/ros2/ros2cli/tree/jazzy/ros2component">ros2component</a>, <a class="reference external" href="https://github.com/ros2/demos/tree/jazzy/composition">composition</a>, and <a class="reference external" href="https://github.com/ros2/demos/tree/jazzy/image_tools">image_tools</a> packages.
+If you’ve followed the <a class="reference internal" href="../../Installation.html"><span class="doc">installation instructions</span></a> for your platform, these should already be installed.</p>
+</section>
+<section id="run-the-demos">
+<h2>Run the demos<a class="headerlink" href="#run-the-demos" title="Link to this heading"></a></h2>
+<section id="discover-available-components">
+<h3>Discover available components<a class="headerlink" href="#discover-available-components" title="Link to this heading"></a></h3>
+<p>To see what components are registered and available in the workspace, execute the following in a shell:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>types
+<span class="gp gp-VirtualEnv">(... components of other packages here)</span>
+<span class="go">composition</span>
+<span class="go">  composition::Talker</span>
+<span class="go">  composition::Listener</span>
+<span class="go">  composition::NodeLikeListener</span>
+<span class="go">  composition::Server</span>
+<span class="go">  composition::Client</span>
+<span class="gp gp-VirtualEnv">(... components of other packages here)</span>
+</pre></div>
+</div>
+</section>
+<section id="run-time-composition-using-ros-services-with-a-publisher-and-subscriber">
+<h3>Run-time composition using ROS services with a publisher and subscriber<a class="headerlink" href="#run-time-composition-using-ros-services-with-a-publisher-and-subscriber" title="Link to this heading"></a></h3>
+<p>In the first shell, start the component container:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container
+</pre></div>
+</div>
+<p>Open the second shell and verify that the container is running via <code class="docutils literal notranslate"><span class="pre">ros2</span></code> command line tools.
+You should see a name of the component:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>list
+<span class="go">/ComponentManager</span>
+</pre></div>
+</div>
+<p>In the second shell load the talker component (see <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/talker_component.cpp">talker</a> source code).
+The command will return the unique ID of the loaded component as well as the node name:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Talker
+<span class="go">Loaded component 1 into &#39;/ComponentManager&#39; container node as &#39;/talker&#39;</span>
+</pre></div>
+</div>
+<p>Now the first shell should show a message that the component was loaded as well as repeated message for publishing a message.</p>
+<p>Run another command in the second shell to load the listener component (see <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/listener_component.cpp">listener</a> source code):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Listener
+<span class="go">Loaded component 2 into &#39;/ComponentManager&#39; container node as &#39;/listener&#39;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">ros2</span></code> command line utility can now be used to inspect the state of the container:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>list
+<span class="go">/ComponentManager</span>
+<span class="go">   1  /talker</span>
+<span class="go">   2  /listener</span>
+</pre></div>
+</div>
+<p>Now the first shell should show repeated output for each received message.</p>
+</section>
+<section id="run-time-composition-using-ros-services-with-a-server-and-client">
+<h3>Run-time composition using ROS services with a server and client<a class="headerlink" href="#run-time-composition-using-ros-services-with-a-server-and-client" title="Link to this heading"></a></h3>
+<p>The example with a server and a client is very similar.</p>
+<p>In the first shell:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container
+</pre></div>
+</div>
+<p>In the second shell (see <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/server_component.cpp">server</a> and <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/client_component.cpp">client</a> source code):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Server
+<span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Client
+</pre></div>
+</div>
+<p>In this case the client sends a request to the server, the server processes the request and replies with a response, and the client prints the received response.</p>
+</section>
+<section id="compile-time-composition-with-hardcoded-nodes">
+<h3>Compile-time composition with hardcoded nodes<a class="headerlink" href="#compile-time-composition-with-hardcoded-nodes" title="Link to this heading"></a></h3>
+<p>This demo shows that the same shared libraries can be reused to compile a single executable running multiple components without using ROS interfaces.
+The executable contains all four components from above: talker and listener as well as server and client, which is hardcoded in the main function.</p>
+<p>In the shell call (see <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/manual_composition.cpp">source code</a>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>composition<span class="w"> </span>manual_composition
+</pre></div>
+</div>
+<p>This should show repeated messages from both pairs, the talker and the listener as well as the server and the client.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Manually-composed components will not be reflected in the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">component</span> <span class="pre">list</span></code> command line tool output.</p>
+</div>
+</section>
+<section id="run-time-composition-using-dlopen">
+<h3>Run-time composition using dlopen<a class="headerlink" href="#run-time-composition-using-dlopen" title="Link to this heading"></a></h3>
+<p>This demo presents an alternative to run-time composition by creating a generic container process and explicitly passing the libraries to load without using ROS interfaces.
+The process will open each library and create one instance of each “rclcpp::Node” class in the library (<a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/dlopen_composition.cpp">source code</a>).</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>composition<span class="w"> </span>dlopen_composition<span class="w"> </span><span class="sb">`</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>composition<span class="sb">`</span>/lib/libtalker_component.so<span class="w"> </span><span class="sb">`</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>composition<span class="sb">`</span>/lib/liblistener_component.so
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>composition<span class="w"> </span>dlopen_composition<span class="w"> </span><span class="sb">`</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>composition<span class="sb">`</span>/lib/libtalker_component.dylib<span class="w"> </span><span class="sb">`</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>composition<span class="sb">`</span>/lib/liblistener_component.dylib
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>composition
+</pre></div>
+</div>
+<p>to get the path to where composition is installed.
+Then call</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>composition<span class="w"> </span>dlopen_composition<span class="w"> </span>&lt;path_to_composition_install&gt;<span class="se">\b</span>in<span class="se">\t</span>alker_component.dll<span class="w"> </span>&lt;path_to_composition_install&gt;<span class="se">\b</span>in<span class="se">\l</span>istener_component.dll
+</pre></div>
+</div>
+</div></div>
+<p>Now the shell should show repeated output for each sent and received message.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>dlopen-composed components will not be reflected in the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">component</span> <span class="pre">list</span></code> command line tool output.</p>
+</div>
+</section>
+<section id="composition-using-launch-actions">
+<h3>Composition using launch actions<a class="headerlink" href="#composition-using-launch-actions" title="Link to this heading"></a></h3>
+<p>While the command line tools are useful for debugging and diagnosing component configurations, it is frequently more convenient to start a set of components at the same time.
+To automate this action, we can use a <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/launch/composition_demo_launch.py">launch file</a>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>composition<span class="w"> </span>composition_demo_launch.py
+</pre></div>
+</div>
+</section>
+</section>
+<section id="advanced-topics">
+<h2>Advanced Topics<a class="headerlink" href="#advanced-topics" title="Link to this heading"></a></h2>
+<p>Now that we have seen the basic operation of components, we can discuss a few more advanced topics.</p>
+<section id="component-container-types">
+<span id="componentcontainertypes"></span><h3>Component container types<a class="headerlink" href="#component-container-types" title="Link to this heading"></a></h3>
+<p>As introduced in <a class="reference internal" href="../../Concepts/Intermediate/About-Composition.html#componentcontainer"><span class="std std-ref">Component Container</span></a>, there are a few component container types with different options.
+You can choose the most appropriate component container type for your requirement.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">component_container</span></code> (No options / parameters available)</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><dl>
+<dt><code class="docutils literal notranslate"><span class="pre">component_container_mt</span></code> with <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code> composed of 4 threads.</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread_num</span></code> parameter option is available to specify the number of threads in <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code>.</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container_mt<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>thread_num:<span class="o">=</span><span class="m">4</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</li>
+<li><dl>
+<dt><code class="docutils literal notranslate"><span class="pre">component_container_isolated</span></code> with <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code> for each component.</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--use_multi_threaded_executor</span></code> argument specifies executor type used for each component to <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code>.</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container_isolated<span class="w"> </span>--use_multi_threaded_executor
+</pre></div>
+</div>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="unloading-components">
+<h3>Unloading components<a class="headerlink" href="#unloading-components" title="Link to this heading"></a></h3>
+<p>In the first shell, start the component container:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container
+</pre></div>
+</div>
+<p>Verify that the container is running via <code class="docutils literal notranslate"><span class="pre">ros2</span></code> command line tools:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>list
+<span class="go">/ComponentManager</span>
+</pre></div>
+</div>
+<p>In the second shell load both the talker and listener as we have before:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Talker
+<span class="go">Loaded component 1 into &#39;/ComponentManager&#39; container node as &#39;/talker&#39;</span>
+<span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Listener
+<span class="go">Loaded component 2 into &#39;/ComponentManager&#39; container node as &#39;/listener&#39;</span>
+</pre></div>
+</div>
+<p>The unique ID of a component is printed when it gets loaded.
+You can also get the unique IDs of all components by just listing them now that they are loaded:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>list
+<span class="go">/ComponentManager</span>
+<span class="go">  1  /talker</span>
+<span class="go">  2  /listener</span>
+</pre></div>
+</div>
+<p>Use the unique ID to unload the component from the component container.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>unload<span class="w"> </span>/ComponentManager<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span>
+<span class="go">Unloaded component 1 from &#39;/ComponentManager&#39; container</span>
+<span class="go">Unloaded component 2 from &#39;/ComponentManager&#39; container</span>
+</pre></div>
+</div>
+<p>In the first shell, verify that the repeated messages from talker and listener have stopped.</p>
+</section>
+<section id="remapping-container-name-and-namespace">
+<h3>Remapping container name and namespace<a class="headerlink" href="#remapping-container-name-and-namespace" title="Link to this heading"></a></h3>
+<p>The component manager name and namespace can be remapped via standard command line arguments:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container<span class="w"> </span>--ros-args<span class="w"> </span>-r<span class="w"> </span>__node:<span class="o">=</span>MyContainer<span class="w"> </span>-r<span class="w"> </span>__ns:<span class="o">=</span>/ns
+</pre></div>
+</div>
+<p>In a second shell, components can be loaded by using the updated container name:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ns/MyContainer<span class="w"> </span>composition<span class="w"> </span>composition::Listener
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Namespace remappings of the container do not affect loaded components.</p>
+</div>
+</section>
+<section id="remap-component-names-and-namespaces">
+<h3>Remap component names and namespaces<a class="headerlink" href="#remap-component-names-and-namespaces" title="Link to this heading"></a></h3>
+<p>Component names and namespaces may be adjusted via arguments to the load command.</p>
+<p>In the first shell, start the component container:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rclcpp_components<span class="w"> </span>component_container
+</pre></div>
+</div>
+<p>Some examples of how to remap names and namespaces.</p>
+<p>Remap node name:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Talker<span class="w"> </span>--node-name<span class="w"> </span>talker2
+</pre></div>
+</div>
+<p>Remap namespace:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Talker<span class="w"> </span>--node-namespace<span class="w"> </span>/ns
+</pre></div>
+</div>
+<p>Remap both:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Talker<span class="w"> </span>--node-name<span class="w"> </span>talker3<span class="w"> </span>--node-namespace<span class="w"> </span>/ns2
+</pre></div>
+</div>
+<p>Now use <code class="docutils literal notranslate"><span class="pre">ros2</span></code> command line utility:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>list
+<span class="go">/ComponentManager</span>
+<span class="go">   1  /talker2</span>
+<span class="go">   2  /ns/talker</span>
+<span class="go">   3  /ns2/talker3</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Namespace remappings of the container do not affect loaded components.</p>
+</div>
+</section>
+<section id="passing-parameter-values-into-components">
+<h3>Passing parameter values into components<a class="headerlink" href="#passing-parameter-values-into-components" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">component</span> <span class="pre">load</span></code> command-line supports passing arbitrary parameters to the node as it is constructed.
+This functionality can be used as follows:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>image_tools<span class="w"> </span>image_tools::Cam2Image<span class="w"> </span>-p<span class="w"> </span>burger_mode:<span class="o">=</span><span class="nb">true</span>
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_image_view<span class="w"> </span>rqt_image_view<span class="w">  </span><span class="c1"># Shows burgers bouncing, instead of image from camera</span>
+</pre></div>
+</div>
+</section>
+<section id="passing-additional-arguments-into-components">
+<h3>Passing additional arguments into components<a class="headerlink" href="#passing-additional-arguments-into-components" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">component</span> <span class="pre">load</span></code> command-line supports passing particular options to the component manager for use when constructing the node.</p>
+<p>The following example shows the use of the extra arguments <code class="docutils literal notranslate"><span class="pre">use_intra_process_comms</span></code> and <code class="docutils literal notranslate"><span class="pre">forward_global_arguments</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>component<span class="w"> </span>load<span class="w"> </span>/ComponentManager<span class="w"> </span>composition<span class="w"> </span>composition::Talker<span class="w"> </span>-e<span class="w"> </span>use_intra_process_comms:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-e<span class="w"> </span>forward_global_arguments:<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p>The following extra arguments are supported.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Extra Arguments for Component Manager</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">forward_global_arguments</span></code></p></td>
+<td><p>Boolean</p></td>
+<td><p>True</p></td>
+<td><p>Apply global arguments to the component node when loading.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_intra_process_comms</span></code></p></td>
+<td><p>Boolean</p></td>
+<td><p>False</p></td>
+<td><p>Enable intra-process communication in the component node.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="composable-nodes-as-shared-libraries">
+<h2>Composable nodes as shared libraries<a class="headerlink" href="#composable-nodes-as-shared-libraries" title="Link to this heading"></a></h2>
+<p>If you want to export a composable node as a shared library from a package and use that node in another package that does link-time composition, add code to the CMake file which imports the actual targets in downstream packages.</p>
+<p>Then install the generated file and export the generated file.</p>
+<p>A practical example can be seen here: <a class="reference external" href="https://discourse.openrobotics.org/t/ament-best-practice-for-sharing-libraries/3602">ROS Discourse - Ament best practice for sharing libraries</a></p>
+</section>
+<section id="composing-non-node-derived-components">
+<h2>Composing Non-Node Derived Components<a class="headerlink" href="#composing-non-node-derived-components" title="Link to this heading"></a></h2>
+<p>In ROS 2, components allow for more efficient use of system resources and provide a powerful feature that enables you to create reusable functionality that is not tied to a specific node.</p>
+<p>One advantage of using components is that they allow you to create non-node derived functionality as standalone executables or shared libraries that can be loaded into the ROS system as needed.</p>
+<p>To create a component that is not derived from a node, follow these guidelines:</p>
+<ol class="arabic simple">
+<li><p>Implement a constructor that takes <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">rclcpp::NodeOptions&amp;</span></code> as its argument.</p></li>
+<li><p>Implement the <code class="docutils literal notranslate"><span class="pre">get_node_base_interface()</span></code> method, which should return a <code class="docutils literal notranslate"><span class="pre">NodeBaseInterface::SharedPtr</span></code>.
+You can use the <code class="docutils literal notranslate"><span class="pre">get_node_base_interface()</span></code> method of a node that you create in your constructor to provide this interface.</p></li>
+</ol>
+<p>Here’s an example of a component that is not derived from a node, which listens to a ROS topic: <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/node_like_listener_component.cpp">node_like_listener_component</a>.</p>
+<p>For more information on this topic, you can refer to this <a class="reference external" href="https://github.com/ros2/rclcpp/issues/2110#issuecomment-1454228192">discussion</a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Writing-a-Composable-Node.html" class="btn btn-neutral float-left" title="Writing a Composable Node (C++)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Using-Node-Interfaces-Template-Class.html" class="btn btn-neutral float-right" title="Using the Node Interfaces Template Class (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

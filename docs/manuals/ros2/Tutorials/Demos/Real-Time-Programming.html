@@ -1,0 +1,362 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding real-time programming &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Demos/Real-Time-Programming.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Experimenting with a dummy robot" href="dummy-robot-demo.html" />
+    <link rel="prev" title="Recording and playing back data with rosbag using the ROS 1 bridge" href="Rosbag-with-ROS1-Bridge.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Demos.html">Demos</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Quality-of-Service.html">Using quality-of-service settings for lossy networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Managed-Nodes.html">Managing node lifecycles - example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Intra-Process-Communication.html">Setting up efficient intra-process communication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Rosbag-with-ROS1-Bridge.html">Recording and playing back data with <code class="docutils literal notranslate"><span class="pre">rosbag</span></code> using the ROS 1 bridge</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Understanding real-time programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy-robot-demo.html">Experimenting with a dummy robot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Logging-and-logger-configuration.html">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Content-Filtering-Subscription.html">Creating a content filtering subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Service-Introspection.html">Configure service introspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Wait-for-Acknowledgment.html">Wait for acknowledgment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Demos.html">Demos</a></li>
+      <li class="breadcrumb-item active">Understanding real-time programming</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="understanding-real-time-programming">
+<h1>Understanding real-time programming<a class="headerlink" href="#understanding-real-time-programming" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#install-and-run-the-demo" id="id2">Install and run the demo</a></p>
+<ul>
+<li><p><a class="reference internal" href="#run-the-tests" id="id3">Run the tests</a></p></li>
+<li><p><a class="reference internal" href="#adjust-permissions-for-memory-locking" id="id4">Adjust permissions for memory locking</a></p></li>
+<li><p><a class="reference internal" href="#output-overview" id="id5">Output overview</a></p></li>
+<li><p><a class="reference internal" href="#latency" id="id6">Latency</a></p></li>
+<li><p><a class="reference internal" href="#setting-permissions-for-the-scheduler" id="id7">Setting permissions for the scheduler</a></p></li>
+<li><p><a class="reference internal" href="#plotting-results" id="id8">Plotting results</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>Real-time computing is a key feature of many robotics systems, particularly safety- and mission-critical applications such as autonomous vehicles, spacecrafts, and industrial manufacturing.
+We are designing and prototyping ROS 2 with real-time performance constraints in mind, since this is a requirement that was not considered in the early stages of ROS 1 and it is now intractable to refactor ROS 1 to be real-time friendly.</p>
+<p><a class="reference external" href="https://design.ros2.org/articles/realtime_background.html">This document</a> outlines the requirements of real-time computing and best practices for software engineers.
+In short:</p>
+<p>To make a real-time computer system, our real-time loop must update periodically to meet deadlines.
+We can only tolerate a small margin of error on these deadlines (our maximum allowable jitter).
+To do this, we must avoid nondeterministic operations in the execution path, things like: pagefault events, dynamic memory allocation/deallocation, and synchronization primitives that block indefinitely.</p>
+<p>A classic example of a controls problem commonly solved by real-time computing is balancing an <a class="reference external" href="https://en.wikipedia.org/wiki/Inverted_pendulum">inverted pendulum</a>.
+If the controller blocked for an unexpectedly long amount of time, the pendulum would fall down or go unstable.
+But if the controller reliably updates at a rate faster than the motor controlling the pendulum can operate, the pendulum will successfully adapt react to sensor data to balance the pendulum.</p>
+<p>Now that you know everything about real-time computing, let’s try a demo!</p>
+</section>
+<section id="install-and-run-the-demo">
+<h2>Install and run the demo<a class="headerlink" href="#install-and-run-the-demo" title="Link to this heading"></a></h2>
+<p>The real-time demo was written with Linux operating systems in mind, since many members of the ROS community doing real-time computing use Xenomai or RT_PREEMPT as their real-time solutions.
+Since many of the operations done in the demo to optimize performance are OS-specific, the demo only builds and runs on Linux systems.
+<strong>So, if you are an OSX or Windows user, don’t try this part!</strong></p>
+<p>Also this must be built from source using a static DDS API.
+<strong>Currently the only supported implementation is ConnextDDS</strong>.</p>
+<p>First, follow the instructions to build ROS 2 <a class="reference internal" href="../../Installation/Alternatives/Ubuntu-Development-Setup.html"><span class="doc">from source</span></a> using Connext DDS as the middleware.</p>
+<section id="run-the-tests">
+<h3>Run the tests<a class="headerlink" href="#run-the-tests" title="Link to this heading"></a></h3>
+<p><strong>Before you run make sure you have at least 8Gb of RAM free.
+With the memory locking, swap will not work anymore.</strong></p>
+<p>Source your ROS 2 <code class="docutils literal notranslate"><span class="pre">setup.bash</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>./install/setup.bash
+</pre></div>
+</div>
+<p>Run the demo binary.
+You may want to use <code class="docutils literal notranslate"><span class="pre">sudo</span></code> in case you get permission error:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>pendulum_control<span class="w"> </span>pendulum_demo
+<span class="go">Initial major pagefaults: 518</span>
+<span class="go">Initial minor pagefaults: 2139466</span>
+<span class="go">No results filename given, not writing results</span>
+<span class="go">rttest statistics:</span>
+<span class="go">- Minor pagefaults: 0</span>
+<span class="go">- Major pagefaults: 0</span>
+<span class="go">Latency (time after deadline was missed):</span>
+<span class="go">   - Min: 1851 ns</span>
+<span class="go">   - Max: 166796 ns</span>
+<span class="go">   - Mean: 14229.182000 ns</span>
+<span class="go">   - Standard deviation: 12288.040996</span>
+</pre></div>
+</div>
+<p>You could see the following error output to the console (from stderr):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">mlockall failed: Cannot allocate memory</span>
+<span class="go">Couldn&#39;t lock all cached virtual memory.</span>
+<span class="go">Pagefaults from reading pages not yet mapped into RAM will be recorded.</span>
+</pre></div>
+</div>
+<p>After the initialization stage of the demo program, it will attempt to lock all cached memory into RAM and prevent future dynamic memory allocations using <code class="docutils literal notranslate"><span class="pre">mlockall</span></code>.
+This is to prevent pagefaults from loading lots of new memory into RAM.
+(See <a class="reference external" href="https://design.ros2.org/articles/realtime_background.html#memory-management">the realtime design article</a> for more information.)</p>
+<p>The demo will continue on as usual when this occurs.
+You could also see the output as following, that means the number of pagefaults encountered during execution:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rttest</span> <span class="n">statistics</span><span class="p">:</span>
+  <span class="o">-</span> <span class="n">Minor</span> <span class="n">pagefaults</span><span class="p">:</span> <span class="mi">20</span>
+  <span class="o">-</span> <span class="n">Major</span> <span class="n">pagefaults</span><span class="p">:</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>If we want those pagefaults to go away, we’ll have to…</p>
+</section>
+<section id="adjust-permissions-for-memory-locking">
+<h3>Adjust permissions for memory locking<a class="headerlink" href="#adjust-permissions-for-memory-locking" title="Link to this heading"></a></h3>
+<p>Add to <code class="docutils literal notranslate"><span class="pre">/etc/security/limits.conf</span></code> (as sudo):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">your</span> <span class="n">username</span><span class="o">&gt;</span>    <span class="o">-</span>   <span class="n">memlock</span>   <span class="o">&lt;</span><span class="n">limit</span> <span class="ow">in</span> <span class="n">kB</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>A limit of <code class="docutils literal notranslate"><span class="pre">-1</span></code> is unlimited.
+If you choose this, you may need to accompany it with <code class="docutils literal notranslate"><span class="pre">ulimit</span> <span class="pre">-l</span> <span class="pre">unlimited</span></code> (as root) after editing the file.</p>
+<p>After saving the file, log out and log back in.
+Then rerun the <code class="docutils literal notranslate"><span class="pre">pendulum_demo</span></code> invocation.</p>
+<p>You’ll either see zero pagefaults in your output file, or an error saying that a bad_alloc exception was caught.
+If this happened, you didn’t have enough free memory available to lock the memory allocated for the process into RAM.
+You’ll need to install more RAM in your computer to see zero pagefaults!</p>
+</section>
+<section id="output-overview">
+<h3>Output overview<a class="headerlink" href="#output-overview" title="Link to this heading"></a></h3>
+<p>To see more output, we have to run the <code class="docutils literal notranslate"><span class="pre">pendulum_logger</span></code> node.</p>
+<p>In one shell with your <code class="docutils literal notranslate"><span class="pre">install/setup.bash</span></code> sourced, invoke:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>pendulum_control<span class="w"> </span>pendulum_logger
+</pre></div>
+</div>
+<p>You should see the output message:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Logger</span> <span class="n">node</span> <span class="n">initialized</span><span class="o">.</span>
+</pre></div>
+</div>
+<p>In another shell with setup.bash sourced, invoke <code class="docutils literal notranslate"><span class="pre">pendulum_demo</span></code> again.</p>
+<p>As soon as this executable starts, you should see the other shell constantly printing output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Commanded</span> <span class="n">motor</span> <span class="n">angle</span><span class="p">:</span> <span class="mf">1.570796</span>
+<span class="n">Actual</span> <span class="n">motor</span> <span class="n">angle</span><span class="p">:</span> <span class="mf">1.570796</span>
+<span class="n">Mean</span> <span class="n">latency</span><span class="p">:</span> <span class="mf">210144.000000</span> <span class="n">ns</span>
+<span class="n">Min</span> <span class="n">latency</span><span class="p">:</span> <span class="mi">4805</span> <span class="n">ns</span>
+<span class="n">Max</span> <span class="n">latency</span><span class="p">:</span> <span class="mi">578137</span> <span class="n">ns</span>
+<span class="n">Minor</span> <span class="n">pagefaults</span> <span class="n">during</span> <span class="n">execution</span><span class="p">:</span> <span class="mi">0</span>
+<span class="n">Major</span> <span class="n">pagefaults</span> <span class="n">during</span> <span class="n">execution</span><span class="p">:</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>The demo is controlling a very simple inverted pendulum simulation.
+The pendulum simulation calculates its position in its own thread.
+A ROS node simulates a motor encoder sensor for the pendulum and publishes its position.
+Another ROS node acts as a simple PID controller and calculates the next command message.</p>
+<p>The logger node periodically prints out the pendulum’s state and the runtime performance statistics of the demo during its execution phase.</p>
+<p>After the <code class="docutils literal notranslate"><span class="pre">pendulum_demo</span></code> is finished, you’ll have to CTRL-C out of the logger node to exit.</p>
+</section>
+<section id="latency">
+<h3>Latency<a class="headerlink" href="#latency" title="Link to this heading"></a></h3>
+<p>At the <code class="docutils literal notranslate"><span class="pre">pendulum_demo</span></code> execution, you’ll see the final statistics collected for the demo:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rttest</span> <span class="n">statistics</span><span class="p">:</span>
+  <span class="o">-</span> <span class="n">Minor</span> <span class="n">pagefaults</span><span class="p">:</span> <span class="mi">0</span>
+  <span class="o">-</span> <span class="n">Major</span> <span class="n">pagefaults</span><span class="p">:</span> <span class="mi">0</span>
+  <span class="n">Latency</span> <span class="p">(</span><span class="n">time</span> <span class="n">after</span> <span class="n">deadline</span> <span class="n">was</span> <span class="n">missed</span><span class="p">):</span>
+    <span class="o">-</span> <span class="n">Min</span><span class="p">:</span> <span class="mi">3354</span> <span class="n">ns</span>
+    <span class="o">-</span> <span class="n">Max</span><span class="p">:</span> <span class="mi">2752187</span> <span class="n">ns</span>
+    <span class="o">-</span> <span class="n">Mean</span><span class="p">:</span> <span class="mf">19871.8</span> <span class="n">ns</span>
+    <span class="o">-</span> <span class="n">Standard</span> <span class="n">deviation</span><span class="p">:</span> <span class="mf">1.35819e+08</span>
+
+<span class="n">PendulumMotor</span> <span class="n">received</span> <span class="mi">985</span> <span class="n">messages</span>
+<span class="n">PendulumController</span> <span class="n">received</span> <span class="mi">987</span> <span class="n">messages</span>
+</pre></div>
+</div>
+<p>The latency fields show you the minimum, maximum, and average latency of the update loop in nanoseconds.
+Here, latency means the amount of time after the update was expected to occur.</p>
+<p>The requirements of a real-time system depend on the application, but let’s say in this demo we have a 1kHz (1 millisecond) update loop, and we’re aiming for a maximum allowable latency of 5% of our update period.</p>
+<p>So, our average latency was really good in this run, but the maximum latency was unacceptable because it actually exceeded our update loop!
+What happened?</p>
+<p>We may be suffering from a non-deterministic scheduler.
+If you’re running a vanilla Linux system and you don’t have the RT_PREEMPT kernel installed, you probably won’t be able to meet the real-time goal we set for ourselves, because the Linux scheduler won’t allow you to arbitrarily preempt threads at the user level.</p>
+<p>See the <a class="reference external" href="https://design.ros2.org/articles/realtime_background.html#multithreaded-programming-and-synchronization">realtime design article</a> for more information.</p>
+<p>The demo attempts to set the scheduler and thread priority of the demo to be suitable for real-time performance.
+If this operation failed, you’ll see an error message: “Couldn’t set scheduling priority and policy: Operation not permitted”.
+You can get slightly better performance by following the instructions in the next section:</p>
+</section>
+<section id="setting-permissions-for-the-scheduler">
+<h3>Setting permissions for the scheduler<a class="headerlink" href="#setting-permissions-for-the-scheduler" title="Link to this heading"></a></h3>
+<p>Add to <code class="docutils literal notranslate"><span class="pre">/etc/security/limits.conf</span></code> (as sudo):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">your</span> <span class="n">username</span><span class="o">&gt;</span>    <span class="o">-</span>   <span class="n">rtprio</span>   <span class="mi">98</span>
+</pre></div>
+</div>
+<p>The range of the rtprio (real-time priority) field is 0-99.
+However, do NOT set the limit to 99 because then your processes could interfere with important system processes that run at the top priority (e.g. watchdog).
+This demo will attempt to run the control loop at priority 98.</p>
+</section>
+<section id="plotting-results">
+<h3>Plotting results<a class="headerlink" href="#plotting-results" title="Link to this heading"></a></h3>
+<p>You can plot the latency and pagefault statistics that are collected in this demo after the demo runs.</p>
+<p>Because the code has been instrumented with <a class="reference external" href="https://github.com/ros2/rttest">rttest</a>, there are useful command line arguments available:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Command</p></td>
+<td><p>Description</p></td>
+<td><p>Default value</p></td>
+</tr>
+<tr class="row-even"><td><p>-i</p></td>
+<td><p>Specify how many iterations to run the real-time loop</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>-u</p></td>
+<td><p>Specify the update period with the default unit being microseconds</p>
+<p>Use the suffix “s” for seconds, “ms” for milliseconds,</p>
+<p>“us” for microseconds, and “ns” for nanoseconds</p>
+</td>
+<td><p>1ms</p></td>
+</tr>
+<tr class="row-even"><td><p>-f</p></td>
+<td><p>Specify the name of the file for writing the collected data</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Run the demo again with a filename to save results:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>pendulum_control<span class="w"> </span>pendulum_demo<span class="w"> </span>-f<span class="w"> </span>pendulum_demo_results
+</pre></div>
+</div>
+<p>Then run the <code class="docutils literal notranslate"><span class="pre">rttest_plot</span></code> script on the resulting file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rttest<span class="w"> </span>rttest_plot<span class="w"> </span>pendulum_demo_results
+<span class="go">Writing results to file: pendulum_demo_results</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+<p>This script will produce a number of files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pendulum_demo_results_plot_latency</span><span class="o">.</span><span class="n">svg</span>
+<span class="n">pendulum_demo_results_plot_latency_hist</span><span class="o">.</span><span class="n">svg</span>
+<span class="n">pendulum_demo_results_plot_majflts</span><span class="o">.</span><span class="n">svg</span>
+<span class="n">pendulum_demo_results_plot_minflts</span><span class="o">.</span><span class="n">svg</span>
+</pre></div>
+</div>
+<p>You can view these plots in an image viewer of your choice.</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Rosbag-with-ROS1-Bridge.html" class="btn btn-neutral float-left" title="Recording and playing back data with rosbag using the ROS 1 bridge" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dummy-robot-demo.html" class="btn btn-neutral float-right" title="Experimenting with a dummy robot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

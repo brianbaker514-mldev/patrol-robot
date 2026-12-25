@@ -1,0 +1,308 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting access controls &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Security/Access-Controls.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Deployment Guidelines" href="Deployment-Guidelines.html" />
+    <link rel="prev" title="Examining network traffic" href="Examine-Traffic.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulators/Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Advanced.html">Advanced</a></li>
+          <li class="breadcrumb-item"><a href="Security-Main.html">Security</a></li>
+      <li class="breadcrumb-item active">Setting access controls</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="setting-access-controls">
+<span id="access-controls"></span><h1>Setting access controls<a class="headerlink" href="#setting-access-controls" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Limit the topics a node can use.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p>
+<ul>
+<li><p><a class="reference internal" href="#modify-permissions-xml" id="id2">Modify <code class="docutils literal notranslate"><span class="pre">permissions.xml</span></code></a></p></li>
+<li><p><a class="reference internal" href="#sign-the-policy-file" id="id3">Sign the policy file</a></p></li>
+<li><p><a class="reference internal" href="#launch-the-node" id="id4">Launch the node</a></p></li>
+<li><p><a class="reference internal" href="#use-the-templates" id="id5">Use the templates</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>Before proceeding ensure you have completed the <a class="reference internal" href="Introducing-ros2-security.html"><span class="doc">Setting up security</span></a> tutorial.</p>
+<p>Permissions are quite flexible and can be used to control many behaviors within the ROS graph.</p>
+<p>For this tutorial, we demonstrate a policy which only allows publishing messages on the default <code class="docutils literal notranslate"><span class="pre">chatter</span></code> topic.
+This would prevent, for instance, remapping the topic when launching the listener or using the same security enclaves for another purpose.</p>
+<p>In order to enforce this policy, we need to update the <code class="docutils literal notranslate"><span class="pre">permissions.xml</span></code> file and re-sign it before launching the node.
+This can be done by modifying the permissions file by hand, or by using XML templates.</p>
+<section id="modify-permissions-xml">
+<h3>Modify <code class="docutils literal notranslate"><span class="pre">permissions.xml</span></code><a class="headerlink" href="#modify-permissions-xml" title="Link to this heading"></a></h3>
+<p>Begin by making a backup of your permissions files, and open <code class="docutils literal notranslate"><span class="pre">permissions.xml</span></code> for editing:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/sros2_demo/demo_keystore/enclaves/talker_listener/talker
+<span class="gp">$ </span>mv<span class="w"> </span>permissions.p7s<span class="w"> </span>permissions.p7s~
+<span class="gp">$ </span>mv<span class="w"> </span>permissions.xml<span class="w"> </span>permissions.xml~
+<span class="gp">$ </span>vi<span class="w"> </span>permissions.xml
+</pre></div>
+</div>
+<p>We will be modifying the <code class="docutils literal notranslate"><span class="pre">&lt;allow_rule&gt;</span></code> for <code class="docutils literal notranslate"><span class="pre">&lt;publish&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;subscribe&gt;</span></code>.
+The topics in this XML file use the DDS naming format, not the ROS name.
+Find details on mapping topic names between ROS and DDS in the <a class="reference external" href="https://design.ros2.org/articles/topic_and_service_names.html#mapping-of-ros-2-topic-and-service-names-to-dds-concepts">Topic and Service Names design document</a>.</p>
+<p>Paste the following XML content into <code class="docutils literal notranslate"><span class="pre">permissions.xml</span></code>, save the file and exit the text editor.
+This shows the <code class="docutils literal notranslate"><span class="pre">chatter</span></code> and <code class="docutils literal notranslate"><span class="pre">rosout</span></code> ROS topics renamed to the DDS <code class="docutils literal notranslate"><span class="pre">rt/chatter</span></code> and <code class="docutils literal notranslate"><span class="pre">rt/rosout</span></code> topics, respectively:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dds</span><span class="w"> </span><span class="na">xmlns:xsi=</span><span class="s">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span><span class="w"> </span><span class="na">xsi:noNamespaceSchemaLocation=</span><span class="s">&quot;http://www.omg.org/spec/DDS-SECURITY/20170901/omg_shared_ca_permissions.xsd&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;permissions&gt;</span>
+<span class="w">    </span><span class="nt">&lt;grant</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;/talker_listener/talker&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;subject_name&gt;</span>CN=/talker_listener/talker<span class="nt">&lt;/subject_name&gt;</span>
+<span class="w">      </span><span class="nt">&lt;validity&gt;</span>
+<span class="w">        </span><span class="nt">&lt;not_before&gt;</span>2021-06-01T16:57:53<span class="nt">&lt;/not_before&gt;</span>
+<span class="w">        </span><span class="nt">&lt;not_after&gt;</span>2031-05-31T16:57:53<span class="nt">&lt;/not_after&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/validity&gt;</span>
+<span class="w">      </span><span class="nt">&lt;allow_rule&gt;</span>
+<span class="w">        </span><span class="nt">&lt;domains&gt;</span>
+<span class="w">          </span><span class="nt">&lt;id&gt;</span>0<span class="nt">&lt;/id&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/domains&gt;</span>
+<span class="w">        </span><span class="nt">&lt;publish&gt;</span>
+<span class="w">          </span><span class="nt">&lt;topics&gt;</span>
+<span class="hll"><span class="w">            </span><span class="nt">&lt;topic&gt;</span>rt/chatter<span class="nt">&lt;/topic&gt;</span>
+</span><span class="hll"><span class="w">            </span><span class="nt">&lt;topic&gt;</span>rt/rosout<span class="nt">&lt;/topic&gt;</span>
+</span><span class="hll"><span class="w">            </span><span class="nt">&lt;topic&gt;</span>rt/parameter_events<span class="nt">&lt;/topic&gt;</span>
+</span><span class="hll"><span class="w">            </span><span class="nt">&lt;topic&gt;</span>*/talker/*<span class="nt">&lt;/topic&gt;</span>
+</span><span class="w">          </span><span class="nt">&lt;/topics&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/publish&gt;</span>
+<span class="w">        </span><span class="nt">&lt;subscribe&gt;</span>
+<span class="w">          </span><span class="nt">&lt;topics&gt;</span>
+<span class="hll"><span class="w">            </span><span class="nt">&lt;topic&gt;</span>rt/parameter_events<span class="nt">&lt;/topic&gt;</span>
+</span><span class="hll"><span class="w">            </span><span class="nt">&lt;topic&gt;</span>*/talker/*<span class="nt">&lt;/topic&gt;</span>
+</span><span class="w">          </span><span class="nt">&lt;/topics&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/subscribe&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/allow_rule&gt;</span>
+<span class="w">      </span><span class="nt">&lt;allow_rule&gt;</span>
+<span class="w">        </span><span class="nt">&lt;domains&gt;</span>
+<span class="w">          </span><span class="nt">&lt;id&gt;</span>0<span class="nt">&lt;/id&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/domains&gt;</span>
+<span class="w">        </span><span class="nt">&lt;publish&gt;</span>
+<span class="w">          </span><span class="nt">&lt;topics&gt;</span>
+<span class="w">            </span><span class="nt">&lt;topic&gt;</span>ros_discovery_info<span class="nt">&lt;/topic&gt;</span>
+<span class="w">          </span><span class="nt">&lt;/topics&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/publish&gt;</span>
+<span class="w">        </span><span class="nt">&lt;subscribe&gt;</span>
+<span class="w">          </span><span class="nt">&lt;topics&gt;</span>
+<span class="w">            </span><span class="nt">&lt;topic&gt;</span>ros_discovery_info<span class="nt">&lt;/topic&gt;</span>
+<span class="w">          </span><span class="nt">&lt;/topics&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/subscribe&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/allow_rule&gt;</span>
+<span class="w">      </span><span class="nt">&lt;default&gt;</span>DENY<span class="nt">&lt;/default&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/grant&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/permissions&gt;</span>
+<span class="nt">&lt;/dds&gt;</span>
+</pre></div>
+</div>
+<p>This policy allows the talker to publish on the <code class="docutils literal notranslate"><span class="pre">chatter</span></code> and the <code class="docutils literal notranslate"><span class="pre">rosout</span></code> topics.
+It also includes publish and subscribe permissions needed for the talker node to manage parameters (a requirement for all nodes).
+Discovery permissions remain unchanged from the original template.</p>
+</section>
+<section id="sign-the-policy-file">
+<h3>Sign the policy file<a class="headerlink" href="#sign-the-policy-file" title="Link to this heading"></a></h3>
+<p>This next command creates the new S/MIME signed policy file <code class="docutils literal notranslate"><span class="pre">permissions.p7s</span></code> from the updated XML file <code class="docutils literal notranslate"><span class="pre">permissions.xml</span></code>.
+The file must be signed with the Permissions CA certificate, <strong>which requires access to the Permissions CA private key</strong>.
+If the private key has been protected, additional steps may be required to unlock and use it according to your security plan.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>openssl<span class="w"> </span>smime<span class="w"> </span>-sign<span class="w"> </span>-text<span class="w"> </span>-in<span class="w"> </span>permissions.xml<span class="w"> </span>-out<span class="w"> </span>permissions.p7s<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--signer<span class="w"> </span>permissions_ca.cert.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-inkey<span class="w"> </span>~/sros2_demo/demo_keystore/private/permissions_ca.key.pem
+</pre></div>
+</div>
+</section>
+<section id="launch-the-node">
+<h3>Launch the node<a class="headerlink" href="#launch-the-node" title="Link to this heading"></a></h3>
+<p>With the updated permissions in place, we can launch the node successfully using the same command used in prior tutorials:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker<span class="w"> </span>--ros-args<span class="w"> </span>--enclave<span class="w"> </span>/talker_listener/talker
+</pre></div>
+</div>
+<p>However, attempting to remap the <code class="docutils literal notranslate"><span class="pre">chatter</span></code> topic prevents the node from launching (note that this requires the <code class="docutils literal notranslate"><span class="pre">ROS_SECURITY_STRATEGY</span></code> set to <code class="docutils literal notranslate"><span class="pre">Enforce</span></code>).</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker<span class="w"> </span>--ros-args<span class="w"> </span>--enclave<span class="w"> </span>/talker_listener/talker<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--remap<span class="w"> </span>chatter:<span class="o">=</span>not_chatter
+</pre></div>
+</div>
+</section>
+<section id="use-the-templates">
+<h3>Use the templates<a class="headerlink" href="#use-the-templates" title="Link to this heading"></a></h3>
+<p>Security policies can quickly become confusing, so the <code class="docutils literal notranslate"><span class="pre">sros2</span></code> utilities add the ability to create policies from templates.
+Do this by using the <a class="reference external" href="https://github.com/ros2/sros2/blob/jazzy/sros2/test/policies/sample.policy.xml#L1">sample policy file</a> provided in the <code class="docutils literal notranslate"><span class="pre">sros2</span></code> repository.
+Let’s create a policy for both the <code class="docutils literal notranslate"><span class="pre">talker</span></code> and the <code class="docutils literal notranslate"><span class="pre">listener</span></code> to only use the <code class="docutils literal notranslate"><span class="pre">chatter</span></code> topic.</p>
+<p>Begin by downloading the <code class="docutils literal notranslate"><span class="pre">sros2</span></code> repository with the sample policy files:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ros2/sros2.git<span class="w"> </span>/tmp/sros2
+</pre></div>
+</div>
+<p>Then use the <code class="docutils literal notranslate"><span class="pre">create_permission</span></code> verb while pointing to the sample policy to generate the XML permission files:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>security<span class="w"> </span>create_permission<span class="w"> </span>demo_keystore<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/talker_listener/talker<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/tmp/sros2/sros2/test/policies/sample.policy.xml
+<span class="gp">$ </span>ros2<span class="w"> </span>security<span class="w"> </span>create_permission<span class="w"> </span>demo_keystore<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/talker_listener/listener<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/tmp/sros2/sros2/test/policies/sample.policy.xml
+</pre></div>
+</div>
+<p>These permission files allow nodes to only publish or subscribe to the <code class="docutils literal notranslate"><span class="pre">chatter</span></code> topic, and enable communications required for parameters.</p>
+<p>In one terminal with security enabled as in previous security tutorials, run the <code class="docutils literal notranslate"><span class="pre">talker</span></code> demo program:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker<span class="w"> </span>--ros-args<span class="w"> </span>-e<span class="w"> </span>/talker_listener/talker
+</pre></div>
+</div>
+<p>In another terminal do the same with the <code class="docutils literal notranslate"><span class="pre">listener</span></code> program:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_py<span class="w"> </span>listener<span class="w"> </span>--ros-args<span class="w"> </span>-e<span class="w"> </span>/talker_listener/listener
+</pre></div>
+</div>
+<p>At this point, your <code class="docutils literal notranslate"><span class="pre">talker</span></code> and <code class="docutils literal notranslate"><span class="pre">listener</span></code> nodes will be communicating securely using explicit access control lists.
+However, the following attempt for the <code class="docutils literal notranslate"><span class="pre">listener</span></code> node to subscribe to a topic other than <code class="docutils literal notranslate"><span class="pre">chatter</span></code> will fail:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_py<span class="w"> </span>listener<span class="w"> </span>--ros-args<span class="w"> </span>--enclave<span class="w"> </span>/talker_listener/listener<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--remap<span class="w"> </span>chatter:<span class="o">=</span>not_chatter
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Examine-Traffic.html" class="btn btn-neutral float-left" title="Examining network traffic" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Deployment-Guidelines.html" class="btn btn-neutral float-right" title="Deployment Guidelines" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

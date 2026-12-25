@@ -1,0 +1,559 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RViz User Guide &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/RViz/RViz-User-Guide/RViz-User-Guide.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Marker: Sending Basic Shapes (C++)" href="../Marker-Sending-Basic-Shapes/Marker-Sending-Basic-Shapes.html" />
+    <link rel="prev" title="RViz" href="../RViz-Main.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="../RViz-Main.html">RViz</a></li>
+      <li class="breadcrumb-item active">RViz User Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="rviz-user-guide">
+<h1>RViz User Guide<a class="headerlink" href="#rviz-user-guide" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Understanding RViz</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 25 Minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#install-or-build-rviz" id="id2">Install or build rviz</a></p></li>
+<li><p><a class="reference internal" href="#startup" id="id3">Startup</a></p></li>
+<li><p><a class="reference internal" href="#displays" id="id4">Displays</a></p>
+<ul>
+<li><p><a class="reference internal" href="#adding-a-new-display" id="id5">Adding a new display</a></p></li>
+<li><p><a class="reference internal" href="#display-properties" id="id6">Display Properties</a></p></li>
+<li><p><a class="reference internal" href="#display-status" id="id7">Display Status</a></p></li>
+<li><p><a class="reference internal" href="#built-in-display-types" id="id8">Built-in Display Types</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#configurations" id="id9">Configurations</a></p></li>
+<li><p><a class="reference internal" href="#views-panel" id="id10">Views Panel</a></p>
+<ul>
+<li><p><a class="reference internal" href="#orbital-camera-default" id="id11">Orbital Camera (default)</a></p></li>
+<li><p><a class="reference internal" href="#fps-first-person-camera" id="id12">FPS (first-person) Camera</a></p></li>
+<li><p><a class="reference internal" href="#top-down-orthographic" id="id13">Top-down Orthographic</a></p></li>
+<li><p><a class="reference internal" href="#xy-orbit" id="id14">XY Orbit</a></p></li>
+<li><p><a class="reference internal" href="#third-person-follower" id="id15">Third Person Follower</a></p></li>
+<li><p><a class="reference internal" href="#custom-views" id="id16">Custom Views</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#coordinate-frames" id="id17">Coordinate Frames</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-fixed-frame" id="id18">The Fixed Frame</a></p></li>
+<li><p><a class="reference internal" href="#the-target-frame" id="id19">The Target Frame</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#tools" id="id20">Tools</a></p>
+<ul>
+<li><p><a class="reference internal" href="#interact" id="id21">Interact</a></p></li>
+<li><p><a class="reference internal" href="#move-camera" id="id22">Move Camera</a></p></li>
+<li><p><a class="reference internal" href="#select" id="id23">Select</a></p></li>
+<li><p><a class="reference internal" href="#focus-camera" id="id24">Focus Camera</a></p></li>
+<li><p><a class="reference internal" href="#measure" id="id25">Measure</a></p></li>
+<li><p><a class="reference internal" href="#d-pose-estimate" id="id26">2D Pose Estimate</a></p></li>
+<li><p><a class="reference internal" href="#d-nav-goal" id="id27">2D Nav Goal</a></p></li>
+<li><p><a class="reference internal" href="#publish-point" id="id28">Publish Point</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#time" id="id29">Time</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>RViz is a 3D visualizer for the Robot Operating System (ROS) framework.</p>
+</section>
+<section id="install-or-build-rviz">
+<h2>Install or build rviz<a class="headerlink" href="#install-or-build-rviz" title="Link to this heading"></a></h2>
+<p>Follow the <a class="reference internal" href="../../../../Installation.html"><span class="doc">installation instructions</span></a> for your operating system to install RViz.</p>
+</section>
+<section id="startup">
+<h2>Startup<a class="headerlink" href="#startup" title="Link to this heading"></a></h2>
+<p>Don’t forget to source the setup file.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+<p>Then start the visualizer</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rviz2<span class="w"> </span>rviz2
+</pre></div>
+</div>
+<p>When RViz starts for the first time, you will see this window:</p>
+<img alt="../../../../_images/initial_startup.png" src="../../../../_images/initial_startup.png" />
+<p>The big black window in the middle is the 3D view (empty because there is nothing to see).
+On the left is the Displays list, which will show any displays you have loaded.
+Right now it just contains the global options and a Grid, which we’ll get to later.
+On the right are some of the other panels, described below.</p>
+</section>
+<section id="displays">
+<h2>Displays<a class="headerlink" href="#displays" title="Link to this heading"></a></h2>
+<p>A display is something that draws something in the 3D world, and likely has some options available in the displays list.
+An example is a point cloud, the robot state, etc.</p>
+<section id="adding-a-new-display">
+<h3>Adding a new display<a class="headerlink" href="#adding-a-new-display" title="Link to this heading"></a></h3>
+<p>To add a display, click the Add button at the bottom:</p>
+<img alt="../../../../_images/add-button.png" src="../../../../_images/add-button.png" />
+<p>This will pop up the new display dialog:</p>
+<img alt="../../../../_images/add-display-dialog.png" src="../../../../_images/add-display-dialog.png" />
+<p>The list at the top contains the display type.
+The type details what kind of data this display will visualize.
+The text box in the middle gives a description of the selected display type.
+Finally, you must give the display a unique name.
+If you have, for example, two laser scanners on your robot, you might create two <code class="docutils literal notranslate"><span class="pre">Laser</span> <span class="pre">Scan</span></code> displays named “Laser Base” and “Laser Head”.</p>
+</section>
+<section id="display-properties">
+<h3>Display Properties<a class="headerlink" href="#display-properties" title="Link to this heading"></a></h3>
+<p>Each display gets its own list of properties.
+For example:</p>
+<img alt="../../../../_images/display-properties.png" src="../../../../_images/display-properties.png" />
+</section>
+<section id="display-status">
+<h3>Display Status<a class="headerlink" href="#display-status" title="Link to this heading"></a></h3>
+<p>Each display gets its own status to help let you know if everything is OK or not.
+The status can be one of: <code class="docutils literal notranslate"><span class="pre">OK</span></code>, <code class="docutils literal notranslate"><span class="pre">Warning</span></code>, <code class="docutils literal notranslate"><span class="pre">Error</span></code>, or <code class="docutils literal notranslate"><span class="pre">Disabled</span></code>.
+The status is indicated in the display’s title by the background color,
+as well as in the Status category that you can see if the display is expanded:</p>
+<img alt="../../../../_images/display-status.png" src="../../../../_images/display-status.png" />
+<p>The <code class="docutils literal notranslate"><span class="pre">Status</span></code> category also expands to show specific status information.
+This information is different for different displays, and the messages should be self explanatory.</p>
+</section>
+<section id="built-in-display-types">
+<h3>Built-in Display Types<a class="headerlink" href="#built-in-display-types" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Messages Used</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Axes</p></td>
+<td><p>Displays a set of Axes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Effort</p></td>
+<td><p>Shows the effort being put into each revolute joint of a robot</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/JointState.msg">sensor_msgs/msg/JointStates</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Camera</p></td>
+<td><p>Creates a new rendering window from the perspective of a camera, and overlays the image on top of it.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Image.msg">sensor_msgs/msg/Image</a>, <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/CameraInfo.msg">sensor_msgs/msg/CameraInfo</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid</p></td>
+<td><p>Displays a 2D or 3D grid along a plane</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Grid Cells</p></td>
+<td><p>Draws cells from a grid, usually obstacles from a costmap from the <a class="reference external" href="https://github.com/ros-planning/navigation2">navigation</a> stack.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/nav_msgs/msg/GridCells.msg">nav_msgs/msg/GridCells</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Image</p></td>
+<td><p>Creates a new rendering window with an Image.
+Unlike the Camera display, this display does not use a CameraInfo</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Image.msg">sensor_msgs/msg/Image</a></p></td>
+</tr>
+<tr class="row-even"><td><p>InteractiveMarker</p></td>
+<td><p>Displays 3D objects from one or multiple Interactive Marker servers and allows mouse interaction with them</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/visualization_msgs/msg/InteractiveMarker.msg">visualization_msgs/msg/InteractiveMarker</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Laser Scan</p></td>
+<td><p>Shows data from a laser scan, with different options for rendering modes, accumulation, etc.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg">sensor_msgs/msg/LaserScan</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Map</p></td>
+<td><p>Displays a map on the ground plane.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/nav_msgs/msg/OccupancyGrid.msg">nav_msgs/msg/OccupancyGrid</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Markers</p></td>
+<td><p>Allows programmers to display arbitrary primitive shapes through a topic</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/visualization_msgs/msg/Marker.msg">visualization_msgs/msg/Marker</a>, <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/visualization_msgs/msg/MarkerArray.msg">visualization_msgs/msg/MarkerArray</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Path</p></td>
+<td><p>Shows a path from the <a class="reference external" href="https://github.com/ros-planning/navigation2">navigation</a> stack.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/nav_msgs/msg/Path.msg">nav_msgs/msg/Path</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Point</p></td>
+<td><p>Draws a point as a small sphere.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/PointStamped.msg">geometry_msgs/msg/PointStamped</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Pose</p></td>
+<td><p>Draws a pose as either an arrow or axes.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/PoseStamped.msg">geometry_msgs/msg/PoseStamped</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pose Array</p></td>
+<td><p>Draws a “cloud” of arrows, one for each pose in a pose array</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/PoseArray.msg">geometry_msgs/msg/PoseArray</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Point Cloud(2)</p></td>
+<td><p>Shows data from a point cloud, with different options for rendering modes, accumulation, etc.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/PointCloud.msg">sensor_msgs/msg/PointCloud</a>, <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/PointCloud2.msg">sensor_msgs/msg/PointCloud2</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Polygon</p></td>
+<td><p>Draws the outline of a polygon as lines.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/Polygon.msg">geometry_msgs/msg/Polygon</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Odometry</p></td>
+<td><p>Accumulates odometry poses from over time.</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/nav_msgs/msg/Odometry.msg">nav_msgs/msg/Odometry</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Range</p></td>
+<td><p>Displays cones representing range measurements from sonar or IR range sensors.
+Version: Electric+</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Range.msg">sensor_msgs/msg/Range</a></p></td>
+</tr>
+<tr class="row-even"><td><p>RobotModel</p></td>
+<td><p>Shows a visual representation of a robot in the correct pose (as defined by the current TF transforms).</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TF</p></td>
+<td><p>Displays the <a class="reference external" href="https://github.com/ros2/geometry2">tf2</a> transform hierarchy.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Wrench</p></td>
+<td><p>Draws a wrench as arrow (force) and arrow + circle (torque)</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/WrenchStamped.msg">geometry_msgs/msg/WrenchStamped</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Twist</p></td>
+<td><p>Draws a twist as arrow (linear) and arrow + circle (angular)</p></td>
+<td><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/TwistStamped.msg">geometry_msgs/msg/TwistStamped</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="configurations">
+<h2>Configurations<a class="headerlink" href="#configurations" title="Link to this heading"></a></h2>
+<p>Different configurations of displays are often useful for different uses of the visualizer.
+A configuration useful for a full PR2 is not necessarily useful for a test cart, for example.
+To this end, the visualizer lets you load and save different configurations.</p>
+<p>A configuration contains:</p>
+<ul class="simple">
+<li><p>Displays + their properties</p></li>
+<li><p>Tool properties</p></li>
+<li><p>The viewpoint and settings for the 3D visualization</p></li>
+</ul>
+</section>
+<section id="views-panel">
+<h2>Views Panel<a class="headerlink" href="#views-panel" title="Link to this heading"></a></h2>
+<p>There are a number of different camera types available in the visualizer.</p>
+<img alt="../../../../_images/camera-types.png" src="../../../../_images/camera-types.png" />
+<p>Camera types consist both of different ways of controlling the camera and different types of projection (Orthographic vs. Perspective).</p>
+<section id="orbital-camera-default">
+<h3>Orbital Camera (default)<a class="headerlink" href="#orbital-camera-default" title="Link to this heading"></a></h3>
+<p>The orbital camera simply rotates around a focal point, while always looking at that point.
+The focal point is visualized as a small disc while you’re moving the camera:</p>
+<img alt="../../../../_images/focal-point.png" src="../../../../_images/focal-point.png" />
+<p>Controls:</p>
+<ul class="simple">
+<li><p><strong>Left mouse button</strong>: Click and drag to rotate around the focal point.</p></li>
+<li><p><strong>Middle mouse button</strong>: Click and drag to move the focal point in the plane formed by the camera’s up and right vectors.
+The distance moved depends on the focal point – if there is an object on the focal point, and you click on top of it, it will stay under your mouse.</p></li>
+<li><p><strong>Right mouse button</strong>: Click and drag to zoom in/out of the focal point.
+Dragging up zooms in, down zooms out.</p></li>
+<li><p><strong>Scrollwheel</strong>: Zoom in/out of the focal point</p></li>
+</ul>
+</section>
+<section id="fps-first-person-camera">
+<h3>FPS (first-person) Camera<a class="headerlink" href="#fps-first-person-camera" title="Link to this heading"></a></h3>
+<p>The FPS camera is a first-person camera, so it rotates as if you’re looking with your head.</p>
+<p>Controls:</p>
+<ul class="simple">
+<li><p><strong>Left mouse button</strong>: Click and drag to rotate.
+Control-click to pick the object under the mouse and look directly at it.</p></li>
+<li><p><strong>Middle mouse button</strong>: Click and drag to move along the plane formed by the camera’s up and right vectors.</p></li>
+<li><p><strong>Right mouse button</strong>: Click and drag to move along the camera’s forward vector.
+Dragging up moves forward, down moves backward.</p></li>
+<li><p><strong>Scrollwheel</strong>: Move forward/backward.</p></li>
+</ul>
+</section>
+<section id="top-down-orthographic">
+<h3>Top-down Orthographic<a class="headerlink" href="#top-down-orthographic" title="Link to this heading"></a></h3>
+<p>The top-down orthographic camera always looks down along the Z axis (in the robot frame),
+and is an orthographic view which means things do not get smaller as they get farther away.</p>
+<p>Controls:</p>
+<ul class="simple">
+<li><p><strong>Left mouse button</strong>: Click and drag to rotate around the Z axis.</p></li>
+<li><p><strong>Middle mouse button</strong>: Click and drag to move the camera along the XY plane.</p></li>
+<li><p><strong>Right mouse button</strong>: Click and drag to zoom the image.</p></li>
+<li><p><strong>Scrollwheel</strong>: Zoom the image.</p></li>
+</ul>
+</section>
+<section id="xy-orbit">
+<h3>XY Orbit<a class="headerlink" href="#xy-orbit" title="Link to this heading"></a></h3>
+<p>Same as the orbital camera, with the focus point restricted to the XY plane.</p>
+<p>Controls:</p>
+<p>See orbital camera.</p>
+</section>
+<section id="third-person-follower">
+<h3>Third Person Follower<a class="headerlink" href="#third-person-follower" title="Link to this heading"></a></h3>
+<p>The camera maintains a constant viewing angle towards the target frame.
+In contrast to XY Orbit the camera turns if the target frame yaws.
+This could be handy if you are doing 3D mapping of a hallway with corners for example.</p>
+<p>Controls:</p>
+<p>See orbital camera.</p>
+</section>
+<section id="custom-views">
+<h3>Custom Views<a class="headerlink" href="#custom-views" title="Link to this heading"></a></h3>
+<p>The views panel also lets you create different named views, which are saved and can be switched between.
+A view consists of a target frame, camera type and camera pose.
+You can save a view by clicking the Save button of the views panel.</p>
+<img alt="../../../../_images/views.png" src="../../../../_images/views.png" />
+<p>A view consists of:</p>
+<ul class="simple">
+<li><p>View controller type</p></li>
+<li><p>View configuration (position, orientation, etc; possibly different for each view controller type.)</p></li>
+<li><p>The Target Frame</p></li>
+</ul>
+<p>Views are saved per user, not in the config files.</p>
+</section>
+</section>
+<section id="coordinate-frames">
+<h2>Coordinate Frames<a class="headerlink" href="#coordinate-frames" title="Link to this heading"></a></h2>
+<p>RViz uses the tf transform system for transforming data from the coordinate frame it arrives in into a global reference frame.
+There are two coordinate frames that are important to know about in the visualizer, the target frame and the fixed frame.</p>
+<section id="the-fixed-frame">
+<h3>The Fixed Frame<a class="headerlink" href="#the-fixed-frame" title="Link to this heading"></a></h3>
+<p>The more-important of the two frames is the fixed frame.
+The fixed frame is the reference frame used to denote the <code class="docutils literal notranslate"><span class="pre">world</span></code> frame.
+This is usually the <code class="docutils literal notranslate"><span class="pre">map</span></code>, or <code class="docutils literal notranslate"><span class="pre">world</span></code>, or something similar, but can also be, for example, your odometry frame.</p>
+<p>If the fixed frame is erroneously set to, say, the base of the robot, then all the objects the robot has ever seen will appear in front of the robot, at the position relative to the robot at which they were detected.
+For correct results, the fixed frame should not be moving relative to the world.</p>
+<p>If you change the fixed frame, all data currently being shown is cleared rather than re-transformed.</p>
+</section>
+<section id="the-target-frame">
+<h3>The Target Frame<a class="headerlink" href="#the-target-frame" title="Link to this heading"></a></h3>
+<p>The target frame is the reference frame for the camera view.
+For example, if your target frame is the map, you’ll see the robot driving around the map.
+If your target frame is the base of the robot, the robot will stay in the same place while everything else moves relative to it.</p>
+</section>
+</section>
+<section id="tools">
+<h2>Tools<a class="headerlink" href="#tools" title="Link to this heading"></a></h2>
+<p>The visualizer has a number of tools you can use on the toolbar.
+The following sections will give a short introduction into these tools.
+You can find some more information under Help -&gt; Show Help panel.</p>
+<img alt="../../../../_images/tool.png" src="../../../../_images/tool.png" />
+<section id="interact">
+<h3>Interact<a class="headerlink" href="#interact" title="Link to this heading"></a></h3>
+<p>This tool lets you interact with the visualized environment.
+You can click on objects and depending on their properties simply select them, move them around and much more.</p>
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">i</span></code></p>
+</section>
+<section id="move-camera">
+<h3>Move Camera<a class="headerlink" href="#move-camera" title="Link to this heading"></a></h3>
+<p>The Move Camera tool is the default tool.
+When this is selected and you click inside the 3D view, the viewpoint changes according to the options and camera type you have selected in the <code class="docutils literal notranslate"><span class="pre">Views</span></code> panel.
+See the previous section <code class="docutils literal notranslate"><span class="pre">Views</span> <span class="pre">Panel</span></code> for more information.</p>
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">m</span></code></p>
+</section>
+<section id="select">
+<h3>Select<a class="headerlink" href="#select" title="Link to this heading"></a></h3>
+<p>The Select tool allows you to select items being displayed in the 3D view.
+It supports single-point selection as well as click/drag box selection.
+You can add to a selection with the Shift key, and remove from the selection with the Ctrl key.
+If you want to move the camera around while selecting without switching back to the Move Camera tool you can hold down the Alt key.
+The <code class="docutils literal notranslate"><span class="pre">f</span></code> key will focus the camera on the current selection.</p>
+<img alt="../../../../_images/selection_highlight.png" src="../../../../_images/selection_highlight.png" />
+<img alt="../../../../_images/selection_selected.png" src="../../../../_images/selection_selected.png" />
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">s</span></code></p>
+</section>
+<section id="focus-camera">
+<h3>Focus Camera<a class="headerlink" href="#focus-camera" title="Link to this heading"></a></h3>
+<p>Focus camera lets you select a location in the visualizer.
+The camera will then focus that point by changing its orientation but not its position.</p>
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">c</span></code></p>
+</section>
+<section id="measure">
+<h3>Measure<a class="headerlink" href="#measure" title="Link to this heading"></a></h3>
+<p>With the measure tool you can measure the distance between to points in the visualizer.
+The first click after activating the tool will set the starting point and the second one the end point of the measurement.
+The resulting distance will be displayed at the bottom of the RViz window.
+But notice that the measurement tool only works with actually rendered objects in the visualizer, you can not use it in empty space.</p>
+<img alt="../../../../_images/measure.png" src="../../../../_images/measure.png" />
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">n</span></code></p>
+</section>
+<section id="d-pose-estimate">
+<h3>2D Pose Estimate<a class="headerlink" href="#d-pose-estimate" title="Link to this heading"></a></h3>
+<p>This tool lets you set an initial pose to seed the localization system (sent on the <code class="docutils literal notranslate"><span class="pre">initialpose</span></code> ROS topic).
+Click on a location on the ground plane and drag to select the orientation.
+The output topic can be changed in the <code class="docutils literal notranslate"><span class="pre">Tool</span> <span class="pre">Properties</span></code> panel.</p>
+<img alt="../../../../_images/set_pose.png" src="../../../../_images/set_pose.png" />
+<p>This tool works with the <a class="reference external" href="https://github.com/ros-planning/navigation2">navigation</a> stack.</p>
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">p</span></code></p>
+</section>
+<section id="d-nav-goal">
+<h3>2D Nav Goal<a class="headerlink" href="#d-nav-goal" title="Link to this heading"></a></h3>
+<p>This tool lets you set a goal sent on the <code class="docutils literal notranslate"><span class="pre">goal_pose</span></code> ROS topic.
+Click on a location on the ground plane and drag to select the orientation.
+The output topic can be changed in the <code class="docutils literal notranslate"><span class="pre">Tool</span> <span class="pre">Properties</span></code> panel.</p>
+<p>This tool works with the <a class="reference external" href="https://github.com/ros-planning/navigation2">navigation</a> stack.</p>
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">g</span></code></p>
+</section>
+<section id="publish-point">
+<h3>Publish Point<a class="headerlink" href="#publish-point" title="Link to this heading"></a></h3>
+<p>The publish point tool lets you select an object in the visualizer
+and the tool will publish the coordinates of that point based on the frame.
+The results are shown at the bottom like with the measure tool but are also published on the <code class="docutils literal notranslate"><span class="pre">clicked_point</span></code> topic.</p>
+<p>Keyboard shortcut: <code class="docutils literal notranslate"><span class="pre">u</span></code></p>
+</section>
+</section>
+<section id="time">
+<h2>Time<a class="headerlink" href="#time" title="Link to this heading"></a></h2>
+<p>The Time panel is mostly useful when running in a simulator, since it allows you to see how much ROS Time has passed, vs. how much <code class="docutils literal notranslate"><span class="pre">Wall</span> <span class="pre">Clock</span></code> (aka real) time has passed.
+The time panel also lets you reset the visualizer’s internal time state, which resets of all the displays as well as tf’s internal cache of data.</p>
+<img alt="../../../../_images/time.png" src="../../../../_images/time.png" />
+<p>If you are not running in simulation, the time panel is mostly useless.
+In most cases it can be closed and you will probably not even notice (other than having a bit more screen real estate for the rest of rviz).</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../RViz-Main.html" class="btn btn-neutral float-left" title="RViz" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Marker-Sending-Basic-Shapes/Marker-Sending-Basic-Shapes.html" class="btn btn-neutral float-right" title="Marker: Sending Basic Shapes (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

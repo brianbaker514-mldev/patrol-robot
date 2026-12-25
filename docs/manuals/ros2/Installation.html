@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Installation.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="_static/adopters.js?v=a71d1400"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Ubuntu (deb packages)" href="Installation/Ubuntu-Install-Debs.html" />
+    <link rel="prev" title="About ROS" href="About-ROS.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="About-ROS.html">About ROS</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Installation/Ubuntu-Install-Debs.html">Ubuntu (deb packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/Windows-Install-Binary.html">Windows (binary)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/RHEL-Install-RPMs.html">RHEL (RPM packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/Alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/Maintaining-a-Source-Checkout.html">Maintain source checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/Testing.html">Testing with pre-release binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/RMW-Implementations.html">RMW implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/ROS-2-Mirrors.html">Mirrors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation/Snapshot-Repository.html">Installing from the snapshot repository</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="installation">
+<span id="rollinginstall"></span><span id="installationguide"></span><h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>Options for installing ROS 2 Jazzy Jalisco:</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="binary-packages">
+<span id="binary-package-platforms"></span><h2>Binary packages<a class="headerlink" href="#binary-packages" title="Link to this heading"></a></h2>
+<p>Binaries are only created for the Tier 1 operating systems listed in <a class="reference external" href="https://reps.openrobotics.org/rep-2000/#rolling-ridley-june-2020---ongoing">REP-2000</a>.
+If you are not running any of the following operating systems you may need to build from source or use a <a class="reference internal" href="How-To-Guides/Run-2-nodes-in-single-or-separate-docker-containers.html"><span class="doc">container solution</span></a> to run ROS 2 on your platform.</p>
+<p>We provide ROS 2 binary packages for the following platforms:</p>
+<ul class="simple">
+<li><p>Ubuntu Linux (amd64 / aarch64) - Noble Numbat (24.04)</p>
+<ul>
+<li><p><a class="reference internal" href="Installation/Ubuntu-Install-Debs.html"><span class="doc">deb packages</span></a> (recommended)</p></li>
+<li><p><a class="reference internal" href="Installation/Alternatives/Ubuntu-Install-Binary.html"><span class="doc">binary archive</span></a></p></li>
+</ul>
+</li>
+<li><p>Red Hat Enterprise Linux 9 (amd64)</p>
+<ul>
+<li><p><a class="reference internal" href="Installation/RHEL-Install-RPMs.html"><span class="doc">RPM packages</span></a> (recommended)</p></li>
+<li><p><a class="reference internal" href="Installation/Alternatives/RHEL-Install-Binary.html"><span class="doc">binary archive</span></a></p></li>
+</ul>
+</li>
+<li><p>Windows 10 (amd64)</p>
+<ul>
+<li><p><a class="reference internal" href="Installation/Windows-Install-Binary.html"><span class="doc">Windows Binary (VS 2019)</span></a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="building-from-source">
+<span id="id1"></span><h2>Building from source<a class="headerlink" href="#building-from-source" title="Link to this heading"></a></h2>
+<p>We support building ROS 2 from source on the following platforms:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="Installation/Alternatives/Ubuntu-Development-Setup.html"><span class="doc">Ubuntu Linux 24.04</span></a></p></li>
+<li><p><a class="reference internal" href="Installation/Alternatives/Windows-Development-Setup.html"><span class="doc">Windows 10</span></a></p></li>
+<li><p><a class="reference internal" href="Installation/Alternatives/RHEL-Development-Setup.html"><span class="doc">RHEL-9/Fedora</span></a></p></li>
+<li><p><a class="reference internal" href="Installation/Alternatives/macOS-Development-Setup.html"><span class="doc">macOS</span></a></p></li>
+</ul>
+</section>
+<section id="which-install-should-you-choose">
+<h2>Which install should you choose?<a class="headerlink" href="#which-install-should-you-choose" title="Link to this heading"></a></h2>
+<p>Installing from binary packages or from source will both result in a fully-functional and usable ROS 2 install.
+Differences between the options depend on what you plan to do with ROS 2.</p>
+<p><strong>Binary packages</strong> are for general use and provide an already-built install of ROS 2.
+This is great for people who want to dive in and start using ROS 2 as-is, right away.</p>
+<p>Linux users have two options for installing binary packages:</p>
+<ul class="simple">
+<li><p>Packages (debs or RPMS, depending on the platform)</p></li>
+<li><p>binary archive</p></li>
+</ul>
+<p>Installing from packages is the recommended method, as it installs necessary dependencies automatically and also updates alongside regular system updates.
+However, you need root access in order to install deb packages.
+If you don’t have root access, the binary archive is the next best choice.</p>
+<p>Windows users who choose to install from binary packages only have the binary archive option
+(deb packages are exclusive to Ubuntu/Debian).</p>
+<p><strong>Building from source</strong> is meant for developers looking to alter or explicitly omit parts of ROS 2’s base.
+It is also recommended for platforms that don’t support binaries.
+Building from source also gives you the option to install the absolute latest version of ROS 2.</p>
+<section id="contributing-to-ros-2-core">
+<h3>Contributing to ROS 2 core?<a class="headerlink" href="#contributing-to-ros-2-core" title="Link to this heading"></a></h3>
+<p>If you plan to contribute directly to ROS 2 core packages, you can install the <a class="reference internal" href="Installation/Alternatives/Latest-Development-Setup.html"><span class="doc">latest development from source</span></a> which shares installation instructions with the <a class="reference internal" href="Releases.html#rolling-distribution"><span class="std std-ref">Rolling distribution</span></a>.</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="About-ROS.html" class="btn btn-neutral float-left" title="About ROS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Installation/Ubuntu-Install-Debs.html" class="btn btn-neutral float-right" title="Ubuntu (deb packages)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

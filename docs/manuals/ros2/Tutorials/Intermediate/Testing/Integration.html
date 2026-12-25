@@ -1,0 +1,417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Basic Integration Tests with launch_testing &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Testing/Integration.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Testing Your Code with the ROS Build Farm" href="BuildFarmTesting.html" />
+    <link rel="prev" title="Writing Basic Tests with Python" href="Python.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="Testing-Main.html">Testing</a></li>
+      <li class="breadcrumb-item active">Writing Basic Integration Tests with launch_testing</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="writing-basic-integration-tests-with-launch-testing">
+<h1>Writing Basic Integration Tests with launch_testing<a class="headerlink" href="#writing-basic-integration-tests-with-launch-testing" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Create and run integration tests on the ROS 2 turtlesim node.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#prerequisites" id="id1">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#background" id="id2">Background</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
+<li><p><a class="reference internal" href="#steps" id="id4">Steps</a></p>
+<ul>
+<li><p><a class="reference internal" href="#describe-the-test-in-the-test-launch-file" id="id5">1 Describe the test in the test launch file</a></p></li>
+<li><p><a class="reference internal" href="#register-the-test-in-the-cmakelists-txt" id="id6">2 Register the test in the CMakeLists.txt</a></p></li>
+<li><p><a class="reference internal" href="#dependencies-and-package-organization" id="id7">3 Dependencies and package organization</a></p></li>
+<li><p><a class="reference internal" href="#running-tests-and-report-generation" id="id8">4 Running tests and report generation</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id9">Summary</a></p></li>
+<li><p><a class="reference internal" href="#related-content" id="id10">Related content</a></p></li>
+</ul>
+</nav>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>Before starting this tutorial, it is recommended to have completed the following tutorials on launching nodes:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../Beginner-CLI-Tools/Launching-Multiple-Nodes/Launching-Multiple-Nodes.html"><span class="doc">Launching Multiple Nodes</span></a></p></li>
+<li><p><a class="reference internal" href="../Launch/Creating-Launch-Files.html"><span class="doc">Creating Launch files</span></a></p></li>
+</ul>
+</section>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>Where unit tests focus on validating a very specific piece of functionality, integration tests focus on validating the interaction between pieces of code.
+In ROS 2 this is often accomplished by launching a system of one or several nodes, for example the <a class="reference external" href="https://gazebosim.org/home">Gazebo simulator</a> and the <a class="reference external" href="https://github.com/ros-planning/navigation2.git">Nav2 navigation</a> stack.
+As a result, these tests are more complex both to set up and to run.</p>
+<p>A key aspect of ROS 2 integration testing is that nodes that are part of different tests shouldn’t communicate with each other, even when run in parallel.
+This will be achieved here using a specific test runner that picks unique <a class="reference internal" href="../../../Concepts/Intermediate/About-Domain-ID.html"><span class="doc">ROS domain IDs</span></a>.
+In addition, integration tests have to fit in the overall testing workflow.
+A standardized approach is to ensure each test outputs an XUnit file, which are easily parsed using common test tooling.</p>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The main tool in use here is the <a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch_testing/index.html">launch_testing</a> package
+(<a class="reference external" href="https://github.com/ros2/launch/tree/jazzy/launch_testing">launch_testing repository</a>).
+This ROS-agnostic functionality can extend a Python launch file with both active tests (that run while the nodes are also running) and post-shutdown tests (which run once after all nodes have exited).
+<code class="docutils literal notranslate"><span class="pre">launch_testing</span></code> relies on the Python standard module <a class="reference external" href="https://docs.python.org/3/library/unittest.html">unittest</a> for the actual testing.
+To get our integration tests run as part of <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">test</span></code>, we register the launch file in the <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading"></a></h2>
+<section id="describe-the-test-in-the-test-launch-file">
+<h3>1 Describe the test in the test launch file<a class="headerlink" href="#describe-the-test-in-the-test-launch-file" title="Link to this heading"></a></h3>
+<p>Both the nodes under test and the tests themselves are launched using a Python launch file, which resembles a ROS 2 Python launch file.
+It is customary to make the integration test launch file names follow the pattern <code class="docutils literal notranslate"><span class="pre">test/test_*.py</span></code>.</p>
+<p>There are two common types of tests in integration testing: active tests, which run while the nodes under test are running, and post-shutdown tests, which are run after exiting the nodes.
+We will cover both in this tutorial.</p>
+<section id="imports">
+<h4>1.1 Imports<a class="headerlink" href="#imports" title="Link to this heading"></a></h4>
+<p>We first start by importing the Python modules we will be using.
+Only two modules are specific to testing: the general-purpose <code class="docutils literal notranslate"><span class="pre">unittest</span></code>, and <code class="docutils literal notranslate"><span class="pre">launch_testing</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">launch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">launch_ros</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">launch_testing.actions</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">turtlesim.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pose</span>
+</pre></div>
+</div>
+</section>
+<section id="generate-the-test-description">
+<h4>1.2 Generate the test description<a class="headerlink" href="#generate-the-test-description" title="Link to this heading"></a></h4>
+<p>The function <code class="docutils literal notranslate"><span class="pre">generate_test_description</span></code> describes what to launch, similar to <code class="docutils literal notranslate"><span class="pre">generate_launch_description</span></code> in a ROS 2 Python launch file.
+In the example below, we launch the turtlesim node and half a second later our tests.</p>
+<p>In more complex integration test setups, you will probably want to launch a system of several nodes, together with additional nodes that perform mocking or must otherwise interact with the nodes under test.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_test_description</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">launch</span><span class="o">.</span><span class="n">LaunchDescription</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="c1"># Nodes under test</span>
+                <span class="n">launch_ros</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
+                    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;turtlesim&#39;</span><span class="p">,</span>
+                    <span class="n">namespace</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+                    <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;turtlesim_node&#39;</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;turtle1&#39;</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="c1"># Launch tests 0.5 s later</span>
+                <span class="n">launch</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">TimerAction</span><span class="p">(</span>
+                    <span class="n">period</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="n">launch_testing</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">ReadyToTest</span><span class="p">()]),</span>
+            <span class="p">]</span>
+        <span class="p">),</span> <span class="p">{},</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="active-tests">
+<h4>1.3 Active tests<a class="headerlink" href="#active-tests" title="Link to this heading"></a></h4>
+<p>The active tests interact with the running nodes.
+In this tutorial, we will check whether the turtlesim node publishes pose messages (by listening to the node’s ‘turtle1/pose’ topic) and whether it logs that it spawned the turtle (by listening to stderr).</p>
+<p>The active tests are defined as methods of a class inheriting from <a class="reference external" href="https://docs.python.org/3/library/unittest.html#unittest.TestCase">unittest.TestCase</a>.
+The child class, here <code class="docutils literal notranslate"><span class="pre">TestTurtleSim</span></code>, contains the following methods:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">test_*</span></code>: the test methods, each performing some ROS communication with the nodes under test and/or listening to the process output (passed in through <code class="docutils literal notranslate"><span class="pre">proc_output</span></code>).
+They are executed sequentially.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">setUp</span></code>, <code class="docutils literal notranslate"><span class="pre">tearDown</span></code>: respectively run before (to prepare the test fixture) and after executing each test method.
+By creating the node in the <code class="docutils literal notranslate"><span class="pre">setUp</span></code> method, we use a different node instance for each test to reduce the risk of tests communicating with each other.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">setUpClass</span></code>, <code class="docutils literal notranslate"><span class="pre">tearDownClass</span></code>: these class methods respectively run once before and after executing all the test methods.</p></li>
+</ul>
+<p>It’s highly recommended to go through <a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch_testing/index.html">launch_testing’s detailed documentation on this topic</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Active tests</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestTurtleSim</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUpClass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDownClass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node</span> <span class="o">=</span> <span class="n">rclpy</span><span class="o">.</span><span class="n">create_node</span><span class="p">(</span><span class="s1">&#39;test_turtlesim&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_publishes_pose</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">proc_output</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check whether pose messages published&quot;&quot;&quot;</span>
+        <span class="n">msgs_rx</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span>
+            <span class="n">Pose</span><span class="p">,</span> <span class="s1">&#39;turtle1/pose&#39;</span><span class="p">,</span>
+            <span class="k">lambda</span> <span class="n">msg</span><span class="p">:</span> <span class="n">msgs_rx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">msg</span><span class="p">),</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Listen to the pose topic for 10 s</span>
+            <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">10</span>
+            <span class="k">while</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">end_time</span><span class="p">:</span>
+                <span class="c1"># spin to get subscriber callback executed</span>
+                <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_once</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="c1"># There should have been 100 messages received</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">msgs_rx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">100</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">destroy_subscription</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_logs_spawning</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">proc_output</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check whether logging properly&quot;&quot;&quot;</span>
+        <span class="n">proc_output</span><span class="o">.</span><span class="n">assertWaitFor</span><span class="p">(</span>
+            <span class="s1">&#39;Spawning turtle [turtle1] at x=&#39;</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="s1">&#39;stderr&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that the way we listen to the ‘turtle1/pose’ topic in <code class="docutils literal notranslate"><span class="pre">test_publishes_pose</span></code> differs from <a class="reference internal" href="../../Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html"><span class="doc">the usual approach</span></a>.
+Instead of calling the blocking <code class="docutils literal notranslate"><span class="pre">rclpy.spin</span></code>, we trigger the <code class="docutils literal notranslate"><span class="pre">spin_once</span></code> method - which executes the first available callback (our subscriber callback if a message arrived within 1 second) - until we have gathered all messages published over the last 10 seconds.
+The package <a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch_testing_ros/index.html">launch_testing_ros</a> provides some convenience functions to achieve similar behavior,
+such as <a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch_testing_ros/launch_testing_ros.wait_for_topics.html">WaitForTopics</a>.</p>
+<p>If you want to go further, you can implement a third test that publishes a twist message, asking the turtle to move, and subsequently checks that it moved by asserting that the pose message changed.
+This effectively automates part of the <a class="reference internal" href="../../Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">Turtlesim introduction tutorial</span></a>.</p>
+</section>
+<section id="post-shutdown-tests">
+<h4>1.4 Post-shutdown tests<a class="headerlink" href="#post-shutdown-tests" title="Link to this heading"></a></h4>
+<p>The classes marked with the <code class="docutils literal notranslate"><span class="pre">launch_testing.post_shutdown_test</span></code> decorator are run after letting the nodes under test exit.
+A typical test here is whether the nodes exited cleanly, for which <code class="docutils literal notranslate"><span class="pre">launch_testing</span></code> provides the method
+<a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch_testing/launch_testing.asserts.html#launch_testing.asserts.assertExitCodes">asserts.assertExitCodes</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Post-shutdown tests</span>
+<span class="nd">@launch_testing</span><span class="o">.</span><span class="n">post_shutdown_test</span><span class="p">()</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestTurtleSimShutdown</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_exit_codes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">proc_info</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the processes exited normally.&quot;&quot;&quot;</span>
+        <span class="n">launch_testing</span><span class="o">.</span><span class="n">asserts</span><span class="o">.</span><span class="n">assertExitCodes</span><span class="p">(</span><span class="n">proc_info</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="register-the-test-in-the-cmakelists-txt">
+<h3>2 Register the test in the CMakeLists.txt<a class="headerlink" href="#register-the-test-in-the-cmakelists-txt" title="Link to this heading"></a></h3>
+<p>Registering the test in the <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> fulfills two functions:</p>
+<ul class="simple">
+<li><p>it integrates it in the <code class="docutils literal notranslate"><span class="pre">CTest</span></code> framework ROS 2 CMake-based packages rely on
+(and hence it will be called when running <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">test</span></code>).</p></li>
+<li><p>it allows to specify <em>how</em> the test is to be run -
+in this case, with a unique domain id to ensure test isolation.</p></li>
+</ul>
+<p>This latter aspect is realized using the special test runner <a class="reference external" href="https://github.com/ros2/ament_cmake_ros/blob/jazzy/ament_cmake_ros/cmake/run_test_isolated.py">run_test_isolated.py</a>.
+To ease adding several integration tests, we define the CMake function <code class="docutils literal notranslate"><span class="pre">add_ros_isolated_launch_test</span></code> such that each additional test requires only a single line.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.8</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">app</span><span class="p">)</span>
+
+<span class="c">########</span>
+<span class="c"># test #</span>
+<span class="c">########</span>
+
+<span class="nb">if</span><span class="p">(</span><span class="s">BUILD_TESTING</span><span class="p">)</span>
+<span class="w">  </span><span class="c"># Integration tests</span>
+<span class="w">  </span><span class="nb">find_package</span><span class="p">(</span><span class="s">ament_cmake_ros</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="w">  </span><span class="nb">find_package</span><span class="p">(</span><span class="s">launch_testing_ament_cmake</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="w">  </span><span class="nb">function</span><span class="p">(</span><span class="s">add_ros_isolated_launch_test</span><span class="w"> </span><span class="s">path</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">RUNNER</span><span class="w"> </span><span class="s2">&quot;${ament_cmake_ros_DIR}/run_test_isolated.py&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">add_launch_test</span><span class="p">(</span><span class="s2">&quot;${path}&quot;</span><span class="w"> </span><span class="s">RUNNER</span><span class="w"> </span><span class="s2">&quot;${RUNNER}&quot;</span><span class="w"> </span><span class="o">${</span><span class="nv">ARGN</span><span class="o">}</span><span class="p">)</span>
+<span class="w">  </span><span class="nb">endfunction</span><span class="p">()</span>
+<span class="w">  </span><span class="nb">add_ros_isolated_launch_test</span><span class="p">(</span><span class="s">test/test_integration.py</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="dependencies-and-package-organization">
+<h3>3 Dependencies and package organization<a class="headerlink" href="#dependencies-and-package-organization" title="Link to this heading"></a></h3>
+<p>Finally, add the following dependencies to your <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>:</p>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;test_depend&gt;</span>ament_cmake_ros<span class="nt">&lt;/test_depend&gt;</span>
+<span class="nt">&lt;test_depend&gt;</span>launch<span class="nt">&lt;/test_depend&gt;</span>
+<span class="nt">&lt;test_depend&gt;</span>launch_ros<span class="nt">&lt;/test_depend&gt;</span>
+<span class="nt">&lt;test_depend&gt;</span>launch_testing<span class="nt">&lt;/test_depend&gt;</span>
+<span class="nt">&lt;test_depend&gt;</span>launch_testing_ament_cmake<span class="nt">&lt;/test_depend&gt;</span>
+<span class="nt">&lt;test_depend&gt;</span>rclpy<span class="nt">&lt;/test_depend&gt;</span>
+<span class="nt">&lt;test_depend&gt;</span>turtlesim<span class="nt">&lt;/test_depend&gt;</span>
+</pre></div>
+</div>
+<p>After following the above steps, your package (here named ‘app’) ought to look as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">app</span><span class="o">/</span>
+  <span class="n">CMakeLists</span><span class="o">.</span><span class="n">txt</span>
+  <span class="n">package</span><span class="o">.</span><span class="n">xml</span>
+  <span class="n">tests</span><span class="o">/</span>
+      <span class="n">test_integration</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>Integration tests can be part of any ROS package.
+One can dedicate one or more packages to just integration testing, or alternatively add them to the package of which they test the functionality.
+In this tutorial, we go with the first option as we will test the existing turtlesim node.</p>
+</section>
+<section id="running-tests-and-report-generation">
+<h3>4 Running tests and report generation<a class="headerlink" href="#running-tests-and-report-generation" title="Link to this heading"></a></h3>
+<p>For running the integration test and examining the results, see the tutorial <a class="reference internal" href="CLI.html"><span class="doc">Running Tests in ROS 2 from the Command Line</span></a>.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>In this tutorial, we explored the process of creating and running integration tests on the ROS 2 turtlesim node.
+We discussed the integration test launch file and covered writing active tests and post-shutdown tests.
+To recap, the four key elements of the integration test launch file are:</p>
+<ul class="simple">
+<li><p>The function <code class="docutils literal notranslate"><span class="pre">generate_test_description</span></code>: This launches our nodes under tests as well as our tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">launch_testing.actions.ReadyToTest()</span></code>: This alerts the test framework that the tests should be run, and ensures that the active tests and the nodes are run together.</p></li>
+<li><p>An undecorated class inheriting from <code class="docutils literal notranslate"><span class="pre">unittest.TestCase</span></code>: This houses the active tests, including set up and teardown, and gives access to ROS logging through <code class="docutils literal notranslate"><span class="pre">proc_output</span></code>.</p></li>
+<li><p>A second class inheriting from <code class="docutils literal notranslate"><span class="pre">unittest.TestCase</span></code> decorated with <code class="docutils literal notranslate"><span class="pre">&#64;launch_testing.post_shutdown_test()</span></code>: These are tests that run after all nodes have shutdown; it is common to assert that the nodes exited cleanly.</p></li>
+</ul>
+<p>The launch test is subsequently registered in the <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> using the custom cmake macro <code class="docutils literal notranslate"><span class="pre">add_ros_isolated_launch_test</span></code> which ensures that each launch test runs with a unique <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>,
+avoiding undesired cross communication.</p>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="Testing-Main.html"><span class="doc">Why automatic tests?</span></a></p></li>
+<li><p><a class="reference internal" href="Cpp.html"><span class="doc">C++ unit testing with GTest</span></a>
+and <a class="reference internal" href="Python.html"><span class="doc">Python unit testing with Pytest</span></a></p></li>
+<li><p><a class="reference external" href="https://docs.ros.org/en/jazzy/p/launch_pytest/index.html">launch_pytest documentation</a>,
+an alternative launch integration testing package to <code class="docutils literal notranslate"><span class="pre">launch_testing</span></code></p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Python.html" class="btn btn-neutral float-left" title="Writing Basic Tests with Python" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="BuildFarmTesting.html" class="btn btn-neutral float-right" title="Testing Your Code with the ROS Build Farm" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

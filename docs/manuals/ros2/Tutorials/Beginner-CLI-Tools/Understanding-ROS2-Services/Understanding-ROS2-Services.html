@@ -1,0 +1,434 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding services &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Understanding parameters" href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html" />
+    <link rel="prev" title="Understanding topics" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Configuring-ROS2-Environment.html">Configuring environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html">Using <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rqt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html">Understanding nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Understanding services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Understanding parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Actions/Understanding-ROS2-Actions.html">Understanding actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Rqt-Console/Using-Rqt-Console.html">Using <code class="docutils literal notranslate"><span class="pre">rqt_console</span></code> to view logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launching-Multiple-Nodes/Launching-Multiple-Nodes.html">Launching nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">Recording and playing back data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+      <li class="breadcrumb-item active">Understanding services</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="understanding-services">
+<span id="ros2services"></span><h1>Understanding services<a class="headerlink" href="#understanding-services" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn about services in ROS 2 using command line tools.</p>
+<p><strong>Tutorial level:</strong> Beginner</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#setup" id="id4">1 Setup</a></p></li>
+<li><p><a class="reference internal" href="#ros2-service-list" id="id5">2 ros2 service list</a></p></li>
+<li><p><a class="reference internal" href="#ros2-service-type" id="id6">3 ros2 service type</a></p></li>
+<li><p><a class="reference internal" href="#ros2-service-info" id="id7">4 ros2 service info</a></p></li>
+<li><p><a class="reference internal" href="#ros2-service-find" id="id8">5 ros2 service find</a></p></li>
+<li><p><a class="reference internal" href="#ros2-interface-show" id="id9">6 ros2 interface show</a></p></li>
+<li><p><a class="reference internal" href="#ros2-service-call" id="id10">7 ros2 service call</a></p></li>
+<li><p><a class="reference internal" href="#ros2-service-echo" id="id11">8 ros2 service echo</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id12">Summary</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id13">Next steps</a></p></li>
+<li><p><a class="reference internal" href="#related-content" id="id14">Related content</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>Services are another method of communication for nodes in the ROS graph.
+Services are based on a call-and-response model versus the publisher-subscriber model of topics.
+While topics allow nodes to subscribe to data streams and get continual updates, services only provide data when they are specifically called by a client.</p>
+<img alt="../../../_images/Service-SingleServiceClient.gif.jpg" src="../../../_images/Service-SingleServiceClient.gif.jpg" />
+<img alt="../../../_images/Service-MultipleServiceClient.gif.jpg" src="../../../_images/Service-MultipleServiceClient.gif.jpg" />
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>Some concepts mentioned in this tutorial, like <a class="reference internal" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html"><span class="doc">Nodes</span></a> and <a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html"><span class="doc">Topics</span></a>, were covered in previous tutorials in the series.</p>
+<p>You will need the <a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">turtlesim package</span></a>.</p>
+<p>As always, don’t forget to source ROS 2 in <a class="reference internal" href="../Configuring-ROS2-Environment.html"><span class="doc">every new terminal you open</span></a>.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="setup">
+<h3>1 Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h3>
+<p>Start up the two turtlesim nodes, <code class="docutils literal notranslate"><span class="pre">/turtlesim</span></code> and <code class="docutils literal notranslate"><span class="pre">/teleop_turtle</span></code>.</p>
+<p>Open a new terminal and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<p>Open another terminal and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key
+</pre></div>
+</div>
+</section>
+<section id="ros2-service-list">
+<h3>2 ros2 service list<a class="headerlink" href="#ros2-service-list" title="Link to this heading"></a></h3>
+<p>Running the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">service</span> <span class="pre">list</span></code> command in a new terminal will return a list of all the services currently active in the system:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>list
+<span class="go">/clear</span>
+<span class="go">/kill</span>
+<span class="go">/reset</span>
+<span class="go">/spawn</span>
+<span class="go">/teleop_turtle/describe_parameters</span>
+<span class="go">/teleop_turtle/get_parameter_types</span>
+<span class="go">/teleop_turtle/get_parameters</span>
+<span class="go">/teleop_turtle/list_parameters</span>
+<span class="go">/teleop_turtle/set_parameters</span>
+<span class="go">/teleop_turtle/set_parameters_atomically</span>
+<span class="go">/turtle1/set_pen</span>
+<span class="go">/turtle1/teleport_absolute</span>
+<span class="go">/turtle1/teleport_relative</span>
+<span class="go">/turtlesim/describe_parameters</span>
+<span class="go">/turtlesim/get_parameter_types</span>
+<span class="go">/turtlesim/get_parameters</span>
+<span class="go">/turtlesim/list_parameters</span>
+<span class="go">/turtlesim/set_parameters</span>
+<span class="go">/turtlesim/set_parameters_atomically</span>
+</pre></div>
+</div>
+<p>You will see that both nodes have the same six services with <code class="docutils literal notranslate"><span class="pre">parameters</span></code> in their names.
+Nearly every node in ROS 2 has these infrastructure services that parameters are built off of.
+There will be more about parameters in the next tutorial.
+In this tutorial, the parameter services will be omitted from the discussion.</p>
+<p>For now, let’s focus on the turtlesim-specific services, <code class="docutils literal notranslate"><span class="pre">/clear</span></code>, <code class="docutils literal notranslate"><span class="pre">/kill</span></code>, <code class="docutils literal notranslate"><span class="pre">/reset</span></code>, <code class="docutils literal notranslate"><span class="pre">/spawn</span></code>, <code class="docutils literal notranslate"><span class="pre">/turtle1/set_pen</span></code>, <code class="docutils literal notranslate"><span class="pre">/turtle1/teleport_absolute</span></code>, and <code class="docutils literal notranslate"><span class="pre">/turtle1/teleport_relative</span></code>.
+You may recall interacting with some of these services using rqt in the <a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">Use turtlesim, ros2, and rqt</span></a> tutorial.</p>
+</section>
+<section id="ros2-service-type">
+<h3>3 ros2 service type<a class="headerlink" href="#ros2-service-type" title="Link to this heading"></a></h3>
+<p>Services have types that describe how the request and response data of a service is structured.
+Service types are defined similarly to topic types, except service types have two parts: one message for the request and another for the response.</p>
+<p>To find out the type of a service, use the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">type</span><span class="w"> </span>&lt;service_name&gt;
+</pre></div>
+</div>
+<p>Let’s take a look at turtlesim’s <code class="docutils literal notranslate"><span class="pre">/clear</span></code> service.
+In a new terminal, enter the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">type</span><span class="w"> </span>/clear
+<span class="go">std_srvs/srv/Empty</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">Empty</span></code> type means the service call sends no data when making a request and receives no data when receiving a response.</p>
+<section id="ros2-service-list-t">
+<h4>3.1 ros2 service list -t<a class="headerlink" href="#ros2-service-list-t" title="Link to this heading"></a></h4>
+<p>To see the types of all the active services at the same time, you can append the <code class="docutils literal notranslate"><span class="pre">--show-types</span></code> option, abbreviated as <code class="docutils literal notranslate"><span class="pre">-t</span></code>, to the <code class="docutils literal notranslate"><span class="pre">list</span></code> command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>list<span class="w"> </span>-t
+<span class="go">/clear [std_srvs/srv/Empty]</span>
+<span class="go">/kill [turtlesim/srv/Kill]</span>
+<span class="go">/reset [std_srvs/srv/Empty]</span>
+<span class="go">/spawn [turtlesim/srv/Spawn]</span>
+<span class="go">...</span>
+<span class="go">/turtle1/set_pen [turtlesim/srv/SetPen]</span>
+<span class="go">/turtle1/teleport_absolute [turtlesim/srv/TeleportAbsolute]</span>
+<span class="go">/turtle1/teleport_relative [turtlesim/srv/TeleportRelative]</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ros2-service-info">
+<h3>4 ros2 service info<a class="headerlink" href="#ros2-service-info" title="Link to this heading"></a></h3>
+<p>To see information of a particular service, use the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>info<span class="w"> </span>&lt;service_name&gt;
+</pre></div>
+</div>
+<p>This returns the service type and the count of service clients and servers.</p>
+<p>For example, you can find the count of clients and servers for the <code class="docutils literal notranslate"><span class="pre">/clear</span></code> service:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>info<span class="w"> </span>/clear
+<span class="go">Type: std_srvs/srv/Empty</span>
+<span class="go">Clients count: 0</span>
+<span class="go">Services count: 1</span>
+</pre></div>
+</div>
+</section>
+<section id="ros2-service-find">
+<h3>5 ros2 service find<a class="headerlink" href="#ros2-service-find" title="Link to this heading"></a></h3>
+<p>If you want to find all the services of a specific type, you can use the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>find<span class="w"> </span>&lt;type_name&gt;
+</pre></div>
+</div>
+<p>For example, you can find all the <code class="docutils literal notranslate"><span class="pre">Empty</span></code> typed services like this:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>find<span class="w"> </span>std_srvs/srv/Empty
+<span class="go">/clear</span>
+<span class="go">/reset</span>
+</pre></div>
+</div>
+</section>
+<section id="ros2-interface-show">
+<h3>6 ros2 interface show<a class="headerlink" href="#ros2-interface-show" title="Link to this heading"></a></h3>
+<p>You can call services from the command line, but first you need to know the structure of the input arguments.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>&lt;type_name&gt;
+</pre></div>
+</div>
+<p>Try this on the <code class="docutils literal notranslate"><span class="pre">/clear</span></code> service’s type, <code class="docutils literal notranslate"><span class="pre">Empty</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>std_srvs/srv/Empty
+<span class="go">---</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">---</span></code> separates the request structure (above) from the response structure (below).
+But, as you learned earlier, the <code class="docutils literal notranslate"><span class="pre">Empty</span></code> type doesn’t send or receive any data.
+So, naturally, its structure is blank.</p>
+<p>Let’s introspect a service with a type that sends and receives data, like <code class="docutils literal notranslate"><span class="pre">/spawn</span></code>.
+From the results of <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">service</span> <span class="pre">list</span> <span class="pre">-t</span></code>, we know <code class="docutils literal notranslate"><span class="pre">/spawn</span></code>’s type is <code class="docutils literal notranslate"><span class="pre">turtlesim/srv/Spawn</span></code>.</p>
+<p>To see the request and response arguments of the <code class="docutils literal notranslate"><span class="pre">/spawn</span></code> service, run the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>turtlesim/srv/Spawn
+<span class="go">float32 x</span>
+<span class="go">float32 y</span>
+<span class="go">float32 theta</span>
+<span class="go">string name # Optional.  A unique name will be created and returned if this is empty</span>
+<span class="go">---</span>
+<span class="go">string name</span>
+</pre></div>
+</div>
+<p>The information above the <code class="docutils literal notranslate"><span class="pre">---</span></code> line tells us the arguments needed to call <code class="docutils literal notranslate"><span class="pre">/spawn</span></code>.
+<code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code> determine the 2D pose of the spawned turtle, and <code class="docutils literal notranslate"><span class="pre">name</span></code> is clearly optional.</p>
+<p>The information below the line isn’t something you need to know in this case, but it can help you understand the data type of the response you get from the call.</p>
+</section>
+<section id="ros2-service-call">
+<h3>7 ros2 service call<a class="headerlink" href="#ros2-service-call" title="Link to this heading"></a></h3>
+<p>Now that you know what a service type is, how to find a service’s type, and how to find the structure of that type’s arguments, you can call a service using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>&lt;service_name&gt;<span class="w"> </span>&lt;service_type&gt;<span class="w"> </span>&lt;arguments&gt;
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;arguments&gt;</span></code> part is optional.
+For example, you know that <code class="docutils literal notranslate"><span class="pre">Empty</span></code> typed services don’t have any arguments:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/clear<span class="w"> </span>std_srvs/srv/Empty
+</pre></div>
+</div>
+<p>This command will clear the turtlesim window of any lines your turtle has drawn.</p>
+<img alt="../../../_images/clear.png" src="../../../_images/clear.png" />
+<p>Now let’s spawn a new turtle by calling <code class="docutils literal notranslate"><span class="pre">/spawn</span></code> and setting arguments.
+Input <code class="docutils literal notranslate"><span class="pre">&lt;arguments&gt;</span></code> in a service call from the command-line need to be in YAML syntax.</p>
+<p>Enter the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/spawn<span class="w"> </span>turtlesim/srv/Spawn<span class="w"> </span><span class="s2">&quot;{x: 2, y: 2, theta: 0.2, name: &#39;&#39;}&quot;</span>
+<span class="go">requester: making request: turtlesim.srv.Spawn_Request(x=2.0, y=2.0, theta=0.2, name=&#39;&#39;)</span>
+
+<span class="go">response:</span>
+<span class="go">turtlesim.srv.Spawn_Response(name=&#39;turtle2&#39;)</span>
+</pre></div>
+</div>
+<p>You will get this method-style view of what’s happening, and then the service response.</p>
+<p>Your turtlesim window will update with the newly spawned turtle right away:</p>
+<img alt="../../../_images/spawn1.png" src="../../../_images/spawn1.png" />
+</section>
+<section id="ros2-service-echo">
+<h3>8 ros2 service echo<a class="headerlink" href="#ros2-service-echo" title="Link to this heading"></a></h3>
+<p>To see the data communication between a service client and a service server you can <code class="docutils literal notranslate"><span class="pre">echo</span></code> the service using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>&lt;service_name<span class="w"> </span><span class="p">|</span><span class="w"> </span>service_type&gt;<span class="w"> </span>&lt;arguments&gt;
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">service</span> <span class="pre">echo</span></code> depends on service introspection of a service client and server, that is disabled by default.
+To enable it, users must call <code class="docutils literal notranslate"><span class="pre">configure_introspection</span></code> after creating a service client or server.</p>
+<p>Start up the <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> and <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code> service introspection demo.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>introspect_services_launch.py
+</pre></div>
+</div>
+<p>Open another terminal and run the following to enable service introspection for <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> and <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/introspection_service<span class="w"> </span>service_configure_introspection<span class="w"> </span>contents
+<span class="gp">$ </span>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/introspection_client<span class="w"> </span>client_configure_introspection<span class="w"> </span>contents
+</pre></div>
+</div>
+<p>Now we are able to see the service communication between <code class="docutils literal notranslate"><span class="pre">introspection_client</span></code> and <code class="docutils literal notranslate"><span class="pre">introspection_service</span></code> via <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">service</span> <span class="pre">echo</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--flow-style<span class="w"> </span>/add_two_ints
+<span class="go"> info:</span>
+<span class="go">   event_type: REQUEST_SENT</span>
+<span class="go">   stamp:</span>
+<span class="go">     sec: 1709408301</span>
+<span class="go">     nanosec: 423227292</span>
+<span class="go">   client_gid: [1, 15, 0, 18, 250, 205, 12, 100, 0, 0, 0, 0, 0, 0, 21, 3]</span>
+<span class="go">   sequence_number: 618</span>
+<span class="go"> request: [{a: 2, b: 3}]</span>
+<span class="go"> response: []</span>
+<span class="go"> ---</span>
+<span class="go"> info:</span>
+<span class="go">   event_type: REQUEST_RECEIVED</span>
+<span class="go">   stamp:</span>
+<span class="go">     sec: 1709408301</span>
+<span class="go">     nanosec: 423601471</span>
+<span class="go">   client_gid: [1, 15, 0, 18, 250, 205, 12, 100, 0, 0, 0, 0, 0, 0, 20, 4]</span>
+<span class="go">   sequence_number: 618</span>
+<span class="go"> request: [{a: 2, b: 3}]</span>
+<span class="go"> response: []</span>
+<span class="go"> ---</span>
+<span class="go"> info:</span>
+<span class="go">   event_type: RESPONSE_SENT</span>
+<span class="go">   stamp:</span>
+<span class="go">     sec: 1709408301</span>
+<span class="go">     nanosec: 423900744</span>
+<span class="go">   client_gid: [1, 15, 0, 18, 250, 205, 12, 100, 0, 0, 0, 0, 0, 0, 20, 4]</span>
+<span class="go">   sequence_number: 618</span>
+<span class="go"> request: []</span>
+<span class="go"> response: [{sum: 5}]</span>
+<span class="go"> ---</span>
+<span class="go"> info:</span>
+<span class="go">   event_type: RESPONSE_RECEIVED</span>
+<span class="go">   stamp:</span>
+<span class="go">     sec: 1709408301</span>
+<span class="go">     nanosec: 424153133</span>
+<span class="go">   client_gid: [1, 15, 0, 18, 250, 205, 12, 100, 0, 0, 0, 0, 0, 0, 21, 3]</span>
+<span class="go">   sequence_number: 618</span>
+<span class="go"> request: []</span>
+<span class="go"> response: [{sum: 5}]</span>
+<span class="go"> ---</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>Nodes can communicate using services in ROS 2.
+Unlike a topic - a one way communication pattern where a node publishes information that can be consumed by one or more subscribers - a service is a request/response pattern where a client makes a request to a node providing the service and the service processes the request and generates a response.</p>
+<p>You generally don’t want to use a service for continuous calls; topics or even actions would be better suited.</p>
+<p>In this tutorial you used command line tools to identify, introspect, and call services.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>In the next tutorial, <a class="reference internal" href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html"><span class="doc">Understanding parameters</span></a>, you will learn about configuring node settings.</p>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<p>Check out <a class="reference external" href="https://discourse.ubuntu.com/t/call-services-in-ros-2/15261">this tutorial</a>; it’s an excellent realistic application of ROS services using a Robotis robot arm.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html" class="btn btn-neutral float-left" title="Understanding topics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html" class="btn btn-neutral float-right" title="Understanding parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

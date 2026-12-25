@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Managing Dependencies with rosdep &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Rosdep.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Creating an action" href="Creating-an-Action.html" />
+    <link rel="prev" title="Intermediate" href="../Intermediate.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Intermediate.html">Intermediate</a></li>
+      <li class="breadcrumb-item active">Managing Dependencies with rosdep</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="managing-dependencies-with-rosdep">
+<h1>Managing Dependencies with rosdep<a class="headerlink" href="#managing-dependencies-with-rosdep" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#what-is-rosdep" id="id3">What is rosdep?</a></p></li>
+<li><p><a class="reference internal" href="#a-little-about-package-xml-files" id="id4">A little about package.xml files</a></p>
+<ul>
+<li><p><a class="reference internal" href="#depend" id="id5"><code class="docutils literal notranslate"><span class="pre">&lt;depend&gt;</span></code></a></p></li>
+<li><p><a class="reference internal" href="#build-depend" id="id6"><code class="docutils literal notranslate"><span class="pre">&lt;build_depend&gt;</span></code></a></p></li>
+<li><p><a class="reference internal" href="#build-export-depend" id="id7"><code class="docutils literal notranslate"><span class="pre">&lt;build_export_depend&gt;</span></code></a></p></li>
+<li><p><a class="reference internal" href="#exec-depend" id="id8"><code class="docutils literal notranslate"><span class="pre">&lt;exec_depend&gt;</span></code></a></p></li>
+<li><p><a class="reference internal" href="#test-depend" id="id9"><code class="docutils literal notranslate"><span class="pre">&lt;test_depend&gt;</span></code></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#how-does-rosdep-work" id="id10">How does rosdep work?</a></p></li>
+<li><p><a class="reference internal" href="#how-do-i-know-what-keys-to-put-in-my-package-xml" id="id11">How do I know what keys to put in my package.xml?</a></p></li>
+<li><p><a class="reference internal" href="#what-if-my-library-isn-t-in-rosdistro" id="id12">What if my library isn’t in rosdistro?</a></p></li>
+<li><p><a class="reference internal" href="#how-do-i-use-the-rosdep-tool" id="id13">How do I use the rosdep tool?</a></p>
+<ul>
+<li><p><a class="reference internal" href="#rosdep-installation" id="id14">rosdep installation</a></p></li>
+<li><p><a class="reference internal" href="#rosdep-operation" id="id15">rosdep operation</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<p><strong>Goal:</strong> Manage external dependencies using <code class="docutils literal notranslate"><span class="pre">rosdep</span></code>.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 5 minutes</p>
+<p>This tutorial will explain how to manage external dependencies using <code class="docutils literal notranslate"><span class="pre">rosdep</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Currently rosdep only works on Linux and macOS; Windows is not supported.
+There are long-term plans to add support for Windows to <a class="reference external" href="https://github.com/ros-infrastructure/rosdep">https://github.com/ros-infrastructure/rosdep</a>.</p>
+</div>
+<section id="what-is-rosdep">
+<h2>What is rosdep?<a class="headerlink" href="#what-is-rosdep" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rosdep</span></code> is a dependency management utility that can work with packages and external libraries.
+It is a command-line utility for identifying and installing dependencies to build or install a package.
+<code class="docutils literal notranslate"><span class="pre">rosdep</span></code> is <em>not</em> a package manager in its own right; it is a meta-package manager that uses its own knowledge of the system and the dependencies to find the appropriate package to install on a particular platform.
+The actual installation is done using the system package manager (e.g. <code class="docutils literal notranslate"><span class="pre">apt</span></code> on Debian/Ubuntu, <code class="docutils literal notranslate"><span class="pre">dnf</span></code> on Fedora/RHEL, etc).</p>
+<p>It is most often invoked before building a workspace, where it is used to install the dependencies of the packages within that workspace.</p>
+<p>It has the ability to work over a single package or over a directory of packages (e.g. workspace).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While the name suggests it is for ROS, <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> is semi-agnostic to ROS.
+You can utilize this powerful tool in non-ROS software projects by installing it as a standalone Python package.
+Successfully running <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> relies on <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">keys</span></code> to be available, which can be downloaded from a public git repository with a few simple commands.</p>
+</div>
+</section>
+<section id="a-little-about-package-xml-files">
+<h2>A little about package.xml files<a class="headerlink" href="#a-little-about-package-xml-files" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> is the file in your software where <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> finds the set of dependencies.
+It is important that the list of dependencies in the <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> is complete and correct, which allows all of the tooling to determine the packages dependencies.
+Missing or incorrect dependencies can lead to users not being able to use your package, to packages in a workspace being built out-of-order, and to packages not being able to be released.</p>
+<p>The dependencies in the <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> file are generally referred to as “rosdep keys”.
+These dependencies are manually populated in the <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> file by the package’s creators and should be an exhaustive list of any non-builtin libraries and packages it requires.</p>
+<p>These are represented in the following tags (see <a class="reference external" href="https://reps.openrobotics.org/rep-0149/">REP-149</a> for the full specification):</p>
+<section id="depend">
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;depend&gt;</span></code><a class="headerlink" href="#depend" title="Link to this heading"></a></h3>
+<p>These are dependencies that should be provided at both build time and run time for your package.
+For C++ packages, if in doubt, use this tag.
+Pure Python packages generally don’t have a build phase, so should never use this and should use <code class="docutils literal notranslate"><span class="pre">&lt;exec_depend&gt;</span></code> instead.</p>
+</section>
+<section id="build-depend">
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;build_depend&gt;</span></code><a class="headerlink" href="#build-depend" title="Link to this heading"></a></h3>
+<p>If you only use a particular dependency for building your package, and not at execution time, you can use the <code class="docutils literal notranslate"><span class="pre">&lt;build_depend&gt;</span></code> tag.</p>
+<p>With this type of dependency, an installed binary of your package does not require that particular package to be installed.</p>
+<p>However, that can create a problem if your package exports a header that includes a header from this dependency.
+In that case you also need a <code class="docutils literal notranslate"><span class="pre">&lt;build_export_depend&gt;</span></code>.</p>
+</section>
+<section id="build-export-depend">
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;build_export_depend&gt;</span></code><a class="headerlink" href="#build-export-depend" title="Link to this heading"></a></h3>
+<p>If you export a header that includes a header from a dependency, it will be needed by other packages that <code class="docutils literal notranslate"><span class="pre">&lt;build_depend&gt;</span></code> on yours.
+This mainly applies to headers and CMake configuration files.
+Library packages referenced by libraries you export should normally specify <code class="docutils literal notranslate"><span class="pre">&lt;depend&gt;</span></code>, because they are also needed at execution time.</p>
+</section>
+<section id="exec-depend">
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;exec_depend&gt;</span></code><a class="headerlink" href="#exec-depend" title="Link to this heading"></a></h3>
+<p>This tag declares dependencies for shared libraries, executables, Python modules, launch scripts and other files required when running your package.</p>
+</section>
+<section id="test-depend">
+<h3><code class="docutils literal notranslate"><span class="pre">&lt;test_depend&gt;</span></code><a class="headerlink" href="#test-depend" title="Link to this heading"></a></h3>
+<p>This tag declares dependencies needed only by tests.
+Dependencies here should <em>not</em> be duplicated with keys specified by <code class="docutils literal notranslate"><span class="pre">&lt;build_depend&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;exec_depend&gt;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&lt;depend&gt;</span></code>.</p>
+</section>
+</section>
+<section id="how-does-rosdep-work">
+<h2>How does rosdep work?<a class="headerlink" href="#how-does-rosdep-work" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rosdep</span></code> will check for <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> files in its path or for a specific package and find the rosdep keys stored within.
+These keys are then cross-referenced against a central index to find the appropriate ROS package or software library in various package managers.
+Finally, once the packages are found, they are installed and ready to go!</p>
+<p><code class="docutils literal notranslate"><span class="pre">rosdep</span></code> works by retrieving the central index on to your local machine so that it doesn’t have to access the network every time it runs (on Debian/Ubuntu the configuration for it is stored in <code class="docutils literal notranslate"><span class="pre">/etc/ros/rosdep/sources.list.d/20-default.list</span></code>).</p>
+<p>The central index is known as <code class="docutils literal notranslate"><span class="pre">rosdistro</span></code>, which <a class="reference external" href="https://github.com/ros/rosdistro">may be found online</a>.
+We’ll explore that more in the next section.</p>
+</section>
+<section id="how-do-i-know-what-keys-to-put-in-my-package-xml">
+<h2>How do I know what keys to put in my package.xml?<a class="headerlink" href="#how-do-i-know-what-keys-to-put-in-my-package-xml" title="Link to this heading"></a></h2>
+<p>Great question, I’m glad you asked!</p>
+<ul class="simple">
+<li><p>If the package you want to depend in your package is ROS-based, AND has been released into the ROS ecosystem <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, e.g. <code class="docutils literal notranslate"><span class="pre">nav2_bt_navigator</span></code>, you may simply use the name of the package.
+You can find a list of all released ROS packages in <a class="reference external" href="https://github.com/ros/rosdistro">https://github.com/ros/rosdistro</a> at <code class="docutils literal notranslate"><span class="pre">&lt;distro&gt;/distribution.yaml</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">humble/distribution.yaml</span></code>) for your given ROS distribution.</p></li>
+<li><p>If you want to depend on a non-ROS package, something often called “system dependencies”, you will need to find the keys for a particular library.
+In general, there are two files of interest:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/ros/rosdistro/blob/master/rosdep/base.yaml">rosdep/base.yaml</a> contains the <code class="docutils literal notranslate"><span class="pre">apt</span></code> system dependencies</p></li>
+<li><p><a class="reference external" href="https://github.com/ros/rosdistro/blob/master/rosdep/python.yaml">rosdep/python.yaml</a> contains the Python dependencies</p></li>
+</ul>
+</li>
+</ul>
+<p>To find a key, search for your library in these files and find the name.
+This is the key to put in a <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> file.</p>
+<p>For example, imagine a package had a dependency on <code class="docutils literal notranslate"><span class="pre">doxygen</span></code> because it is a great piece of software that cares about quality documentation (hint hint).
+We would search <code class="docutils literal notranslate"><span class="pre">rosdep/base.yaml</span></code> for <code class="docutils literal notranslate"><span class="pre">doxygen</span></code> and come across:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">doxygen</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">debian</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">fedora</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">freebsd</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">gentoo</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">app-doc/doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">macports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">nixos</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">openembedded</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen@meta-oe</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">opensuse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">rhel</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">ubuntu</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">doxygen</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>That means our rosdep key is <code class="docutils literal notranslate"><span class="pre">doxygen</span></code>, which would resolve to those various names in different operating system’s package managers for installation.</p>
+</section>
+<section id="what-if-my-library-isn-t-in-rosdistro">
+<h2>What if my library isn’t in rosdistro?<a class="headerlink" href="#what-if-my-library-isn-t-in-rosdistro" title="Link to this heading"></a></h2>
+<p>If your library isn’t in <code class="docutils literal notranslate"><span class="pre">rosdistro</span></code>, you can experience the greatness that is open-source software development: you can add it yourself!
+Pull requests for rosdistro are typically merged well within a week.</p>
+<p><a class="reference external" href="https://github.com/ros/rosdistro/blob/master/CONTRIBUTING.md#rosdep-rules-contributions">Detailed instructions may be found here</a> for how to contribute new rosdep keys.
+If for some reason these may not be contributed openly, other options exist:</p>
+<ol class="arabic simple">
+<li><p>Forking rosdistro and maintaining a alternate index containing the extra keys (<a class="reference internal" href="../../How-To-Guides/Using-Custom-Rosdistro.html"><span class="doc">Using Custom Rosdistro Version</span></a>)</p></li>
+<li><p>Creating a new file containing custom keys and instructing <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> to check it when populating the local index (<a class="reference internal" href="../Advanced/Supplementing-Custom-Rosdep-Keys.html"><span class="doc">Supplementing custom rosdep keys</span></a>)</p></li>
+</ol>
+</section>
+<section id="how-do-i-use-the-rosdep-tool">
+<h2>How do I use the rosdep tool?<a class="headerlink" href="#how-do-i-use-the-rosdep-tool" title="Link to this heading"></a></h2>
+<section id="rosdep-installation">
+<h3>rosdep installation<a class="headerlink" href="#rosdep-installation" title="Link to this heading"></a></h3>
+<p>If you are using <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> with ROS, it is conveniently packaged along with the ROS distribution.
+This is the recommended way to get <code class="docutils literal notranslate"><span class="pre">rosdep</span></code>.
+You can install it with:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-VWJ1bnR1" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-VWJ1bnR1" name="VWJ1bnR1" role="tab" tabindex="0">Ubuntu</button><button aria-controls="panel-0-UkhFTA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UkhFTA==" name="UkhFTA==" role="tab" tabindex="-1">RHEL</button></div><div aria-labelledby="tab-0-VWJ1bnR1" class="sphinx-tabs-panel group-tab" id="panel-0-VWJ1bnR1" name="VWJ1bnR1" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-rosdep
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-UkhFTA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UkhFTA==" name="UkhFTA==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>python3-rosdep
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On Debian and Ubuntu, there is another, similarly named package called <code class="docutils literal notranslate"><span class="pre">python3-rosdep2</span></code>.
+If that package is installed, make sure to remove it before installing <code class="docutils literal notranslate"><span class="pre">python3-rosdep</span></code>.</p>
+</div>
+<p>If you are using <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> outside of ROS, the system package may not be available.
+In that case, you can install it directly from <a class="reference external" href="https://pypi.org">https://pypi.org</a>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>rosdep
+</pre></div>
+</div>
+</section>
+<section id="rosdep-operation">
+<h3>rosdep operation<a class="headerlink" href="#rosdep-operation" title="Link to this heading"></a></h3>
+<p>Now that we have some understanding of <code class="docutils literal notranslate"><span class="pre">rosdep</span></code>, <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>, and <code class="docutils literal notranslate"><span class="pre">rosdistro</span></code>, we’re ready to use the utility itself!
+Firstly, if this is the first time using <code class="docutils literal notranslate"><span class="pre">rosdep</span></code>, it must be initialized via:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>rosdep<span class="w"> </span>init
+<span class="gp">$ </span>rosdep<span class="w"> </span>update
+</pre></div>
+</div>
+<p>This will initialize rosdep and <code class="docutils literal notranslate"><span class="pre">update</span></code> will update the locally cached rosdistro index.
+It is a good idea to <code class="docutils literal notranslate"><span class="pre">update</span></code> rosdep on occasion to get the latest index.</p>
+<p>Finally, we can run <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">install</span></code> to install dependencies.
+Typically, this is run over a workspace with many packages in a single call to install all dependencies.
+A call for that would appear as the following, if in the root of the workspace with directory <code class="docutils literal notranslate"><span class="pre">src</span></code> containing source code.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>-y<span class="w"> </span>--ignore-src
+</pre></div>
+</div>
+<p>Breaking that down:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--from-paths</span> <span class="pre">src</span></code> specifies the path to check for <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> files to resolve keys for</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-y</span></code> means to default yes to all prompts from the package manager to install without prompts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--ignore-src</span></code> means to ignore installing dependencies, even if a rosdep key exists, if the package itself is also in the workspace.</p></li>
+</ul>
+<p>There are additional arguments and options available.
+Use <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">-h</span></code> to see them, or look at the more complete documentation for rosdep at <a class="reference external" href="http://docs.ros.org/en/independent/api/rosdep/html/">http://docs.ros.org/en/independent/api/rosdep/html/</a> .</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>“released into the ROS ecosystem” means the package is listed in one or more of the <code class="docutils literal notranslate"><span class="pre">&lt;distro&gt;/distribution.yaml</span></code> directories in the <a class="reference external" href="https://github.com/ros/rosdistro">rosdistro database</a>.</p>
+</aside>
+</aside>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Intermediate.html" class="btn btn-neutral float-left" title="Intermediate" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Creating-an-Action.html" class="btn btn-neutral float-right" title="Creating an action" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

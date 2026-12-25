@@ -1,0 +1,367 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marker: Sending Basic Shapes (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/RViz/Marker-Sending-Basic-Shapes/Marker-Sending-Basic-Shapes.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Marker: Points and Lines (C++)" href="../Marker-Points-and-Lines/Marker-Points-and-Lines.html" />
+    <link rel="prev" title="RViz User Guide" href="../RViz-User-Guide/RViz-User-Guide.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="../RViz-Main.html">RViz</a></li>
+      <li class="breadcrumb-item active">Marker: Sending Basic Shapes (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="marker-sending-basic-shapes-c">
+<h1>Marker: Sending Basic Shapes (C++)<a class="headerlink" href="#marker-sending-basic-shapes-c" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Show how to use <code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/Marker</span></code> messages to send basic shapes to RViz.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 15 Minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#intro" id="id2">Intro</a></p></li>
+<li><p><a class="reference internal" href="#create-a-package" id="id3">Create a package</a></p></li>
+<li><p><a class="reference internal" href="#sending-markers" id="id4">Sending markers</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-code" id="id5">The code</a></p></li>
+<li><p><a class="reference internal" href="#the-code-explained" id="id6">The code explained</a></p></li>
+<li><p><a class="reference internal" href="#building-the-code" id="id7">Building the code</a></p></li>
+<li><p><a class="reference internal" href="#running-the-code" id="id8">Running the code</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#viewing-the-markers" id="id9">Viewing the markers</a></p></li>
+<li><p><a class="reference internal" href="#more-information" id="id10">More information</a></p></li>
+</ul>
+</nav>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This tutorial assumes you are already comfortable with writing ROS 2 C++ nodes and building packages with <code class="docutils literal notranslate"><span class="pre">colcon</span></code>.</p>
+</div>
+<section id="intro">
+<h2>Intro<a class="headerlink" href="#intro" title="Link to this heading"></a></h2>
+<p>Unlike many other RViz displays, the <code class="docutils literal notranslate"><span class="pre">Marker</span></code> display lets you visualize data without RViz needing to know the meaning of that data ahead of time.
+Instead, your node sends primitive objects through <code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/Marker</span></code> messages, and RViz renders them as arrows, boxes, spheres, cylinders, and other marker types.</p>
+<p>This tutorial shows how to send the four basic shapes: cube, sphere, cylinder, and arrow.
+We’ll create a program that sends out a new marker every second, replacing the last one with a different shape.</p>
+<p>If you want a broader reference for marker fields and object types after this walkthrough, see <a class="reference internal" href="../Marker-Display-types/Marker-Display-types.html"><span class="doc">Marker: Display types</span></a>.</p>
+</section>
+<section id="create-a-package">
+<h2>Create a package<a class="headerlink" href="#create-a-package" title="Link to this heading"></a></h2>
+<p>Get the package from the <a class="reference external" href="https://github.com/ros-visualization/visualization_tutorials">visualization_tutorials repository</a> and build it in your workspace.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>visualization_marker_tutorials
+</pre></div>
+</div>
+</section>
+<section id="sending-markers">
+<h2>Sending markers<a class="headerlink" href="#sending-markers" title="Link to this heading"></a></h2>
+<section id="the-code">
+<h3>The code<a class="headerlink" href="#the-code" title="Link to this heading"></a></h3>
+<p>The code for this tutorial lives in the <code class="docutils literal notranslate"><span class="pre">visualization_marker_tutorials</span></code> package.
+You can read it in <a class="reference external" href="https://github.com/ros-visualization/visualization_tutorials/blob/ros2/visualization_marker_tutorials/src/basic_shapes.cpp">basic_shapes.cpp</a>.</p>
+</section>
+<section id="the-code-explained">
+<h3>The code explained<a class="headerlink" href="#the-code-explained" title="Link to this heading"></a></h3>
+<p>Ok, let’s break down the code piece by piece.
+We start by including the headers used by the node, including <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> and the <code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/Marker</span></code> message definition.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp/logging.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp/rclcpp.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;visualization_msgs/msg/marker.hpp&quot;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">rclcpp/rclcpp.hpp</span></code> is a <em>convenience</em> header.
+It pulls in the whole <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> API at once — nodes, publishers, subscriptions, services, timers, parameters, executors, rates, wait sets, and more — so every translation unit that includes it is compiled against features it never uses.</p>
+<p>Outside of the tutorials, prefer including only the headers for the specific API calls you actually use.
+For example, <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> is declared in <code class="docutils literal notranslate"><span class="pre">rclcpp/node.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rclcpp::spin</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp/executors.hpp</span></code>, and <code class="docutils literal notranslate"><span class="pre">rclcpp::init</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp::shutdown</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp/utilities.hpp</span></code>.
+The saving is largest in translation units that never create or spin a node — headers, plugins, and helper libraries that only need something small like <code class="docutils literal notranslate"><span class="pre">rclcpp/qos.hpp</span></code> or <code class="docutils literal notranslate"><span class="pre">rclcpp/time.hpp</span></code> — because <code class="docutils literal notranslate"><span class="pre">rclcpp/node.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp/executors.hpp</span></code> are large in their own right.
+<code class="docutils literal notranslate"><span class="pre">rclcpp/rclcpp.hpp</span></code> is little more than a list of these headers, so it is a good place to start when working out which ones you need.</p>
+</div>
+<p>This should look familiar.
+We initialize ROS 2, create a node, and create a publisher on the <code class="docutils literal notranslate"><span class="pre">visualization_marker</span></code> topic.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">make_shared</span><span class="p">(</span><span class="s">&quot;basic_shapes&quot;</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">marker_pub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">create_publisher</span><span class="o">&lt;</span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="s">&quot;visualization_marker&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">rclcpp</span><span class="o">::</span><span class="n">Rate</span><span class="w"> </span><span class="nf">loop_rate</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>You should have seen the ROS 2 include and node setup by now.
+The publisher is what matters for RViz, because the <code class="docutils literal notranslate"><span class="pre">Marker</span></code> display subscribes to the same topic.</p>
+<p>Here we create an integer to keep track of what shape we’re going to publish.
+The four types we’ll be using here all use the <code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/Marker</span></code> message in the same way, so we can simply switch out the shape type to demonstrate the four different shapes.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">::</span><span class="n">CUBE</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>This begins the meat of the program.
+First we create a new <code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/Marker</span></code> and begin filling it out.
+The header sets the frame ID and timestamp for the marker.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="w"> </span><span class="n">marker</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">frame_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my_frame&quot;</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">stamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Clock</span><span class="p">().</span><span class="n">now</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>We set <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> to <code class="docutils literal notranslate"><span class="pre">my_frame</span></code> as an example.
+In a running system, this should be the frame relative to which you want the marker pose to be interpreted.
+Because this tutorial does not publish transforms, RViz will need to use the same fixed frame later.</p>
+<p>The namespace and ID fields are used together to create a unique name for the marker.
+If another message arrives with the same namespace and ID, the new marker replaces the old one.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">ns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;basic_shapes&quot;</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>This <code class="docutils literal notranslate"><span class="pre">type</span></code> field specifies the kind of marker we’re sending.
+The available types are listed in the <code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/Marker</span></code> message.
+Here we set the type to the <code class="docutils literal notranslate"><span class="pre">shape</span></code> variable, which changes each time through the loop.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shape</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">action</span></code> field specifies what to do with the marker.
+The values used in ROS 2 are <code class="docutils literal notranslate"><span class="pre">ADD</span></code>, <code class="docutils literal notranslate"><span class="pre">DELETE</span></code>, and <code class="docutils literal notranslate"><span class="pre">DELETEALL</span></code>.
+<code class="docutils literal notranslate"><span class="pre">ADD</span></code> is something of a misnomer, because it really means “create or modify”.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">::</span><span class="n">ADD</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Here we set the pose of the marker.
+This is a full 6-DOF pose relative to the frame and time specified in the header.
+Here we place it at the origin and use the identity orientation.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">orientation</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">orientation</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">orientation</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">pose</span><span class="p">.</span><span class="n">orientation</span><span class="p">.</span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Now we specify the scale of the marker.
+For the basic shapes, a scale of <code class="docutils literal notranslate"><span class="pre">1.0</span></code> in all directions means one meter on a side.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">scale</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">scale</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">scale</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The color is specified as RGBA values in the range <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.
+Here we use opaque green.
+The alpha channel is especially important because markers are transparent by default if <code class="docutils literal notranslate"><span class="pre">a</span></code> is left at <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">color</span><span class="p">.</span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">color</span><span class="p">.</span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">color</span><span class="p">.</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="n">marker</span><span class="p">.</span><span class="n">color</span><span class="p">.</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">lifetime</span></code> field controls how long the marker should stick around before being deleted automatically.
+A zero duration means it should never be deleted automatically.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker</span><span class="p">.</span><span class="n">lifetime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="o">::</span><span class="n">from_nanoseconds</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Now we publish the marker message.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">marker_pub</span><span class="o">-&gt;</span><span class="n">publish</span><span class="p">(</span><span class="n">marker</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>This code lets us show all four shapes while just publishing one marker message.
+Based on the current shape, we set what the next shape to publish will be.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">visualization_msgs</span><span class="o">::</span><span class="no">msg</span><span class="o">::</span><span class="no">Marker</span><span class="o">::</span><span class="no">CUBE</span><span class="p">:</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">::</span><span class="n">SPHERE</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">visualization_msgs</span><span class="o">::</span><span class="no">msg</span><span class="o">::</span><span class="no">Marker</span><span class="o">::</span><span class="no">SPHERE</span><span class="p">:</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">::</span><span class="n">ARROW</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">visualization_msgs</span><span class="o">::</span><span class="no">msg</span><span class="o">::</span><span class="no">Marker</span><span class="o">::</span><span class="no">ARROW</span><span class="p">:</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">::</span><span class="n">CYLINDER</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">visualization_msgs</span><span class="o">::</span><span class="no">msg</span><span class="o">::</span><span class="no">Marker</span><span class="o">::</span><span class="no">CYLINDER</span><span class="p">:</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">visualization_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">Marker</span><span class="o">::</span><span class="n">CUBE</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Sleep for one second and loop back to the top.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">loop_rate</span><span class="p">.</span><span class="n">sleep</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="building-the-code">
+<h3>Building the code<a class="headerlink" href="#building-the-code" title="Link to this heading"></a></h3>
+<p>Build <code class="docutils literal notranslate"><span class="pre">visualization_marker_tutorials</span></code> in your workspace with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>visualization_marker_tutorials
+</pre></div>
+</div>
+</section>
+<section id="running-the-code">
+<h3>Running the code<a class="headerlink" href="#running-the-code" title="Link to this heading"></a></h3>
+<p>Source your workspace and run the node.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>visualization_marker_tutorials<span class="w"> </span>basic_shapes
+</pre></div>
+</div>
+</section>
+</section>
+<section id="viewing-the-markers">
+<h2>Viewing the markers<a class="headerlink" href="#viewing-the-markers" title="Link to this heading"></a></h2>
+<p>Now that the node is publishing markers, start RViz so you can view them.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rviz2<span class="w"> </span>rviz2
+</pre></div>
+</div>
+<p>If you have never used RViz before, start with the <a class="reference internal" href="../RViz-User-Guide/RViz-User-Guide.html"><span class="doc">RViz User Guide</span></a>.</p>
+<p>Because we do not have any transforms set up, the first thing to do is set the <code class="docutils literal notranslate"><span class="pre">Fixed</span> <span class="pre">Frame</span></code> to the frame used in the marker message, <code class="docutils literal notranslate"><span class="pre">my_frame</span></code>.
+Then add a <code class="docutils literal notranslate"><span class="pre">Marker</span></code> display.
+Notice that the default topic, <code class="docutils literal notranslate"><span class="pre">visualization_marker</span></code>, is the same one being published by the node.</p>
+<p>You should now see a marker at the origin that changes shape every second.</p>
+<img alt="../../../../_images/basic_shapes_tutorial.png" src="../../../../_images/basic_shapes_tutorial.png" />
+</section>
+<section id="more-information">
+<h2>More information<a class="headerlink" href="#more-information" title="Link to this heading"></a></h2>
+<p>For the next marker tutorial, continue with <a class="reference internal" href="../Marker-Points-and-Lines/Marker-Points-and-Lines.html"><span class="doc">Marker: Points and Lines</span></a>.
+For more information about marker message fields and the marker types beyond the four shown here, continue with <a class="reference internal" href="../Marker-Display-types/Marker-Display-types.html"><span class="doc">Marker: Display types</span></a>.
+For the full source tree, see the <a class="reference external" href="https://github.com/ros-visualization/visualization_tutorials">visualization_tutorials repository</a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../RViz-User-Guide/RViz-User-Guide.html" class="btn btn-neutral float-left" title="RViz User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Marker-Points-and-Lines/Marker-Points-and-Lines.html" class="btn btn-neutral float-right" title="Marker: Points and Lines (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,781 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Governance &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/The-ROS2-Project/Governance.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Platform EOL Policy" href="Platform-EOL-Policy.html" />
+    <link rel="prev" title="ROSCon Talks" href="ROSCon-Content.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Features.html">Features Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Feature-Ideas.html">Feature Ideas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Roadmap.html">Roadmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROSCon-Content.html">ROSCon Talks</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Project Governance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Platform-EOL-Policy.html">Platform EOL Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Platform-Support-Tiers.html">Platform Support Tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Release-Schedule.html">Release Schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Marketing.html">Marketing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Adopters.html">ROS 2 Adopters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+      <li class="breadcrumb-item active">Project Governance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="project-governance">
+<span id="governance"></span><h1>Project Governance<a class="headerlink" href="#project-governance" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#the-open-source-robotics-alliance-osra" id="id15">The Open Source Robotics Alliance (OSRA)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-technical-governance-committee-tgc" id="id16">The Technical Governance Committee (TGC)</a></p></li>
+<li><p><a class="reference internal" href="#the-ros-project-management-committee-ros-pmc" id="id17">The ROS Project Management Committee (ROS PMC)</a></p></li>
+<li><p><a class="reference internal" href="#ros-project-management-committee-pmc-meetings" id="id18">ROS Project Management Committee (PMC) Meetings</a></p></li>
+<li><p><a class="reference internal" href="#current-ros-pmc-constituents" id="id19">Current ROS PMC Constituents</a></p></li>
+<li><p><a class="reference internal" href="#current-ros-committers" id="id20">Current ROS Committers</a></p></li>
+<li><p><a class="reference internal" href="#past-ros-pmc-constituents" id="id21">Past ROS PMC Constituents</a></p></li>
+<li><p><a class="reference internal" href="#repositories-managed-by-the-ros-pmc" id="id22">Repositories managed by the ROS PMC</a></p></li>
+<li><p><a class="reference internal" href="#working-groups-wgs" id="id23">Working Groups (WGs)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#upcoming-ros-events" id="id24">Upcoming ROS Events</a></p></li>
+</ul>
+</nav>
+<section id="the-open-source-robotics-alliance-osra">
+<h2>The Open Source Robotics Alliance (OSRA)<a class="headerlink" href="#the-open-source-robotics-alliance-osra" title="Link to this heading"></a></h2>
+<p>Since 2024, the ROS 2 project has been governed by the <a class="reference external" href="https://osralliance.org/">Open Source Robotics Alliance (OSRA)</a>.
+The information below is meant to give a quick overview of the project governance, but for full information please see <a class="reference external" href="https://osralliance.org/how-it-works/">the OSRA’s website</a>.</p>
+<section id="the-technical-governance-committee-tgc">
+<h3>The Technical Governance Committee (TGC)<a class="headerlink" href="#the-technical-governance-committee-tgc" title="Link to this heading"></a></h3>
+<p>The Technical Governance Committee is responsible for the oversight of all projects within the OSRA.
+The TGC is made up of a combination of paid members, project management leaders, OSRF leaders, and members based on merits.
+For more details about the TGC, please see <a class="reference external" href="https://osralliance.org/wp-content/uploads/2024/03/OSRA-Program-Charter.pdf">the Charter for the OSRA</a>.
+One of the projects that the TGC oversees is ROS 2, which is managed by the ROS Project Management Committee.</p>
+</section>
+<section id="the-ros-project-management-committee-ros-pmc">
+<h3>The ROS Project Management Committee (ROS PMC)<a class="headerlink" href="#the-ros-project-management-committee-ros-pmc" title="Link to this heading"></a></h3>
+<p>The ROS Project Management Committee is responsible for the day-to-day operations of the ROS 2 project.
+The ROS PMC consists of the Project Leader, the ROS PMC Members (who have full voting rights), a Supporting Individual Representative, and the Chair of the TGC.
+The project also has Committers, who help manage one or more repositories but are not a part of the PMC.
+The Project Leader, all PMC Members, and all Committers are chosen on a meritocratic basis.</p>
+<p>The day-to-day operations of the ROS PMC include managing the members and committers, managing the repositories that make up ROS 2, reviewing and merging code from the ROS community, maintaining the repositories, and making technical decisions that decide the direction of the project.</p>
+<p>For more details about the ROS PMC, please see the <a class="reference external" href="https://osralliance.org/wp-content/uploads/2024/03/ros_project_charter.pdf">Charter for the ROS Project</a>.</p>
+</section>
+<section id="ros-project-management-committee-pmc-meetings">
+<h3>ROS Project Management Committee (PMC) Meetings<a class="headerlink" href="#ros-project-management-committee-pmc-meetings" title="Link to this heading"></a></h3>
+<p>Community members are encouraged to observe the ROS 2 PMC meetings and submit agenda items via a PMC constituent.
+To add an item to the ROS PMC agenda please contact one of the ROS PMC constituents list below.
+ROS PMC meetings are conducted using Zoom and presently occur every Tuesday at 17:00 UTC (09:00 PST / 12:00 EST / 18:00 CET / +1 02:00 JST).
+To join the ROS PMC meeting please use the <a class="reference external" href="https://calendar.google.com/calendar/u/0/embed?src=agf3kajirket8khktupm9go748&#64;group.calendar.google.com&amp;ctz=Etc%2FUTC">link available in our official OSRA Google calendar</a>.</p>
+</section>
+<section id="current-ros-pmc-constituents">
+<span id="ros-pmc-constituents"></span><h3>Current ROS PMC Constituents<a class="headerlink" href="#current-ros-pmc-constituents" title="Link to this heading"></a></h3>
+<p>The ROS PMC currently consists of the following constituents:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Affiliation</p></th>
+<th class="head"><p>GitHub handle</p></th>
+<th class="head"><p>PMC role</p></th>
+<th class="head"><p>Time Zone (optional)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Christophe Bédard</p></td>
+<td><p><a class="reference external" href="https://www.kuka.com/">KUKA</a></p></td>
+<td><p><a class="reference external" href="https://github.com/christophebedard">christophebedard</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Michael Carroll</p></td>
+<td><p><a class="reference external" href="https://www.kuka.com/">KUKA</a></p></td>
+<td><p><a class="reference external" href="https://github.com/mjcarroll">mjcarroll</a></p></td>
+<td><p>Member (former Project Leader)</p></td>
+<td><p>CST (UTC-6)/CDT (UTC-5)</p></td>
+</tr>
+<tr class="row-even"><td><p>Miguel Company</p></td>
+<td><p><a class="reference external" href="https://www.eprosima.com/">eProsima</a></p></td>
+<td><p><a class="reference external" href="https://github.com/MiguelCompany">MiguelCompany</a></p></td>
+<td><p>Member</p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tomoya Fujita</p></td>
+<td><p><a class="reference external" href="https://triorb.co.jp/">TriOrb Inc.</a></p></td>
+<td><p><a class="reference external" href="https://github.com/fujitatomoya">fujitatomoya</a></p></td>
+<td><p>Member</p></td>
+<td><p>JST (UTC+9)</p></td>
+</tr>
+<tr class="row-even"><td><p>Marco A. Gutiérrez</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/marcoag">marcoag</a></p></td>
+<td><p>Member</p></td>
+<td><p>SGT (UTC+8)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Alejandro Hernandez Cordero</p></td>
+<td><p><a class="reference external" href="https://www.honurobotics.com/">Honu Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/ahcorde">ahcorde</a></p></td>
+<td><p>Project Leader</p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Emerson Knapp</p></td>
+<td><p><a class="reference external" href="https://www.polymathrobotics.com/">Polymath Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/emersonknapp/">emersonknapp</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chris Lalancette</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/clalancette">clalancette</a></p></td>
+<td><p>Member (former Project Leader)</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Scott Logan</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/cottsay">cottsay</a></p></td>
+<td><p>Member</p></td>
+<td><p>CST (UTC-6)/CDT (UTC-5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shane Loretz</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/sloretz">sloretz</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Janosch Machowinski</p></td>
+<td><p><a class="reference external" href="https://cellumation.com/">cellumation</a></p></td>
+<td><p><a class="reference external" href="https://github.com/jmachowinski">jmachowinski</a></p></td>
+<td><p>Member</p></td>
+<td><p>CET (UTC+1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Skyler Medeiros</p></td>
+<td><p><a class="reference external" href="https://www.polymathrobotics.com/">Polymath Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/skyegalaxy">skyegalaxy</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Audrow Nash</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/audrow">Audrow</a></p></td>
+<td><p>Member</p></td>
+<td><p>CST (UTC-6)/CDT (UTC-5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Michael Orlov</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/MichaelOrlov">MichaelOrlov</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Steven! Ragnarök</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/nuclearsandwich">nuclearsandwich</a></p></td>
+<td><p>Member / Infrastructure Project Lead</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Alberto Soragna</p></td>
+<td><p><a class="reference external" href="https://www.outrider.ai/">Outrider</a></p></td>
+<td><p><a class="reference external" href="https://github.com/alsora">alsora</a></p></td>
+<td><p>Member</p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Andrew Symington</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/asymingt">asymingt</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Yadunund Vijay</p></td>
+<td><p><a class="reference external" href="https://www.fieldai.com/">FieldAI</a></p></td>
+<td><p><a class="reference external" href="https://github.com/Yadunund">Yadunund</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>William Woodall</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/wjwwood">wjwwood</a></p></td>
+<td><p>Member</p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="current-ros-committers">
+<h3>Current ROS Committers<a class="headerlink" href="#current-ros-committers" title="Link to this heading"></a></h3>
+<p>The ROS committers (who are not also part of the ROS PMC) consists of the following constituents:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Affiliation</p></th>
+<th class="head"><p>GitHub handle</p></th>
+<th class="head"><p>Time Zone (optional)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Barry Xu</p></td>
+<td><p><a class="reference external" href="https://www.sony.com/">Sony</a></p></td>
+<td><p><a class="reference external" href="https://github.com/Barry-Xu-2018">Barry-Xu-2018</a></p></td>
+<td><p>CST (UTC+8)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brandon Ong</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/methylDragon">methylDragon</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>CY Chen</p></td>
+<td><p><a class="reference external" href="https://www.nvidia.com/">NVIDIA</a></p></td>
+<td><p><a class="reference external" href="https://github.com/nvcyc">nvcyc</a></p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dharini Dutia</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/quarkytale">quarkytale</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Julien Enoch</p></td>
+<td><p><a class="reference external" href="https://www.zettascale.tech/">Zettascale</a></p></td>
+<td><p><a class="reference external" href="https://github.com/JEnoch">JEnoch</a></p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kat Scott</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/kscottz">kscottz</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Kimberly McGuire</p></td>
+<td><p><a class="reference external" href="https://www.mcguirerobotics.com/">McGuire Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/knmcguire">knmcguire</a></p></td>
+<td><p>CET (UTC+1) / CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Leonardo Rossetti</p></td>
+<td><p><a class="reference external" href="https://www.redhat.com/">Red Hat</a></p></td>
+<td><p><a class="reference external" href="https://github.com/odra">odra</a></p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Martin Pecka</p></td>
+<td><p><a class="reference external" href="https://cvut.cz/">Czech Technical University in Prague</a></p></td>
+<td><p><a class="reference external" href="https://github.com/peci1">peci1</a></p></td>
+<td><p>CET (UTC+1) / CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Michael (Robert) Carlstrom</p></td>
+<td><p><a class="reference external" href="https://www.civrobotics.com/">CivRobotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/InvincibleRMC">InvincibleRMC</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Nadav Elkabets</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/nadavelkabets/">nadavelkabets</a></p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Steve Peters</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/scpeters">scpeters</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Tim Clephas</p></td>
+<td><p><a class="reference external" href="https://nobleo-technology.nl/autonomousrobotsolutions/">Nobleo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/Timple">Timple</a></p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tully Foote</p></td>
+<td><p><a class="reference external" href="https://www.intrinsic.ai/">Intrinsic</a></p></td>
+<td><p><a class="reference external" href="https://github.com/tfoote">tfoote</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Yuyuan Yuan</p></td>
+<td><p><a class="reference external" href="https://www.zettascale.tech/">Zettascale</a></p></td>
+<td><p><a class="reference external" href="https://github.com/YuanYuYuan">YuanYuYuan</a></p></td>
+<td><p>TST (UTC+8)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="past-ros-pmc-constituents">
+<h3>Past ROS PMC Constituents<a class="headerlink" href="#past-ros-pmc-constituents" title="Link to this heading"></a></h3>
+<p>The ROS PMC thanks the following past constituents for their service:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>PMC role</p></th>
+<th class="head"><p>GitHub handle (optional)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>None yet</p></td>
+<td><p>None yet</p></td>
+<td><p>None yet</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="repositories-managed-by-the-ros-pmc">
+<h3>Repositories managed by the ROS PMC<a class="headerlink" href="#repositories-managed-by-the-ros-pmc" title="Link to this heading"></a></h3>
+<p>The following repositories are managed by the ROS PMC:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Repository URL</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ament/ament_cmake">https://github.com/ament/ament_cmake</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ament/ament_index">https://github.com/ament/ament_index</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ament/ament_lint">https://github.com/ament/ament_lint</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ament/ament_package">https://github.com/ament/ament_package</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ament/google_benchmark_vendor">https://github.com/ament/google_benchmark_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ament/googletest">https://github.com/ament/googletest</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ament/uncrustify_vendor">https://github.com/ament/uncrustify_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/gazebo-release/gz_cmake_vendor">https://github.com/gazebo-release/gz_cmake_vendor</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/gazebo-release/gz_math_vendor">https://github.com/gazebo-release/gz_math_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/gazebo-release/gz_utils_vendor">https://github.com/gazebo-release/gz_utils_vendor</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/osrf/osrf_pycommon">https://github.com/osrf/osrf_pycommon</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/osrf/osrf_testing_tools_cpp">https://github.com/osrf/osrf_testing_tools_cpp</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-infrastructure/rep">https://github.com/ros-infrastructure/rep</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-infrastructure/rosdoc2">https://github.com/ros-infrastructure/rosdoc2</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-perception/image_common">https://github.com/ros-perception/image_common</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-perception/laser_geometry">https://github.com/ros-perception/laser_geometry</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-perception/point_cloud_transport">https://github.com/ros-perception/point_cloud_transport</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-perception/pointcloud_to_laserscan">https://github.com/ros-perception/pointcloud_to_laserscan</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-planning/navigation_msgs">https://github.com/ros-planning/navigation_msgs</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-tooling/keyboard_handler">https://github.com/ros-tooling/keyboard_handler</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-tooling/libstatistics_collector">https://github.com/ros-tooling/libstatistics_collector</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/interactive_markers">https://github.com/ros-visualization/interactive_markers</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/python_qt_binding">https://github.com/ros-visualization/python_qt_binding</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/qt_gui_core">https://github.com/ros-visualization/qt_gui_core</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt">https://github.com/ros-visualization/rqt</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_action">https://github.com/ros-visualization/rqt_action</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_bag">https://github.com/ros-visualization/rqt_bag</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_console">https://github.com/ros-visualization/rqt_console</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_graph">https://github.com/ros-visualization/rqt_graph</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_msg">https://github.com/ros-visualization/rqt_msg</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_plot">https://github.com/ros-visualization/rqt_plot</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_publisher">https://github.com/ros-visualization/rqt_publisher</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_py_console">https://github.com/ros-visualization/rqt_py_console</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_reconfigure">https://github.com/ros-visualization/rqt_reconfigure</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_service_caller">https://github.com/ros-visualization/rqt_service_caller</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_shell">https://github.com/ros-visualization/rqt_shell</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_srv">https://github.com/ros-visualization/rqt_srv</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/rqt_topic">https://github.com/ros-visualization/rqt_topic</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-visualization/tango_icons_vendor">https://github.com/ros-visualization/tango_icons_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-visualization/visualization_tutorials">https://github.com/ros-visualization/visualization_tutorials</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/angles">https://github.com/ros/angles</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/class_loader">https://github.com/ros/class_loader</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/console_bridge">https://github.com/ros/console_bridge</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/eigen_stl_containers">https://github.com/ros/eigen_stl_containers</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/geometry_tutorials">https://github.com/ros/geometry_tutorials</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/kdl_parser">https://github.com/ros/kdl_parser</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/pluginlib">https://github.com/ros/pluginlib</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/resource_retriever">https://github.com/ros/resource_retriever</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/robot_state_publisher">https://github.com/ros/robot_state_publisher</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/ros_environment">https://github.com/ros/ros_environment</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/ros_tutorials">https://github.com/ros/ros_tutorials</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/rosdistro">https://github.com/ros/rosdistro</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/urdf_parser_py">https://github.com/ros/urdf_parser_py</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros/urdfdom">https://github.com/ros/urdfdom</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros/urdfdom_headers">https://github.com/ros/urdfdom_headers</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/ament_cmake_ros">https://github.com/ros2/ament_cmake_ros</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/common_interfaces">https://github.com/ros2/common_interfaces</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/console_bridge_vendor">https://github.com/ros2/console_bridge_vendor</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/demos">https://github.com/ros2/demos</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/design">https://github.com/ros2/design</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/eigen3_cmake_module">https://github.com/ros2/eigen3_cmake_module</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/example_interfaces">https://github.com/ros2/example_interfaces</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/examples">https://github.com/ros2/examples</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/geometry2">https://github.com/ros2/geometry2</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/launch">https://github.com/ros2/launch</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/launch_ros">https://github.com/ros2/launch_ros</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/libyaml_vendor">https://github.com/ros2/libyaml_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/message_filters">https://github.com/ros2/message_filters</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/mimick_vendor">https://github.com/ros2/mimick_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/orocos_kdl_vendor">https://github.com/ros2/orocos_kdl_vendor</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/performance_test_fixture">https://github.com/ros2/performance_test_fixture</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/pmc_scripts">https://github.com/ros2/pmc_scripts</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/pybind11_vendor">https://github.com/ros2/pybind11_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rcl">https://github.com/ros2/rcl</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rcl_interfaces">https://github.com/ros2/rcl_interfaces</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rcl_logging">https://github.com/ros2/rcl_logging</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rclcpp">https://github.com/ros2/rclcpp</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rclpy">https://github.com/ros2/rclpy</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rcpputils">https://github.com/ros2/rcpputils</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rcutils">https://github.com/ros2/rcutils</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/realtime_support">https://github.com/ros2/realtime_support</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rmw">https://github.com/ros2/rmw</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rmw_connextdds">https://github.com/ros2/rmw_connextdds</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rmw_cyclonedds">https://github.com/ros2/rmw_cyclonedds</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rmw_dds_common">https://github.com/ros2/rmw_dds_common</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rmw_fastrtps">https://github.com/ros2/rmw_fastrtps</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rmw_implementation">https://github.com/ros2/rmw_implementation</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rmw_zenoh">https://github.com/ros2/rmw_zenoh</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/ros_testing">https://github.com/ros2/ros_testing</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/ros2">https://github.com/ros2/ros2</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/ros2_documentation">https://github.com/ros2/ros2_documentation</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/ros2_tracing">https://github.com/ros2/ros2_tracing</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/ros2cli">https://github.com/ros2/ros2cli</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/ros2cli_common_extensions">https://github.com/ros2/ros2cli_common_extensions</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rosbag2">https://github.com/ros2/rosbag2</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rosidl">https://github.com/ros2/rosidl</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_core">https://github.com/ros2/rosidl_core</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_dds">https://github.com/ros2/rosidl_dds</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_defaults">https://github.com/ros2/rosidl_defaults</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_dynamic_typesupport">https://github.com/ros2/rosidl_dynamic_typesupport</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps">https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_python">https://github.com/ros2/rosidl_python</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_runtime_py">https://github.com/ros2/rosidl_runtime_py</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_typesupport">https://github.com/ros2/rosidl_typesupport</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rosidl_typesupport_fastrtps">https://github.com/ros2/rosidl_typesupport_fastrtps</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/rpyutils">https://github.com/ros2/rpyutils</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/rviz">https://github.com/ros2/rviz</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/spdlog_vendor">https://github.com/ros2/spdlog_vendor</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/sros2">https://github.com/ros2/sros2</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/system_tests">https://github.com/ros2/system_tests</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/test_interface_files">https://github.com/ros2/test_interface_files</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/tinyxml_vendor">https://github.com/ros2/tinyxml_vendor</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/tinyxml2_vendor">https://github.com/ros2/tinyxml2_vendor</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/tlsf">https://github.com/ros2/tlsf</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/unique_identifier_msgs">https://github.com/ros2/unique_identifier_msgs</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros2/urdf">https://github.com/ros2/urdf</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros2/yaml_cpp_vendor">https://github.com/ros2/yaml_cpp_vendor</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-groups-wgs">
+<span id="working-groups"></span><h3>Working Groups (WGs)<a class="headerlink" href="#working-groups-wgs" title="Link to this heading"></a></h3>
+<p>The ROS PMC establishes official Working Groups to make progress on specific topics, as described in Article 9 of the <a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures/blob/main/ros_project_charter.md">Charter for the ROS Project</a>.
+Each official Working Group has a charter, ratified by the ROS PMC, that defines its purpose, tasks, expected outputs, meeting frequency, and completion date.
+The ratified charters are published in the <a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures">OSRA Policies and Procedures repository</a>.</p>
+<p>Working Group meetings are held in the open, and anyone is welcome to participate.
+Meetings are announced on <a class="reference external" href="https://discourse.openrobotics.org/">Open Robotics Discourse</a> and listed on the <a class="reference external" href="https://calendar.google.com/calendar/u/0/embed?src=agf3kajirket8khktupm9go748&#64;group.calendar.google.com&amp;ctz=Etc%2FUTC">official OSRA Google calendar</a>.
+To receive meeting invites automatically, join the Google Group associated with the Working Group.
+The Chair of each Working Group reports on its activities at the ROS PMC meetings.</p>
+<p>The following Working Groups are currently chartered by the ROS PMC:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Working Group</p></th>
+<th class="head"><p>Chair</p></th>
+<th class="head"><p>Charter</p></th>
+<th class="head"><p>Resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Accelerated Memory Transport</p></td>
+<td><p><a class="reference external" href="https://github.com/ahcorde">Alejandro Hernández Cordero</a></p></td>
+<td><p><a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures/blob/main/ros_project_working_group_charter_accelerated_memory_transport.md">Charter</a> (expires 2027-10-07)</p></td>
+<td><ul class="simple">
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1merWB_caagNoTsgCvCjx14uxUebHqk1nLhigJR8PVpk/edit">Meeting agendas and minutes</a></p></li>
+<li><p><a class="reference external" href="https://discourse.openrobotics.org/t/accelerated-memory-transport-working-group-announcement/52357">Kickoff announcement on Discourse</a></p></li>
+<li><p>Zulip channel: <a class="reference external" href="https://openrobotics.zulipchat.com/#narrow/channel/561011-Accelerated-Memory-Transport-Working-Group">#Accelerated Memory Transport Working Group</a></p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Client Libraries</p></td>
+<td><p><a class="reference external" href="https://github.com/alsora">Alberto Soragna</a></p></td>
+<td><p><a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures/blob/main/ros_project_working_group_charter_client_libraries.md">Charter</a> (expires 2027-09-04)</p></td>
+<td><ul class="simple">
+<li><p>Meeting invite group: <a class="reference external" href="https://groups.google.com/g/ros-2-client-library-wg">ros-2-client-library-wg</a></p></li>
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1-tU2AKoHKLCVHPBz0QchYownmZZvYjHmVUQXT2WBMOw/edit">Meeting agendas and minutes</a></p></li>
+<li><p>Discourse tag: <a class="reference external" href="https://discourse.openrobotics.org/tag/wg-client-libraries">wg-client-libraries</a></p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>ROSGraph</p></td>
+<td><p><a class="reference external" href="https://github.com/emersonknapp">Emerson Knapp</a></p></td>
+<td><p><a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures/blob/main/ros_project_working_group_charter_rosgraph.md">Charter</a> (expires 2026-11-03)</p></td>
+<td><ul class="simple">
+<li><p>Meeting invite group: <a class="reference external" href="https://groups.google.com/g/rosgraph-wg">rosgraph-wg</a></p></li>
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1xFqQECOKVCR3sZIUHGCPUi2huXw6nvgMxu6G3qBuQDU/edit">Meeting agendas and minutes</a></p></li>
+<li><p><a class="reference external" href="https://discourse.openrobotics.org/t/rosgraph-working-group-kickoff/50846">Kickoff announcement on Discourse</a></p></li>
+<li><p><a class="reference external" href="https://github.com/orgs/ros-tooling/projects/2">Project board</a></p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>If you would like to join an existing Working Group, join its meeting invite group or contact its Chair directly.
+If you would like to propose a new Working Group, draft a charter using the <a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures/blob/main/templates/PROJECT_project_working_group_charter_WORKING_GROUP_NAME.md">Working Group charter template</a>, open a pull request against the OSRA Policies and Procedures repository, and ask one of the <a class="reference internal" href="#ros-pmc-constituents"><span class="std std-ref">ROS PMC constituents</span></a> to bring it to a ROS PMC meeting for ratification.
+Note that the Chair of an official Working Group must be a ROS PMC Member.</p>
+<p>Community groups that are organized by and for the ROS community, but are not chartered by the ROS PMC, are not listed here.
+Their meetings can be found on the <a class="reference external" href="https://discourse.openrobotics.org/tag/working-group">Discourse working-group tag</a> and on the unofficial ROS community calendar below.</p>
+</section>
+</section>
+<section id="upcoming-ros-events">
+<h2>Upcoming ROS Events<a class="headerlink" href="#upcoming-ros-events" title="Link to this heading"></a></h2>
+<p>Upcoming official Open Source Robotics Foundation events can be found in this <a class="reference external" href="https://calendar.google.com/calendar/embed?src=agf3kajirket8khktupm9go748%40group.calendar.google.com&amp;ctz=America%2FLos_Angeles">Google Calendar</a>.
+It can be accessed via <a class="reference external" href="https://calendar.google.com/calendar/ical/agf3kajirket8khktupm9go748%40group.calendar.google.com/public/basic.ics">iCal</a>.</p>
+<!--
+The below code comes from https://www.mpking.com/2021/04/making-google-calendar-embeddable.html.
+The basic idea is that if we are on a desktop device (defined as anything that has more than 767 pixels),
+then we show the monthly version of the calendar. If we are on a device with 767 or less, show the agenda
+version, which is much narrower.
+-->
+<style>
+  .responsiveCal {
+    position: relative; padding-bottom: 75%; height: 0; overflow: hidden;
+  }
+
+  .responsiveCal iframe {
+    position: absolute; top:0; left: 0; width: 100%; height: 100%;
+  }
+
+  @media all and (min-width: 768px) {
+    .deskContent {display:block;}
+    .phoneContent {display:none;}
+  }
+
+  @media all and (max-width: 767px) {
+    .deskContent {display:none;}
+    .phoneContent {display:block;}
+  }
+</style>
+<div class="responsiveCal">
+  <div class="deskContent">
+    <p><em>[Video, internet needed: <a href="https://calendar.google.com/calendar/embed">https://calendar.google.com/calendar/embed</a>]</em></p>
+  </div>
+  <div class="phoneContent"><p><em>[Video, internet needed: <a href="https://calendar.google.com/calendar/embed">https://calendar.google.com/calendar/embed</a>]</em></p>
+  </div>
+</div>
+<br><p>Upcoming unofficial ROS community events can be found in this <a class="reference external" href="https://calendar.google.com/calendar/embed?src=c_3fc5c4d6ece9d80d49f136c1dcd54d7f44e1acefdbe87228c92ff268e85e2ea0&#64;group.calendar.google.com">Google Calendar</a>.
+It can be accessed via <a class="reference external" href="https://calendar.google.com/calendar/ical/c_3fc5c4d6ece9d80d49f136c1dcd54d7f44e1acefdbe87228c92ff268e85e2ea0&#64;group.calendar.google.com/public/basic.ics">iCal</a>.
+If you have an individual event or series of events that you’d like to post, please <a class="reference external" href="https://bit.ly/OSRFCalendarForm">submit it using this form</a>.</p>
+<div class="responsiveCal">
+  <div class="deskContent">
+    <p><em>[Video, internet needed: <a href="https://calendar.google.com/calendar/embed">https://calendar.google.com/calendar/embed</a>]</em></p>
+  </div>
+  <div class="phoneContent"><p><em>[Video, internet needed: <a href="https://calendar.google.com/calendar/embed">https://calendar.google.com/calendar/embed</a>]</em></p>
+  </div>
+</div>
+<br></section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ROSCon-Content.html" class="btn btn-neutral float-left" title="ROSCon Talks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Platform-EOL-Policy.html" class="btn btn-neutral float-right" title="Platform EOL Policy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding nodes &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Understanding topics" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html" />
+    <link rel="prev" title="Using turtlesim, ros2, and rqt" href="../Introducing-Turtlesim/Introducing-Turtlesim.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Configuring-ROS2-Environment.html">Configuring environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html">Using <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rqt</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Understanding nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Services/Understanding-ROS2-Services.html">Understanding services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Understanding parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Actions/Understanding-ROS2-Actions.html">Understanding actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Rqt-Console/Using-Rqt-Console.html">Using <code class="docutils literal notranslate"><span class="pre">rqt_console</span></code> to view logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launching-Multiple-Nodes/Launching-Multiple-Nodes.html">Launching nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">Recording and playing back data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+      <li class="breadcrumb-item active">Understanding nodes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="understanding-nodes">
+<span id="ros2nodes"></span><h1>Understanding nodes<a class="headerlink" href="#understanding-nodes" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn about the function of nodes in ROS 2, and the tools to interact with them.</p>
+<p><strong>Tutorial level:</strong> Beginner</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-ros-2-graph" id="id2">1 The ROS 2 graph</a></p></li>
+<li><p><a class="reference internal" href="#nodes-in-ros-2" id="id3">2 Nodes in ROS 2</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#prerequisites" id="id4">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id5">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#ros2-run" id="id6">1 ros2 run</a></p></li>
+<li><p><a class="reference internal" href="#ros2-node-list" id="id7">2 ros2 node list</a></p></li>
+<li><p><a class="reference internal" href="#ros2-node-info" id="id8">3 ros2 node info</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id9">Summary</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id10">Next steps</a></p></li>
+<li><p><a class="reference internal" href="#related-content" id="id11">Related content</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<section id="the-ros-2-graph">
+<h3>1 The ROS 2 graph<a class="headerlink" href="#the-ros-2-graph" title="Link to this heading"></a></h3>
+<p>Over the next few tutorials, you will learn about a series of core ROS 2 concepts that make up what is referred to as the “ROS (2) graph”.</p>
+<p>The ROS graph is a network of ROS 2 elements processing data together at the same time.
+It encompasses all executables and the connections between them if you were to map them all out and visualize them.</p>
+</section>
+<section id="nodes-in-ros-2">
+<h3>2 Nodes in ROS 2<a class="headerlink" href="#nodes-in-ros-2" title="Link to this heading"></a></h3>
+<p>Each node in ROS should be responsible for a single, modular purpose, e.g. controlling the wheel motors or publishing the sensor data from a laser range-finder.
+Each node can send and receive data from other nodes via topics, services, actions, or parameters.</p>
+<img alt="../../../_images/Nodes-TopicandService.gif.jpg" src="../../../_images/Nodes-TopicandService.gif.jpg" />
+<p>A full robotic system is comprised of many nodes working in concert.
+In ROS 2, a single executable (C++ program, Python program, etc.) can contain one or more nodes.</p>
+</section>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">previous tutorial</span></a> shows you how to install the <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> package used here.</p>
+<p>As always, don’t forget to source ROS 2 in <a class="reference internal" href="../Configuring-ROS2-Environment.html"><span class="doc">every new terminal you open</span></a>.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="ros2-run">
+<h3>1 ros2 run<a class="headerlink" href="#ros2-run" title="Link to this heading"></a></h3>
+<p>The command <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span></code> launches an executable from a package.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>&lt;package_name&gt;<span class="w"> </span>&lt;executable_name&gt;
+</pre></div>
+</div>
+<p>To run turtlesim, open a new terminal, and enter the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<p>The turtlesim window will open, as you saw in the <a class="reference internal" href="../Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">previous tutorial</span></a>.</p>
+<p>Here, the package name is <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> and the executable name is <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code>.</p>
+<p>We still don’t know the node name, however.
+You can find node names by using <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code></p>
+</section>
+<section id="ros2-node-list">
+<h3>2 ros2 node list<a class="headerlink" href="#ros2-node-list" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code> will show you the names of all running nodes.
+This is especially useful when you want to interact with a node, or when you have a system running many nodes and need to keep track of them.</p>
+<p>Open a new terminal while turtlesim is still running in the other one, and enter the following command.
+The terminal will return the node name:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>list
+<span class="go">/turtlesim</span>
+</pre></div>
+</div>
+<p>Open another new terminal and start the teleop node with the command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key
+</pre></div>
+</div>
+<p>Here, we are referring to the <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> package again, but this time we target the executable named <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code>.</p>
+<p>Return to the terminal where you ran <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code> and run it again.
+You will now see the names of two active nodes:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>list
+<span class="go">/turtlesim</span>
+<span class="go">/teleop_turtle</span>
+</pre></div>
+</div>
+<section id="remapping">
+<h4>2.1 Remapping<a class="headerlink" href="#remapping" title="Link to this heading"></a></h4>
+<p><a class="reference external" href="https://design.ros2.org/articles/ros_command_line_arguments.html#name-remapping-rules">Remapping</a> allows you to reassign default node properties, like node name, topic names, service names, etc., to custom values.
+In the last tutorial, you used remapping on <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> to change the cmd_vel topic and target <strong>turtle2</strong>.</p>
+<p>Now, let’s reassign the name of our <code class="docutils literal notranslate"><span class="pre">/turtlesim</span></code> node.
+In a new terminal, run the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node<span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>__node:<span class="o">=</span>my_turtle
+</pre></div>
+</div>
+<p>Since you’re calling <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span></code> on turtlesim again, another turtlesim window will open.
+However, now if you return to the terminal where you ran <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code>, and run it again, you will see three node names:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">/my_turtle</span>
+<span class="go">/turtlesim</span>
+<span class="go">/teleop_turtle</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ros2-node-info">
+<h3>3 ros2 node info<a class="headerlink" href="#ros2-node-info" title="Link to this heading"></a></h3>
+<p>Now that you know the names of your nodes, you can access more information about them with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>info<span class="w"> </span>&lt;node_name&gt;
+</pre></div>
+</div>
+<p>To examine your latest node, <code class="docutils literal notranslate"><span class="pre">my_turtle</span></code>, run the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>info<span class="w"> </span>/my_turtle
+<span class="go">/my_turtle</span>
+<span class="go">  Subscribers:</span>
+<span class="go">    /parameter_events: rcl_interfaces/msg/ParameterEvent</span>
+<span class="go">    /turtle1/cmd_vel: geometry_msgs/msg/Twist</span>
+<span class="go">  Publishers:</span>
+<span class="go">    /parameter_events: rcl_interfaces/msg/ParameterEvent</span>
+<span class="go">    /rosout: rcl_interfaces/msg/Log</span>
+<span class="go">    /turtle1/color_sensor: turtlesim/msg/Color</span>
+<span class="go">    /turtle1/pose: turtlesim/msg/Pose</span>
+<span class="go">  Service Servers:</span>
+<span class="go">    /clear: std_srvs/srv/Empty</span>
+<span class="go">    /kill: turtlesim/srv/Kill</span>
+<span class="go">    /my_turtle/describe_parameters: rcl_interfaces/srv/DescribeParameters</span>
+<span class="go">    /my_turtle/get_parameter_types: rcl_interfaces/srv/GetParameterTypes</span>
+<span class="go">    /my_turtle/get_parameters: rcl_interfaces/srv/GetParameters</span>
+<span class="go">    /my_turtle/list_parameters: rcl_interfaces/srv/ListParameters</span>
+<span class="go">    /my_turtle/set_parameters: rcl_interfaces/srv/SetParameters</span>
+<span class="go">    /my_turtle/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically</span>
+<span class="go">    /reset: std_srvs/srv/Empty</span>
+<span class="go">    /spawn: turtlesim/srv/Spawn</span>
+<span class="go">    /turtle1/set_pen: turtlesim/srv/SetPen</span>
+<span class="go">    /turtle1/teleport_absolute: turtlesim/srv/TeleportAbsolute</span>
+<span class="go">    /turtle1/teleport_relative: turtlesim/srv/TeleportRelative</span>
+<span class="go">  Service Clients:</span>
+
+<span class="go">  Action Servers:</span>
+<span class="go">    /turtle1/rotate_absolute: turtlesim/action/RotateAbsolute</span>
+<span class="go">  Action Clients:</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">info</span></code> returns a list of subscribers, publishers, services, and actions.
+i.e. the ROS graph connections that interact with that node.</p>
+<p>Now try running the same command on the <code class="docutils literal notranslate"><span class="pre">/teleop_turtle</span></code> node, and see how its connections differ from <code class="docutils literal notranslate"><span class="pre">my_turtle</span></code>.</p>
+<p>You will learn more about the ROS graph connection concepts including the message types in the upcoming tutorials.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>A node is a fundamental ROS 2 element that serves a single, modular purpose in a robotics system.</p>
+<p>In this tutorial, you utilized nodes created in the <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> package by running the executables <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> and <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code>.</p>
+<p>You learned how to use <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code> to discover active node names and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">info</span></code> to introspect a single node.
+These tools are vital to understanding the flow of data in a complex, real-world robot system.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>Now that you understand nodes in ROS 2, you can move on to the <a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html"><span class="doc">topics tutorial</span></a>.
+Topics are one of the communication types that connects nodes.</p>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="../../../Concepts.html"><span class="doc">Concepts</span></a> page adds some more detail to the concept of nodes.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Introducing-Turtlesim/Introducing-Turtlesim.html" class="btn btn-neutral float-left" title="Using turtlesim, ros2, and rqt" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html" class="btn btn-neutral float-right" title="Understanding topics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feature Ideas &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/The-ROS2-Project/Feature-Ideas.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Roadmap" href="Roadmap.html" />
+    <link rel="prev" title="Features Status" href="Features.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Features.html">Features Status</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Feature Ideas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Roadmap.html">Roadmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROSCon-Content.html">ROSCon Talks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Governance.html">Project Governance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Platform-EOL-Policy.html">Platform EOL Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Platform-Support-Tiers.html">Platform Support Tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Release-Schedule.html">Release Schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Marketing.html">Marketing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Adopters.html">ROS 2 Adopters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+      <li class="breadcrumb-item active">Feature Ideas</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="feature-ideas">
+<span id="featureideas"></span><h1>Feature Ideas<a class="headerlink" href="#feature-ideas" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#design-concept" id="id1">Design / Concept</a></p></li>
+<li><p><a class="reference internal" href="#infrastructure-and-tools" id="id2">Infrastructure and tools</a></p></li>
+<li><p><a class="reference internal" href="#new-features" id="id3">New features</a></p></li>
+<li><p><a class="reference internal" href="#reducing-technical-debt" id="id4">Reducing Technical Debt</a></p></li>
+</ul>
+</nav>
+<p>The following are feature ideas in no specific order.
+This list contains features that we think are important and can make for good contributions to ROS 2.
+<a class="reference internal" href="../Contact.html"><span class="doc">Please get in touch with us</span></a> before digging into a new feature.
+We can offer guidance, and connect you with other developers.</p>
+<section id="design-concept">
+<h2>Design / Concept<a class="headerlink" href="#design-concept" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>IDL format</p>
+<ul>
+<li><p>Leverage new features like grouping constants into enums</p></li>
+<li><p>Extend usage to <code class="docutils literal notranslate"><span class="pre">.idl</span></code> files with just constants and/or declare parameters with ranges</p></li>
+<li><p>Revisit constraints of IDL interface naming, see <a class="reference external" href="https://github.com/ros2/design/pull/220">ros2/design#220</a></p></li>
+</ul>
+</li>
+<li><p>Create migration plan for ROS 1 -&gt; ROS 2 transition</p></li>
+<li><p>Uniqueness of node names, see <a class="reference external" href="https://github.com/ros2/design/issues/187">ros2/design#187</a></p></li>
+<li><p>Specific “API” of a node in terms of topics / services / etc. in a descriptive format, see <a class="reference external" href="https://github.com/ros2/design/pull/266">ros2/design#266</a></p></li>
+</ul>
+</section>
+<section id="infrastructure-and-tools">
+<h2>Infrastructure and tools<a class="headerlink" href="#infrastructure-and-tools" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Building</p>
+<ul>
+<li><p>Consolidate <a class="reference external" href="https://build.ros2.org">https://build.ros2.org</a> and <a class="reference external" href="https://ci.ros2.org">https://ci.ros2.org</a></p></li>
+<li><p>Provision macOS</p></li>
+<li><p>Windows and macOS packages</p></li>
+<li><p>Support profiles in <code class="docutils literal notranslate"><span class="pre">colcon</span></code></p></li>
+</ul>
+</li>
+<li><p>Documentation</p>
+<ul>
+<li><p>Deprecate <a class="reference external" href="https://design.ros2.org">https://design.ros2.org</a>.
+Content should move to either an REP, to <a class="reference external" href="https://github.com/ros2/ros2_documentation">https://github.com/ros2/ros2_documentation</a>, or be removed.</p></li>
+<li><p>Fix per-package documentation builder to be able to document build artifacts, i.e. messages, services, actions, etc.</p></li>
+<li><p>Make <a class="reference external" href="https://docs.ros.org/en/ros2_documentation">https://docs.ros.org/en/ros2_documentation</a> automatically rebuild on changes to <a class="reference external" href="https://github.com/ros2/ros2_documentation">https://github.com/ros2/ros2_documentation</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ament</span></code> documentation</p></li>
+<li><p>Add documentation examples of using ROS 2 with Jupyter notebooks.</p></li>
+<li><p>Add documentation for implementing a new RMW.</p></li>
+<li><p>Provide three different kinds of content:</p>
+<ul>
+<li><p>“demos” to show features and cover them with tests</p></li>
+<li><p>“examples” to show a simple/minimalistic usage which might have multiple ways to do something</p></li>
+<li><p>“tutorials” which contain more comments and anchors for the wiki (teaching one recommended way)</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading"></a></h2>
+<p>The trailing stars indicate the rough effort: 1 star for small, 2 stars for medium, 3 stars for large.</p>
+<ul class="simple">
+<li><p>Logging improvements [* / **]</p>
+<ul>
+<li><p>Configuration specified in a file</p></li>
+<li><p>Per-logger configuration (enabling e.g. <code class="docutils literal notranslate"><span class="pre">rqt_logger_level</span></code>)</p></li>
+</ul>
+</li>
+<li><p>Time related</p>
+<ul>
+<li><p>Support rate and sleep based on clock</p></li>
+</ul>
+</li>
+<li><p>Additional Graph API features [** / ***]</p>
+<ul>
+<li><p>Introspect QoS setting for all (especially remote) topics</p></li>
+<li><p>a la ROS 1 Master API: <a class="reference external" href="https://wiki.ros.org/ROS/Master_API">https://wiki.ros.org/ROS/Master_API</a></p></li>
+<li><p>Event-based notification</p></li>
+<li><p>Requires knowledge of the rmw interface which needs to be extended</p></li>
+</ul>
+</li>
+<li><p>Executor</p>
+<ul>
+<li><p>Performance improvements (mostly around the waitset)</p></li>
+<li><p>Deterministic ordering (fair scheduling)</p></li>
+<li><p>Decouple waitables</p></li>
+</ul>
+</li>
+<li><p>Message generation</p>
+<ul>
+<li><p>Catch-up message generation for languages not supported out-of-the-box</p></li>
+<li><p>Mangle field names in message to avoid language specific keywords</p></li>
+<li><p>Improve generator performance by running them in the same Python interpreter</p></li>
+</ul>
+</li>
+<li><p>Launch</p>
+<ul>
+<li><p>Support for launching multi-node executables (i.e. manual composition)</p></li>
+<li><p>Extend launch XML/YAML support: events and event handlers, tag namespaces and aliasing</p></li>
+</ul>
+</li>
+<li><p>Rosbag</p>
+<ul>
+<li><p>Support recording services (and actions)</p></li>
+</ul>
+</li>
+<li><p>ros1_bridge</p>
+<ul>
+<li><p>Support bridging actions</p></li>
+</ul>
+</li>
+<li><p>RMW configuration</p>
+<ul>
+<li><p>Unified standard way of configuring the middleware</p></li>
+</ul>
+</li>
+<li><p>Remapping [** / ***]</p>
+<ul>
+<li><p>Dynamic remapping and aliasing through a Service interface</p></li>
+</ul>
+</li>
+<li><p>Type masquerading [***]</p>
+<ul>
+<li><p>a la ROS 1’s message traits: <a class="reference external" href="https://wiki.ros.org/roscpp/Overview/MessagesSerializationAndAdaptingTypes">https://wiki.ros.org/roscpp/Overview/MessagesSerializationAndAdaptingTypes</a></p></li>
+<li><p>Requires knowledge of the typesupport system</p></li>
+</ul>
+</li>
+<li><p>Expand on real-time safety [***]</p>
+<ul>
+<li><p>For services, clients, and parameters</p></li>
+<li><p>Expose more quality of service parameters related to real-time performance</p></li>
+<li><p>Real-time-safe intra-process messaging</p></li>
+</ul>
+</li>
+<li><p>Multi-robot supporting features and demos [***]</p>
+<ul>
+<li><p>Undesired that all nodes across all robots share the same domain (and discover each other)</p></li>
+<li><p>Design how to “partition” the system</p></li>
+</ul>
+</li>
+<li><p>Support more DDS / RTPS implementations:</p>
+<ul>
+<li><p>RTI Connext DDS Micro (implemented, not enabled by default or officially supported).</p></li>
+</ul>
+</li>
+<li><p>Security improvements:</p>
+<ul>
+<li><p>More granularity in security configuration (allow authentication only, authentication and encryption, etc.) [*]</p></li>
+<li><p>Integrate DDS-Security logging plugin (unified way to aggregate security events and report them to the users through a ROS interface) [**]</p></li>
+<li><p>Key storage security (right now, keys are just stored in the filesystem) [**]</p></li>
+<li><p>More user friendly interface (make it easier to specify security config).
+Maybe a Qt GUI?
+This GUI could also assist in distributing keys somehow [***]</p></li>
+<li><p>A way to say “please secure this running system” with some UI that would auto-generate keys and policies for everything that is currently running [***]</p></li>
+<li><p>If there are hardware-specific features for securing keys or accelerating encryption/signing messages, that could be interesting to add to DDS/RTPS implementations that don’t use it already [***]</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="reducing-technical-debt">
+<h2>Reducing Technical Debt<a class="headerlink" href="#reducing-technical-debt" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Fix flaky tests on <a class="reference external" href="https://ci.ros2.org/view/nightly">https://ci.ros2.org/view/nightly</a>.</p></li>
+<li><p>Ability to run (all) unit tests with tools e.g. valgrind, clang-tidy, clang static analysis (scan-build), ASAN, TSAN, UBSAN, etc.</p></li>
+<li><p>API review, specifically user-facing APIs in rclcpp and rclpy</p></li>
+<li><p>Refactor the rclcpp API into separate packages focused on a single aspect, rclcpp should afterward still provide the combined user-facing API</p></li>
+<li><p>Revisit message allocators, consider using std::polymorphic_allocator to address problems</p></li>
+<li><p>Synchronize / reconcile <a class="reference external" href="https://design.ros2.org">design docs</a> with the implementation.</p></li>
+<li><p>Address / classify pending tickets</p></li>
+<li><p>Address TODOs in code / docs</p></li>
+<li><p>Remove tinyxml as a dependency</p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Features.html" class="btn btn-neutral float-left" title="Features Status" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Roadmap.html" class="btn btn-neutral float-right" title="Roadmap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

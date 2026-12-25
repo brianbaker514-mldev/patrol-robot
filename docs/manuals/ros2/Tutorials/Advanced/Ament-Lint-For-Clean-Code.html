@@ -1,0 +1,476 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ament Lint CLI Utilities &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Ament-Lint-For-Clean-Code.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Unlocking the potential of Fast DDS middleware [community-contributed]" href="FastDDS-Configuration.html" />
+    <link rel="prev" title="Implementing a custom memory allocator" href="Allocator-Template-Tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Simulators/Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Advanced.html">Advanced</a></li>
+      <li class="breadcrumb-item active">Ament Lint CLI Utilities</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="ament-lint-cli-utilities">
+<h1>Ament Lint CLI Utilities<a class="headerlink" href="#ament-lint-cli-utilities" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to use <code class="docutils literal notranslate"><span class="pre">ament_lint</span></code> and related tools to identify and fix code quality issues.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id2">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id3">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#ament-lint-cli-tools" id="id4">Ament Lint CLI Tools</a></p>
+<ul>
+<li><p><a class="reference internal" href="#ament-copyright" id="id5">1 <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code></a></p></li>
+<li><p><a class="reference internal" href="#ament-cppcheck" id="id6">2 <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code></a></p></li>
+<li><p><a class="reference internal" href="#ament-cpplint" id="id7">3 <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code></a></p></li>
+<li><p><a class="reference internal" href="#ament-flake8" id="id8">4 <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code></a></p></li>
+<li><p><a class="reference internal" href="#ament-uncrustify" id="id9">5 <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code></a></p></li>
+<li><p><a class="reference internal" href="#other-ament-tools-of-note" id="id10">6 Other Ament Tools Of Note</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ament</span></code> family of CLI tools are Python tools used for software development with ROS 2.
+Ament tools can be used from any build system, but a subset of these tools, the <code class="docutils literal notranslate"><span class="pre">ament_cmake</span></code> tools, are designed specifically to CMake-based development easier.
+Ament ships with a collection of CLI programs that can help users write code that meet the ROS 2 coding standards.
+Using these tools can greatly increase development velocity and help users write ROS applications and core code that meet <a class="reference internal" href="../../The-ROS2-Project/Contributing/Code-Style-Language-Versions.html"><span class="doc">the ROS project's coding standards</span></a>.
+We recommend that ROS developers familiarize themselves with these tools and use them before submitting their pull requests.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>You should have the <code class="docutils literal notranslate"><span class="pre">ament</span></code> packages installed as part of your regular ROS 2 setup.</p>
+<p>If you need to install ROS 2, see the <a class="reference internal" href="../../Installation.html"><span class="doc">Installation instructions</span></a>.</p>
+</section>
+<section id="ament-lint-cli-tools">
+<h2>Ament Lint CLI Tools<a class="headerlink" href="#ament-lint-cli-tools" title="Link to this heading"></a></h2>
+<p>All ament linting tools use a similar CLI pattern.
+They take in a directory, a list of directories, file, or list of files, analyze the input files, and generate a report.
+All ament linting tools have the following built-in options.
+<strong>The most up to date and accurate documentation for a given ament tool can be found by using the tools built in</strong> <code class="docutils literal notranslate"><span class="pre">--help</span></code> <strong>functionality.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-h,</span> <span class="pre">--help</span></code> - shows a help message and exit.
+The built-in help messages usually have the most accurate and up-to-date documentation of the tool.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--exclude</span> <span class="pre">[filename</span> <span class="pre">...]</span></code> - The filenames to exclude from analysis, including wildcards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--xunit-file</span> <span class="pre">XUNIT_FILE</span></code> - Generate a <a class="reference external" href="https://xunit.net/">xunit</a> compliant XML file.
+These files are most commonly used by IDEs and CI to automate the ingestion of test results.</p></li>
+</ul>
+<section id="ament-copyright">
+<h3>1 <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code><a class="headerlink" href="#ament-copyright" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> CLI can be used to check and update the copyright declaration in ROS source code.
+This tool can also be used to check for the presence of an appropriate software license, copyright year, and copyright holders in your source code.
+The <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> tool works relative to the directory in which it is called, and walks the subdirectories and checks each source file within the directory.
+You can use <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> to check your ROS package, ROS workspace, directory, or a single source file by simply moving to the appropriate root directory and calling the command.
+<code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> can also be used to used to automatically apply a copyright and license to source code files that are missing them.</p>
+<section id="ament-copyright-arguments">
+<h4>1.1 <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> Arguments<a class="headerlink" href="#ament-copyright-arguments" title="Link to this heading"></a></h4>
+<p>By default <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> walks the directory in which it is called, including subdirectories and returns a report that lists all files that are missing a copyright notice.
+The program takes a single optional argument which is a list of directories that should be scanned for the report.
+For example, if you wish to scan just source and header files for copyright notices you can call: <code class="docutils literal notranslate"><span class="pre">ament_copyright</span> <span class="pre">./src</span> <span class="pre">./include</span></code>.</p>
+</section>
+<section id="ament-copyright-options">
+<h4>1.2 <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> Options<a class="headerlink" href="#ament-copyright-options" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> supports the following options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--add-missing</span> <span class="pre">COPYRIGHT_NAME</span> <span class="pre">LICENSE</span></code> - Add missing copyright notice and license information using the passed copyright holder and license.
+<code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> passed to this option is the name of the license to be used.
+A full list of available licenses can be found by calling <code class="docutils literal notranslate"><span class="pre">ament_copyright</span> <span class="pre">--list-licenses</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--add-copyright-year</span></code> - Add the current year to existing copyright notices.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--list-copyright-names</span></code> - List names of known copyright holders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--list-licenses</span></code> - List names of known licenses.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--verbose</span></code> - Show all files instead of only the ones with errors / modifications.</p></li>
+</ul>
+</section>
+<section id="ament-copyright-example">
+<h4>1.3 <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> Example<a class="headerlink" href="#ament-copyright-example" title="Link to this heading"></a></h4>
+<p>To check if your ROS package has an appropriate copyright and license file simply call <code class="docutils literal notranslate"><span class="pre">ament_copyright</span></code> with no arguments.
+Using the <code class="docutils literal notranslate"><span class="pre">--verbose</span></code> option will list all checked files.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ament_copyright<span class="w"> </span>--verbose
+<span class="go">my_package/src/new_file.cpp: could not find copyright notice</span>
+<span class="go">my_package/src/old_file.cpp: copyright=Open Source Robotics Foundation, Inc. (2023), license=apache2</span>
+<span class="go">my_package/include/new_file.h: could not find copyright notice</span>
+<span class="go">my_package/include/old_file.h: copyright=Open Source Robotics Foundation, Inc. (2023), license=apache2</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ament-cppcheck">
+<h3>2 <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code><a class="headerlink" href="#ament-cppcheck" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> command line tool can be used to perform static analysis of C++ source code files.
+<a class="reference external" href="https://en.wikipedia.org/wiki/Static_program_analysis">Static analysis</a> is the process of automatically reviewing source code files for patterns that can often cause issues after compilation.
+Some versions of <a class="reference external" href="https://github.com/danmar/cppcheck">cppcheck</a>, the underlying utility used by <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code>, can be rather slow.
+For this reason <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> may be disabled on some systems.
+To enable it, you simply need to set the <code class="docutils literal notranslate"><span class="pre">AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS</span></code> environment variable.</p>
+<section id="ament-cppcheck-arguments">
+<h4>2.1 <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> Arguments<a class="headerlink" href="#ament-cppcheck-arguments" title="Link to this heading"></a></h4>
+<p>By default <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> walks the directory in which it is called, including subdirectories and returns a report that lists all of the potential issues in a source code file.
+The program takes a single optional argument which is a list of directories that should be scanned for the report.
+For example, if you wish to scan just a recently modified file you can call <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span> <span class="pre">./src/my_cpp_file.cpp</span></code>.</p>
+</section>
+<section id="ament-cppcheck-options">
+<h4>2.2 <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> Options<a class="headerlink" href="#ament-cppcheck-options" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> supports the following options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--libraries</span> <span class="pre">[LIBRARIES</span> <span class="pre">...]</span></code> - Library configurations to load in addition to the standard libraries of C and C++.
+Each library is passed to cppcheck as ‘–library=&lt;library_name&gt;’</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--include_dirs</span> <span class="pre">[INCLUDE_DIRS</span> <span class="pre">...]</span></code> - Include directories for C/C++ files being checked.
+Each directory is passed to cppcheck as ‘-I &lt;include_dir&gt;’ (default: None)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--cppcheck-version</span></code> - Get the cppcheck version, print it, and then exit.</p></li>
+</ul>
+</section>
+<section id="ament-cppcheck-example">
+<h4>2.3 <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> Example<a class="headerlink" href="#ament-cppcheck-example" title="Link to this heading"></a></h4>
+<p>Create the following simple C++ program in a file named <code class="docutils literal notranslate"><span class="pre">example.cpp</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span>
+<span class="w">    </span><span class="n">a</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This simple program accesses a part of memory out of bounds of the allocated array.
+Running <code class="docutils literal notranslate"><span class="pre">ament_cppcheck</span></code> in the directory with the file will yield the following results:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ament_cppcheck
+<span class="go">[example.cpp:4]: (error: arrayIndexOutOfBounds) Array &#39;a[10]&#39; accessed at index 10, which is out of bounds.</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ament-cpplint">
+<h3>3 <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code><a class="headerlink" href="#ament-cpplint" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> can be used to check your C++ code against the <a class="reference external" href="https://google.github.io/styleguide/cppguide.html">Google style conventions</a> using <a class="reference external" href="https://github.com/cpplint/cpplint?tab=readme-ov-file">cpplint</a>.
+<code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> will scan the current directory and subdirectories for all C++ header and source files and apply the CppLint application to the file and return the results.
+At this time <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> is unable to address issues it finds automatically, if you would like to fix the formatting issues automatically please see <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code>.</p>
+<section id="ament-cpplint-arguments">
+<h4>3.1 <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> Arguments<a class="headerlink" href="#ament-cpplint-arguments" title="Link to this heading"></a></h4>
+<p>The program takes a single optional argument which is a list of directories that should be scanned for the report.
+For example, if you wish to scan just source and header files for copyright notices you can call: <code class="docutils literal notranslate"><span class="pre">ament_copyright</span> <span class="pre">./src</span> <span class="pre">./include</span></code>.</p>
+</section>
+<section id="ament-cpplint-options">
+<h4>3.2 <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> Options<a class="headerlink" href="#ament-cpplint-options" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--filters</span> <span class="pre">FILTER,FILTER,...</span></code> - A comma separated list of category filters to apply.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--linelength</span> <span class="pre">N</span></code> - The maximum line length (default: 100).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--root</span> <span class="pre">ROOT</span></code> - The –root option for cpplint.</p></li>
+</ul>
+</section>
+<section id="ament-cpplint-example">
+<h4>3.3 <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> Example<a class="headerlink" href="#ament-cpplint-example" title="Link to this heading"></a></h4>
+<p>Let’s create a simple C++ program named <code class="docutils literal notranslate"><span class="pre">example.cpp</span></code>.
+We will add a few lines of code that violate coding standards:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="cm">/*&lt;trailing whitespace&gt;*/</span>
+<span class="w">  </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">  </span><span class="p">{</span><span class="cm">/*&lt;tab&gt;*/</span><span class="w">      </span><span class="n">c</span><span class="o">=</span><span class="n">a</span><span class="p">;}</span><span class="cm">/*&lt;trailing whitespace&gt;*/</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Applying <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code> to this file will yield the following errors:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">example.cpp:0:  No copyright message found.  You should have a line: &quot;Copyright [year] &lt;Copyright Owner&gt;&quot;  [legal/copyright] [5]</span>
+<span class="go">example.cpp:6:  Line ends in whitespace.  Consider deleting these extra spaces.  [whitespace/end_of_line] [4]</span>
+<span class="go">example.cpp:6:  Tab found; better to use spaces  [whitespace/tab] [1]</span>
+<span class="go">example.cpp:6:  Line ends in whitespace.  Consider deleting these extra spaces.  [whitespace/end_of_line] [4]</span>
+<span class="go">example.cpp:6:  Missing spaces around =  [whitespace/operators] [4]</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ament-flake8">
+<h3>4 <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code><a class="headerlink" href="#ament-flake8" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://pypi.org/project/flake8/">Flake8</a> is a Python tool for linting and style enforcement.
+The <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> command line tool can be used to quickly perform linting of Python source code files using <a class="reference external" href="https://pypi.org/project/flake8/">Flake8</a>.
+This tool will help you locate minor errors and style problems with your ROS Python programs such as trailing whitespace, overly long lines of code, poorly spaced function arguments, and much more!
+Note, however, that <code class="docutils literal notranslate"><span class="pre">flake8</span></code> and <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> cannot automatically reformat code to fix these issues.</p>
+<section id="ament-flake8-arguments">
+<h4>4.1 <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> Arguments<a class="headerlink" href="#ament-flake8-arguments" title="Link to this heading"></a></h4>
+<p>The program takes a single optional argument which is a list of directories that should be scanned for the report.
+For example, if you wish to scan just one package in your workspace you can call <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> directly in the package’s working directory or pass it a path to the directory.</p>
+</section>
+<section id="ament-flake8-options">
+<h4>4.2 <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> Options<a class="headerlink" href="#ament-flake8-options" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">path</span></code> - The config file used.
+The default config file can be found in your installation’s site packages directory.
+We do not recommend changing the default settings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--linelength</span> <span class="pre">N</span></code> - Manually set the maximum line length.</p></li>
+</ul>
+</section>
+<section id="ament-flake8-example">
+<h4>4.3 <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> Example<a class="headerlink" href="#ament-flake8-example" title="Link to this heading"></a></h4>
+<p>Create the following simple Python program in a file named <code class="docutils literal notranslate"><span class="pre">example.py</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">uglyPythonFunction</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span>  <span class="n">c</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A does not match b&quot;</span><span class="p">)</span>
+    <span class="n">thisIsAVariableNameThatIsWayTooLongLongLong</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">extra_long</span> <span class="o">=</span><span class="p">(</span><span class="n">thisIsAVariableNameThatIsWayTooLongLongLong</span><span class="o">*</span><span class="n">thisIsAVariableNameThatIsWayTooLongLongLong</span> <span class="p">)</span>
+    <span class="k">return</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Applying <code class="docutils literal notranslate"><span class="pre">ament_flake8</span></code> to this file will result in the following errors.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">example.py:1:25: E231 missing whitespace after &#39;,&#39;</span>
+<span class="go">def uglyPythonFunction(a,b,  c):</span>
+
+<span class="go">example.py:5:5: F841 local variable &#39;extra_long&#39; is assigned to but never used</span>
+<span class="go">    extra_long =(thisIsAVariableNameThatIsWayTooLongLongLong*thisIsAVariableNameThatIsWayTooLongLongLong )</span>
+<span class="go">    ^</span>
+
+<span class="go">example.py:5:17: E225 missing whitespace around operator</span>
+<span class="go">    extra_long =(thisIsAVariableNameThatIsWayTooLongLongLong*thisIsAVariableNameThatIsWayTooLongLongLong )</span>
+<span class="go">                ^</span>
+
+<span class="go">example.py:5:100: E501 line too long (106 &gt; 99 characters)</span>
+<span class="go">    extra_long =(thisIsAVariableNameThatIsWayTooLongLongLong*thisIsAVariableNameThatIsWayTooLongLongLong )</span>
+<span class="go">                                                                                                   ^</span>
+
+<span class="go">example.py:5:105: E202 whitespace before &#39;)&#39;</span>
+<span class="go">    extra_long =(thisIsAVariableNameThatIsWayTooLongLongLong*thisIsAVariableNameThatIsWayTooLongLongLong )</span>
+<span class="go">                                                                                                        ^</span>
+
+<span class="go">1     E202 whitespace before &#39;)&#39;</span>
+<span class="go">1     E225 missing whitespace around operator</span>
+<span class="go">1     E231 missing whitespace after &#39;,&#39;</span>
+<span class="go">1     E501 line too long (106 &gt; 99 characters)</span>
+<span class="go">1     F841 local variable &#39;extra_long&#39; is assigned to but never used</span>
+
+<span class="go">1 files checked</span>
+<span class="go">5 errors</span>
+
+<span class="go">&#39;E&#39;-type errors: 4</span>
+<span class="go">&#39;F&#39;-type errors: 1</span>
+
+<span class="go">Checked files:</span>
+
+<span class="go">* example.py</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ament-uncrustify">
+<h3>5 <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code><a class="headerlink" href="#ament-uncrustify" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/uncrustify/uncrustify">Uncrustify</a> is a C++ linting tool, similar to <code class="docutils literal notranslate"><span class="pre">ament_cpplint</span></code>, that has the advantage that it can <strong>automatically fix</strong> the issues it finds!
+This tool will help you locate and fix minor errors and style problems with your C++ ROS programs such as trailing whitespace, overly long lines of code, poorly spaced function arguments, and much more!</p>
+<section id="ament-uncrustify-arguments">
+<h4>5.1 <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code> Arguments<a class="headerlink" href="#ament-uncrustify-arguments" title="Link to this heading"></a></h4>
+<p>The program takes a single optional argument which is a list of directories that should be scanned for the report.
+For example, if you wish to scan just one package in your workspace you can call <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code> directly in the package’s working directory or pass it a path to the directory.</p>
+</section>
+<section id="ament-uncrustify-options">
+<h4>5.2 <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code> Options<a class="headerlink" href="#ament-uncrustify-options" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">CFG</span></code> - The config file that Uncrustify should use if you would prefer to use your own settings.
+We recommend you stick to the defaults</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--linelength</span> <span class="pre">N</span></code> - The maximum line length.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--language</span></code> - One of {C,C++,CPP}, passed to uncrustify as <code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;language&gt;</span></code> to force a specific language rather then choosing one based on file extension.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reformat</span></code> - Reformat the files in place, i.e. fix the formatting errors encountered.
+<strong>We recommend you use this option when running</strong> <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code> <strong>as it will save you quite a bit of time!</strong></p></li>
+</ul>
+</section>
+<section id="ament-uncrustify-example">
+<h4>5.3 <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code> Example<a class="headerlink" href="#ament-uncrustify-example" title="Link to this heading"></a></h4>
+<p>Let’s return to the simple C++ program named <code class="docutils literal notranslate"><span class="pre">example.cpp</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="o">&lt;</span><span class="n">trailing</span><span class="w"> </span><span class="n">whitespace</span><span class="o">&gt;</span>
+<span class="w">     </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="o">&lt;</span><span class="n">trailing</span><span class="w"> </span><span class="n">whitespace</span><span class="o">&gt;</span><span class="p">{</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="n">tab</span><span class="o">&gt;</span><span class="w">      </span><span class="n">c</span><span class="o">=</span><span class="n">a</span><span class="p">;}</span><span class="o">&lt;</span><span class="n">trailing</span><span class="w"> </span><span class="n">whitespace</span><span class="o">&gt;</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Applying <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span> <span class="pre">example.cpp</span></code> to this file will yield the following output.</p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- example.cpp</span>
+<span class="gi">+++ example.cpp.uncrustify</span>
+<span class="gu">@@ -1,9 +1,10 @@</span>
+<span class="gd">-  int main()</span>
+<span class="gd">-  {</span>
+<span class="gd">-       int a = 10;</span>
+<span class="gd">-       int b = 10;</span>
+<span class="gd">-       int c = 0;&lt;trailing whitespace&gt;</span>
+<span class="gd">-       if( a == b)&lt;trailing whitespace&gt;{</span>
+<span class="gd">- &lt;tab&gt;       c=a;}&lt;trailing whitespace&gt;</span>
+<span class="gd">-       return 0;</span>
+<span class="gd">-   }</span>
+<span class="gi">+int main()</span>
+<span class="gi">+{</span>
+<span class="gi">+  int a = 10;</span>
+<span class="gi">+  int b = 10;</span>
+<span class="gi">+  int c = 0;</span>
+<span class="gi">+  if (a == b) {</span>
+<span class="gi">+    c = a;</span>
+<span class="gi">+  }</span>
+<span class="gi">+  return 0;</span>
+<span class="gi">+}</span>
+1 files with code style divergence
+</pre></div>
+</div>
+<p>To apply these changes to the file we can run <code class="docutils literal notranslate"><span class="pre">ament_uncrustify</span></code> with the <code class="docutils literal notranslate"><span class="pre">--reformat</span></code> flag.
+<strong>With this option specified uncrustify will apply the necessary changes in place, saving us a lot of time, especially when working with a larger codebase!</strong></p>
+</section>
+</section>
+<section id="other-ament-tools-of-note">
+<h3>6 Other Ament Tools Of Note<a class="headerlink" href="#other-ament-tools-of-note" title="Link to this heading"></a></h3>
+<p>ROS Desktop Full ships with a handful of ament development tools that are worth noting.
+A few of these tools are listed below.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ament_lint_cmake</span></code> - Check CMake files against the style conventions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ament_xmllint</span></code> - Check XML markup, such as XML launch files, using xmllint.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ament_pep257</span></code> - Check Python docstrings against the style conventions in <a class="reference external" href="https://peps.python.org/pep-0257/">PEP 257</a>.</p></li>
+</ul>
+<p>Ament is highly extensible and ROS users are encouraged to build and use ament tools that make them more productive.
+You can search for other community contributed ament lint tools by using the <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">search</span></code> or by <a class="reference external" href="https://index.ros.org/?pkgs=ament&amp;search_packages=true">searching for ament on ROS Index</a>.</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Allocator-Template-Tutorial.html" class="btn btn-neutral float-left" title="Implementing a custom memory allocator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="FastDDS-Configuration.html" class="btn btn-neutral float-right" title="Unlocking the potential of Fast DDS middleware [community-contributed]" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

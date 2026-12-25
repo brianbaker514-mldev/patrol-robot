@@ -1,0 +1,280 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Source Control Best Practices &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/The-ROS2-Project/Contributing/Source-Control-Best-Practices.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Code style and language versions" href="Code-Style-Language-Versions.html" />
+    <link rel="prev" title="ROS 2 developer guide" href="Developer-Guide.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../Contributing.html">Contributing</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Developer-Guide.html">ROS 2 developer guide</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Source Control Best Practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Code-Style-Language-Versions.html">Code style and language versions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Quality-Guide.html">Quality guide: ensuring code quality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Build-Farms.html">ROS Build Farms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Windows-Tips-and-Tricks.html">Windows Tips and Tricks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Contributing-to-code.html">Contributing to code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Contributing-To-ROS-2-Documentation.html">Contributing to ROS 2 Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Features.html">Features Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Feature-Ideas.html">Feature Ideas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Roadmap.html">Roadmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ROSCon-Content.html">ROSCon Talks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Governance.html">Project Governance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Platform-EOL-Policy.html">Platform EOL Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Platform-Support-Tiers.html">Platform Support Tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Release-Schedule.html">Release Schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Marketing.html">Marketing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Adopters.html">ROS 2 Adopters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+          <li class="breadcrumb-item"><a href="../Contributing.html">Contributing</a></li>
+      <li class="breadcrumb-item active">Source Control Best Practices</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="source-control-best-practices">
+<h1>Source Control Best Practices<a class="headerlink" href="#source-control-best-practices" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id1">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#avoid-committing-generated-and-temporary-files" id="id2">Avoid committing generated and temporary files</a></p>
+<ul>
+<li><p><a class="reference internal" href="#sources-of-generated-temporary-and-backup-files" id="id3">Sources of generated, temporary, and backup files</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#gitignore-placement-options" id="id4">Gitignore placement options</a></p>
+<ul>
+<li><p><a class="reference internal" href="#repository-gitignore" id="id5">Repository <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code></a></p></li>
+<li><p><a class="reference internal" href="#global-gitignore" id="id6">Global <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#credential-helpers" id="id7">Credential helpers</a></p></li>
+<li><p><a class="reference internal" href="#developing-on-shared-robots" id="id8">Developing on shared robots</a></p></li>
+<li><p><a class="reference internal" href="#additional-resources" id="id9">Additional resources</a></p></li>
+</ul>
+</nav>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This page highlights source control considerations commonly encountered when contributing to ROS 2 projects.
+It is not intended to replace Git documentation.
+Instead, it focuses on ROS-specific recommendations and references to external resources where appropriate.</p>
+</section>
+<section id="avoid-committing-generated-and-temporary-files">
+<h2>Avoid committing generated and temporary files<a class="headerlink" href="#avoid-committing-generated-and-temporary-files" title="Link to this heading"></a></h2>
+<p>ROS 2 workspaces generate build artifacts that should generally not be committed to source control.</p>
+<section id="sources-of-generated-temporary-and-backup-files">
+<h3>Sources of generated, temporary, and backup files<a class="headerlink" href="#sources-of-generated-temporary-and-backup-files" title="Link to this heading"></a></h3>
+<section id="colcon-workspace-artifacts">
+<h4>Colcon workspace artifacts<a class="headerlink" href="#colcon-workspace-artifacts" title="Link to this heading"></a></h4>
+<p>Common workspace artifacts include:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>build/
+install/
+log/
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">build/</span></code>, <code class="docutils literal notranslate"><span class="pre">install/</span></code>, and <code class="docutils literal notranslate"><span class="pre">log/</span></code> directories are generated by <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> as part of a ROS 2 workspace.
+These directories are typically created at the workspace level rather than inside individual repositories.</p>
+<p>If these directories appear within a repository (e.g. by accidentally calling <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> in a wrong directory), they should not be committed to source control.</p>
+</section>
+<section id="python-generated-files">
+<h4>Python-generated files<a class="headerlink" href="#python-generated-files" title="Link to this heading"></a></h4>
+<p>Python generates several temporary files, including the <code class="docutils literal notranslate"><span class="pre">__pycache__/</span></code> directory and files ending with <code class="docutils literal notranslate"><span class="pre">*.pyc</span></code>, <code class="docutils literal notranslate"><span class="pre">*.pyo</span></code>, and <code class="docutils literal notranslate"><span class="pre">*.pyd</span></code> when you run the program.
+None of these files should ever be committed to a repository.</p>
+</section>
+<section id="ide-configuration-files">
+<h4>IDE configuration files<a class="headerlink" href="#ide-configuration-files" title="Link to this heading"></a></h4>
+<p>Editors and IDEs often generate project-specific or user-specific configuration files.</p>
+<p>Common examples include:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.vscode/
+.idea/
+</pre></div>
+</div>
+<p>Many ROS 2 repositories ignore editor-specific files such as <code class="docutils literal notranslate"><span class="pre">.vscode/</span></code> and <code class="docutils literal notranslate"><span class="pre">.idea/</span></code>.
+Contributors should avoid committing personal editor configuration unless it is explicitly required by the repository.</p>
+</section>
+<section id="editor-temporary-and-backup-files">
+<h4>Editor temporary and backup files<a class="headerlink" href="#editor-temporary-and-backup-files" title="Link to this heading"></a></h4>
+<p>Some editors like Vim create backup files ending with <code class="docutils literal notranslate"><span class="pre">~</span></code> (for example, <code class="docutils literal notranslate"><span class="pre">test.py~</span></code>) and temporary files ending with <code class="docutils literal notranslate"><span class="pre">*.swp</span></code>, <code class="docutils literal notranslate"><span class="pre">*.swo</span></code>, and similar.
+These should never be committed to the repository.</p>
+</section>
+<section id="operating-system-files">
+<h4>Operating system files<a class="headerlink" href="#operating-system-files" title="Link to this heading"></a></h4>
+<p>Operating systems may generate metadata files such as <code class="docutils literal notranslate"><span class="pre">.DS_Store</span></code> (macOS) and <code class="docutils literal notranslate"><span class="pre">Thumbs.db</span></code> (Windows).
+These files should never be committed to a repository.</p>
+<p>Before committing changes, review the files included in a commit.
+Ensure that generated and temporary files have not been added accidentally.</p>
+</section>
+</section>
+</section>
+<section id="gitignore-placement-options">
+<h2>Gitignore placement options<a class="headerlink" href="#gitignore-placement-options" title="Link to this heading"></a></h2>
+<section id="repository-gitignore">
+<h3>Repository <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code><a class="headerlink" href="#repository-gitignore" title="Link to this heading"></a></h3>
+<p>Use the following rule of thumb when deciding whether a file belongs in a repository-specific <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> or your global <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>.</p>
+<p>If the file will be present on every developer’s computer, put it in the repository <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>.</p>
+</section>
+<section id="global-gitignore">
+<h3>Global <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code><a class="headerlink" href="#global-gitignore" title="Link to this heading"></a></h3>
+<p>A global gitignore can help prevent accidentally committing files that are unrelated to a repository, such as operating system metadata files or personal editor configuration.</p>
+<p>Git supports configuring a global excludes file through the <code class="docutils literal notranslate"><span class="pre">core.excludesfile</span></code> configuration option.</p>
+<p>For example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.excludesfile<span class="w"> </span>~/.gitignore_global
+</pre></div>
+</div>
+<p>A global gitignore is useful for excluding files that are specific to a developer’s machine or editor and are not intended to be committed to any repository.</p>
+</section>
+</section>
+<section id="credential-helpers">
+<h2>Credential helpers<a class="headerlink" href="#credential-helpers" title="Link to this heading"></a></h2>
+<p>When contributing to ROS 2 repositories, contributors will often interact with Git hosting services such as GitHub.</p>
+<p>SSH keys and Git credential helpers can simplify authentication.
+Avoid repeatedly entering credentials when pushing changes or interacting with remote repositories.</p>
+<p>Rather than duplicating setup instructions here, refer to the official GitHub and Git documentation for recommended configuration steps.</p>
+</section>
+<section id="developing-on-shared-robots">
+<h2>Developing on shared robots<a class="headerlink" href="#developing-on-shared-robots" title="Link to this heading"></a></h2>
+<p>When developing on a shared robot or other remote system, never copy your private SSH keys there and never run a remote SSH agent or credential helper that could cache your keys and make them available to others.
+Instead, use a local SSH agent on your private machine and use <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-A</span></code> to temporarily forward this agent to the remote end.
+Using a forwarded SSH agent makes your SSH keys available on the remote machine and it also relieves you from repeatedly entering your SSH key passphrase.
+If all developers log in as the same user, there is a risk that someone else could reuse your forwarded agent, so try to limit the amount of time spent in an <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-A</span></code> shell to the very minimum.
+Refer to the official Git SSH documentation for setup instructions.</p>
+<p>If the remote machine is trusted, you can also set up a (read-only) deploy key or deploy token so that it has access to your private repos.
+If you need to push from this machine, use the SSH agent forwarding described above.</p>
+</section>
+<section id="additional-resources">
+<h2>Additional resources<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://git-scm.com/docs/gitignore">Git ignore documentation</a></p></li>
+<li><p><a class="reference external" href="https://github.com/github/gitignore">GitHub gitignore templates</a></p></li>
+<li><p><a class="reference external" href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub SSH documentation</a></p></li>
+<li><p><a class="reference external" href="https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage">Git credential storage documentation</a></p></li>
+</ul>
+<p>Example ROS 2 <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> files include:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rclcpp/blob/rolling/.gitignore">rclcpp</a> (minimalistic example)</p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/rviz/blob/rolling/.gitignore">rviz</a> (reasonable example)</p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/message_filters/blob/rolling/.gitignore">message_filters</a> (extensive example)</p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Developer-Guide.html" class="btn btn-neutral float-left" title="ROS 2 developer guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Code-Style-Language-Versions.html" class="btn btn-neutral float-right" title="Code style and language versions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

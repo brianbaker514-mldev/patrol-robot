@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making a pull request (PR) — how-to &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/The-ROS2-Project/Contributing/Contributing-to-code/Making-a-PR.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Reviewing a pull request (PR) — how-to" href="Reviewing-a-PR.html" />
+    <link rel="prev" title="Contributing to code" href="../Contributing-to-code.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../Contributing.html">Contributing</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Developer-Guide.html">ROS 2 developer guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Source-Control-Best-Practices.html">Source Control Best Practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Code-Style-Language-Versions.html">Code style and language versions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Quality-Guide.html">Quality guide: ensuring code quality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Build-Farms.html">ROS Build Farms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Windows-Tips-and-Tricks.html">Windows Tips and Tricks</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Contributing-to-code.html">Contributing to code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Contributing-To-ROS-2-Documentation.html">Contributing to ROS 2 Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Features.html">Features Status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Feature-Ideas.html">Feature Ideas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Roadmap.html">Roadmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ROSCon-Content.html">ROSCon Talks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Governance.html">Project Governance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Platform-EOL-Policy.html">Platform EOL Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Platform-Support-Tiers.html">Platform Support Tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Release-Schedule.html">Release Schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Marketing.html">Marketing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Metrics.html">Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Adopters.html">ROS 2 Adopters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+          <li class="breadcrumb-item"><a href="../../Contributing.html">Contributing</a></li>
+          <li class="breadcrumb-item"><a href="../Contributing-to-code.html">Contributing to code</a></li>
+      <li class="breadcrumb-item active">Making a pull request (PR) — how-to</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="making-a-pull-request-pr-how-to">
+<h1>Making a pull request (PR) — how-to<a class="headerlink" href="#making-a-pull-request-pr-how-to" title="Link to this heading"></a></h1>
+<p>Pull requests are used to contribute code and documentation changes to ROS projects.
+This article explains how to prepare and create a pull request from your fork of a ROS repository.
+With this information, you’ll be able to submit focused changes in a pull request, ready for review.</p>
+<p><strong>Area: contributing, community | Content-type: how-to | Experience: beginner, intermediate, expert</strong></p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#summary" id="id1">Summary</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#steps" id="id3">Steps</a></p>
+<ul>
+<li><p><a class="reference internal" href="#preparing-the-pull-request" id="id4">1 Preparing the pull request</a></p></li>
+<li><p><a class="reference internal" href="#submitting-the-pull-request" id="id5">2 Submitting the pull request</a></p></li>
+<li><p><a class="reference internal" href="#responding-to-review-comments" id="id6">3 Responding to review comments</a></p></li>
+<li><p><a class="reference internal" href="#merging-the-pull-request" id="id7">4 Merging the pull request</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#related-content" id="id8">Related content</a></p></li>
+</ul>
+</nav>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://docs.github.com/en/pull-requests">Pull requests (PRs)</a> are proposals to merge your changes into a ROS repository.
+Making a pull request allows you to collaborate with other ROS contributors, providing a space to discuss and review your code changes before a ROS maintainer merges them.
+Pull requests are welcome for any of <a class="reference external" href="https://github.com/ros2">the ROS repositories</a>.</p>
+<p>For more information about contribution etiquette, see <a class="reference internal" href="../../Contributing.html"><span class="doc">Contributing</span></a>.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo">Create a fork</a> of the target ROS repository for your code changes.</p></li>
+<li><p>Complete your code changes on a development branch taken from the <strong>rolling</strong> branch, in your fork of the <a class="reference external" href="https://github.com/ros2">target ROS repository</a>.</p></li>
+<li><p>Make sure your changes comply with ROS guidelines.</p>
+<ul class="simple">
+<li><p>If your pull request is for a code change:</p>
+<ul>
+<li><p>Make sure you’ve followed the guidance in the <a class="reference internal" href="../Developer-Guide.html"><span class="doc">Developer guide</span></a>.</p></li>
+<li><p>Check that your code complies with the relevant section of the <a class="reference internal" href="../Code-Style-Language-Versions.html"><span class="doc">Code style guide</span></a>.</p></li>
+<li><p>Make sure you’ve <a class="reference internal" href="../../../Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html#colcon-run-the-tests"><span class="std std-ref">run the tests</span></a> and the appropriate linter for your code changes.</p></li>
+</ul>
+</li>
+<li><p>If your pull request is for a documentation change:</p>
+<ul>
+<li><p>Make sure you’ve followed the guidance in <a class="reference internal" href="../Contributing-To-ROS-2-Documentation.html"><span class="doc">Contributing to ROS 2 Documentation</span></a>.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading"></a></h2>
+<section id="preparing-the-pull-request">
+<h3>1 Preparing the pull request<a class="headerlink" href="#preparing-the-pull-request" title="Link to this heading"></a></h3>
+<p>Use the following guidelines to prepare your pull request:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>Scope and focus</strong></dt><dd><ul>
+<li><p>Limit each pull request to a single, well-defined change.</p></li>
+<li><p>Submit unrelated changes as separate pull requests.</p></li>
+<li><p>Keep patches small and avoid unnecessary or incidental changes.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Commit history and squashing</strong></dt><dd><ul>
+<li><p>Squash changes into a minimum number of clear, semantic commits to preserve a readable project history.</p></li>
+<li><p>Don’t squash commits while a pull request is under review, as reviewers may not notice changes which can lead to confusion.</p></li>
+<li><p>You can create new commits while a pull request is under review.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Draft pull requests</strong></dt><dd><ul>
+<li><p>Use draft pull requests to request early feedback while work is in progress.</p></li>
+<li><p>Don’t expect draft pull requests to be formally reviewed or merged until you have marked them as ready.</p></li>
+<li><p>If you want early feedback from a specific person on a draft pull request, mention them (using <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>) in the pull request description or in a comment.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Mentions and references</strong></dt><dd><ul>
+<li><p>If your changes are based on a design document, such as a <a class="reference external" href="https://reps.openrobotics.org/">REP</a>, mention other people involved in the design, such as those who reviewed the REP, in the pull request description.</p></li>
+<li><p>If your pull request depends on another pull request, clearly reference the dependency in the pull request description.
+Ensure to mention the pull request ID using <code class="docutils literal notranslate"><span class="pre">#</span></code> notation.</p></li>
+<li><p>If your changes are planned to be released with a specific version of ROS, include that version of ROS in the pull request description.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Documenting your code changes</strong></dt><dd><ul>
+<li><p>If your pull request is for code changes, try to make any relevant documentation updates (including API documentation, feature documentation, and release notes) in the same pull request.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="submitting-the-pull-request">
+<h3>2 Submitting the pull request<a class="headerlink" href="#submitting-the-pull-request" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Create a pull request from the branch containing your changes in your fork, to the <strong>rolling</strong> branch of the target ROS repository.
+You can create your pull request using the GitHub CLI, GitHub Desktop, or the GitHub web interface.</p>
+<p>For more information about creating a pull request from a fork, see <a class="reference external" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork">the GitHub documentation</a>.</p>
+<p>For more information about each of the available pull request methods, see <a class="reference external" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request">the GitHub documentation</a>.</p>
+</li>
+<li><p>Populate the pull request by completing the sections shown in the description template, including:</p>
+<ul class="simple">
+<li><p><strong>Description</strong>: summarize your code changes, linking to related GitHub issue(s) and PRs by ID, highlighting any key points or areas of concern.</p></li>
+<li><p><strong>Issue</strong>: include the ID of the GitHub issue fixed by your changes, in the format <code class="docutils literal notranslate"><span class="pre">Fixes</span> <span class="pre">#(issue)</span></code>.
+This ensures that the issue is automatically closed when the pull request is merged.</p></li>
+<li><p><strong>Generative AI</strong>: if this pull request was generated using Generative AI, specify the model and version (for example, GitHub Copilot v3.2).</p></li>
+<li><p><strong>Additional information</strong>: provide any context or details you think will be useful for understanding your changes.</p></li>
+</ul>
+</li>
+<li><p>Select the <a class="reference external" href="https://github.blog/news-insights/product-news/improving-collaboration-with-forks/">Allow edits by maintainers</a> checkbox, to help ROS maintainers make small changes directly when needed.</p></li>
+</ol>
+<p>After you’ve submitted your pull request, other developers and contributors in the ROS community will review your changes, including checking against the relevant guidelines.</p>
+</section>
+<section id="responding-to-review-comments">
+<h3>3 Responding to review comments<a class="headerlink" href="#responding-to-review-comments" title="Link to this heading"></a></h3>
+<p>When another developer or contributor adds a review comment or suggestion to your pull request, you will receive a notification from GitHub.</p>
+<p>You can view and discuss review comments directly in GitHub (see <a class="reference external" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/viewing-a-pull-request-review">the GitHub documentation for assistance</a>), and add further commits to your branch to address them when needed.
+You can also directly accept any suggested changes in the pull request, which adds a new commit to your branch automatically (see <a class="reference external" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/incorporating-feedback-in-your-pull-request">the GitHub documentation for how to accept suggested changes</a>).</p>
+<p>Discuss and iterate on your changes with this feedback, amending and updating your development branch with new commits as needed.
+Aim to reply back to review comments within one week, so that you and the reviewers do not lose the context of your changes.</p>
+</section>
+<section id="merging-the-pull-request">
+<h3>4 Merging the pull request<a class="headerlink" href="#merging-the-pull-request" title="Link to this heading"></a></h3>
+<p>After you’ve actioned any feedback, your pull request must be approved by a <a class="reference internal" href="../../Governance.html"><span class="doc">Committer for the target ROS repository</span></a> before it can be merged.</p>
+<p>When the Committer approves your pull request, they will merge it to the target branch (usually <strong>rolling</strong>), and you will receive a notification from GitHub.</p>
+<p>Your changes may also be backported to older distributions of ROS.</p>
+</section>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../Developer-Guide.html#general-principles"><span class="std std-ref">ROS development general principles</span></a></p></li>
+<li><p><a class="reference internal" href="Reviewing-a-PR.html"><span class="doc">Reviewing a pull request (PR) — how-to</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Contributing-to-code.html" class="btn btn-neutral float-left" title="Contributing to code" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Reviewing-a-PR.html" class="btn btn-neutral float-right" title="Reviewing a pull request (PR) — how-to" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

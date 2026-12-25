@@ -1,0 +1,351 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using turtlesim, ros2, and rqt &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Understanding nodes" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html" />
+    <link rel="prev" title="Configuring environment" href="../Configuring-ROS2-Environment.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Configuring-ROS2-Environment.html">Configuring environment</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Using <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rqt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html">Understanding nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Services/Understanding-ROS2-Services.html">Understanding services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Understanding parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Understanding-ROS2-Actions/Understanding-ROS2-Actions.html">Understanding actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Rqt-Console/Using-Rqt-Console.html">Using <code class="docutils literal notranslate"><span class="pre">rqt_console</span></code> to view logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launching-Multiple-Nodes/Launching-Multiple-Nodes.html">Launching nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">Recording and playing back data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+      <li class="breadcrumb-item active">Using <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rqt</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-turtlesim-ros2-and-rqt">
+<span id="turtlesim"></span><h1>Using <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ros2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rqt</span></code><a class="headerlink" href="#using-turtlesim-ros2-and-rqt" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Install and use the turtlesim package and rqt tools to prepare for upcoming tutorials.</p>
+<p><strong>Tutorial level:</strong> Beginner</p>
+<p><strong>Time:</strong> 15 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#install-turtlesim" id="id4">1 Install turtlesim</a></p></li>
+<li><p><a class="reference internal" href="#start-turtlesim" id="id5">2 Start turtlesim</a></p></li>
+<li><p><a class="reference internal" href="#use-turtlesim" id="id6">3 Use turtlesim</a></p></li>
+<li><p><a class="reference internal" href="#install-rqt" id="id7">4 Install rqt</a></p></li>
+<li><p><a class="reference internal" href="#use-rqt" id="id8">5 Use rqt</a></p></li>
+<li><p><a class="reference internal" href="#remapping" id="id9">6 Remapping</a></p></li>
+<li><p><a class="reference internal" href="#close-turtlesim" id="id10">7 Close turtlesim</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id11">Summary</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id12">Next steps</a></p></li>
+<li><p><a class="reference internal" href="#related-content" id="id13">Related content</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>Turtlesim is a lightweight simulator for learning ROS 2.
+It illustrates what ROS 2 does at the most basic level to give you an idea of what you will do with a real robot or a robot simulation later on.</p>
+<p>The ros2 tool is how the user manages, introspects, and interacts with a ROS system.
+It supports multiple commands that target different aspects of the system and its operation.
+One might use it to start a node, set a parameter, listen to a topic, and many more.
+The ros2 tool is part of the core ROS 2 installation.</p>
+<p>rqt is a graphical user interface (GUI) tool for ROS 2.
+Everything done in rqt can be done on the command line, but rqt provides a more user-friendly way to manipulate ROS 2 elements.</p>
+<p>This tutorial touches upon core ROS 2 concepts, like nodes, topics, and services.
+All of these concepts will be elaborated on in later tutorials; for now, you will simply set up the tools and get a feel for them.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>The previous tutorial, <a class="reference internal" href="../Configuring-ROS2-Environment.html"><span class="doc">Configuring environment</span></a>, will show you how to set up your environment.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="install-turtlesim">
+<h3>1 Install turtlesim<a class="headerlink" href="#install-turtlesim" title="Link to this heading"></a></h3>
+<p>As always, start by sourcing your setup files in a new terminal, as described in the <a class="reference internal" href="../Configuring-ROS2-Environment.html"><span class="doc">previous tutorial</span></a>.</p>
+<p>Install the turtlesim package for your ROS 2 distro:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-turtlesim
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><p>As long as the archive you installed ROS 2 from contains the <code class="docutils literal notranslate"><span class="pre">ros_tutorials</span></code> repository, you should already have turtlesim installed.</p>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>As long as the archive you installed ROS 2 from contains the <code class="docutils literal notranslate"><span class="pre">ros_tutorials</span></code> repository, you should already have turtlesim installed.</p>
+</div></div>
+<p>To check if the package is installed, run the following command, which should return a list of turtlesim’s executables:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>executables<span class="w"> </span>turtlesim
+<span class="go">turtlesim draw_square</span>
+<span class="go">turtlesim mimic</span>
+<span class="go">turtlesim turtle_teleop_key</span>
+<span class="go">turtlesim turtlesim_node</span>
+</pre></div>
+</div>
+</section>
+<section id="start-turtlesim">
+<h3>2 Start turtlesim<a class="headerlink" href="#start-turtlesim" title="Link to this heading"></a></h3>
+<p>To start turtlesim, enter the following command in your terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+<span class="go">[INFO] [turtlesim]: Starting turtlesim with node name /turtlesim</span>
+<span class="go">[INFO] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]</span>
+</pre></div>
+</div>
+<p>Under the command, you will see messages from the node.
+There you can see the default turtle’s name and the coordinates where it spawns.</p>
+<p>The simulator window should appear, with a random turtle in the center.</p>
+<img alt="../../../_images/turtlesim.png" src="../../../_images/turtlesim.png" />
+</section>
+<section id="use-turtlesim">
+<h3>3 Use turtlesim<a class="headerlink" href="#use-turtlesim" title="Link to this heading"></a></h3>
+<p>Open a new terminal and source ROS 2 again.</p>
+<p>Now you will run a new node to control the turtle in the first node:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key
+</pre></div>
+</div>
+<p>At this point you should have three windows open: a terminal running <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code>, a terminal running <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> and the turtlesim window.
+Arrange these windows so that you can see the turtlesim window, but also have the terminal running <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> active so that you can control the turtle in turtlesim.</p>
+<p>Use the arrow keys on your keyboard to control the turtle.
+It will move around the screen, using its attached “pen” to draw the path it followed so far.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pressing an arrow key will only cause the turtle to move a short distance and then stop.
+This is because, realistically, you wouldn’t want a robot to continue carrying on an instruction if, for example, the operator lost the connection to the robot.</p>
+</div>
+<p>You can see the nodes, and their associated topics, services, and actions, using the <code class="docutils literal notranslate"><span class="pre">list</span></code> subcommands of the respective commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>list
+<span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+<span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>list
+<span class="gp">$ </span>ros2<span class="w"> </span>action<span class="w"> </span>list
+</pre></div>
+</div>
+<p>You will learn more about these concepts in the coming tutorials.
+Since the goal of this tutorial is only to get a general overview of turtlesim, you will use rqt to call some of the turtlesim services and interact with <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code>.</p>
+</section>
+<section id="install-rqt">
+<h3>4 Install rqt<a class="headerlink" href="#install-rqt" title="Link to this heading"></a></h3>
+<p>Open a new terminal to install <code class="docutils literal notranslate"><span class="pre">rqt</span></code> and its plugins:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-VWJ1bnR1" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-VWJ1bnR1" name="VWJ1bnR1" role="tab" tabindex="0">Ubuntu</button><button aria-controls="panel-1-UkhFTA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-UkhFTA==" name="UkhFTA==" role="tab" tabindex="-1">RHEL</button><button aria-controls="panel-1-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-1-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-VWJ1bnR1" class="sphinx-tabs-panel group-tab" id="panel-1-VWJ1bnR1" name="VWJ1bnR1" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-rqt<span class="w"> </span>ros-jazzy-rqt-common-plugins
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-UkhFTA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-UkhFTA==" name="UkhFTA==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;ros-jazzy-rqt*&#39;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><p>The standard archive for installing ROS 2 on macOS contains <code class="docutils literal notranslate"><span class="pre">rqt</span></code> and its plugins, so you should already have <code class="docutils literal notranslate"><span class="pre">rqt</span></code> installed.</p>
+</div><div aria-labelledby="tab-1-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>The standard archive for installing ROS 2 on Windows contains <code class="docutils literal notranslate"><span class="pre">rqt</span></code> and its plugins, so you should already have <code class="docutils literal notranslate"><span class="pre">rqt</span></code> installed.</p>
+</div></div>
+<p>To run rqt:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rqt
+</pre></div>
+</div>
+</section>
+<section id="use-rqt">
+<h3>5 Use rqt<a class="headerlink" href="#use-rqt" title="Link to this heading"></a></h3>
+<p>When running rqt for the first time, the window will be blank.
+No worries; just select <strong>Plugins</strong> &gt; <strong>Services</strong> &gt; <strong>Service Caller</strong> from the menu bar at the top.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It may take some time for rqt to locate all the plugins.
+If you click on <strong>Plugins</strong> but don’t see <strong>Services</strong> or any other options, you should close rqt and enter the command <code class="docutils literal notranslate"><span class="pre">rqt</span> <span class="pre">--force-discover</span></code> in your terminal.</p>
+</div>
+<img alt="../../../_images/rqt.png" src="../../../_images/rqt.png" />
+<p>Use the refresh button to the left of the <strong>Service</strong> dropdown list to ensure all the services of your turtlesim node are available.</p>
+<p>Click on the <strong>Service</strong> dropdown list to see turtlesim’s services, and select the <code class="docutils literal notranslate"><span class="pre">/spawn</span></code> service.</p>
+<section id="try-the-spawn-service">
+<h4>5.1 Try the spawn service<a class="headerlink" href="#try-the-spawn-service" title="Link to this heading"></a></h4>
+<p>Let’s use rqt to call the <code class="docutils literal notranslate"><span class="pre">/spawn</span></code> service.
+You can guess from its name that <code class="docutils literal notranslate"><span class="pre">/spawn</span></code> will create another turtle in the turtlesim window.</p>
+<p>Give the new turtle a unique name, like <code class="docutils literal notranslate"><span class="pre">turtle2</span></code>, by double-clicking between the empty single quotes in the <strong>Expression</strong> column.
+You can see that this expression corresponds to the value of <strong>name</strong> and is of type <strong>string</strong>.</p>
+<p>Next enter some valid coordinates at which to spawn the new turtle, like <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">1.0</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">1.0</span></code>.</p>
+<img alt="../../../_images/spawn.png" src="../../../_images/spawn.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you try to spawn a new turtle with the same name as an existing turtle, like the default <code class="docutils literal notranslate"><span class="pre">turtle1</span></code>, you will get an error message in the terminal running <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[ERROR] [turtlesim]: A turtle named [turtle1] already exists</span>
+</pre></div>
+</div>
+</div>
+<p>To spawn <code class="docutils literal notranslate"><span class="pre">turtle2</span></code>, you then need to call the service by clicking the <strong>Call</strong> button on the upper right side of the rqt window.</p>
+<p>If the service call was successful, you should see a new turtle (again with a random design) spawn at the coordinates you input for <strong>x</strong> and <strong>y</strong>.</p>
+<p>If you refresh the service list in rqt, you will also see that now there are services related to the new turtle, <code class="docutils literal notranslate"><span class="pre">/turtle2/...</span></code>, in addition to <code class="docutils literal notranslate"><span class="pre">/turtle1/...</span></code>.</p>
+</section>
+<section id="try-the-set-pen-service">
+<h4>5.2 Try the set_pen service<a class="headerlink" href="#try-the-set-pen-service" title="Link to this heading"></a></h4>
+<p>Now let’s give <code class="docutils literal notranslate"><span class="pre">turtle1</span></code> a unique pen using the <code class="docutils literal notranslate"><span class="pre">/set_pen</span></code> service:</p>
+<img alt="../../../_images/set_pen.png" src="../../../_images/set_pen.png" />
+<p>The values for <strong>r</strong>, <strong>g</strong> and <strong>b</strong>, which are between 0 and 255, set the color of the pen <code class="docutils literal notranslate"><span class="pre">turtle1</span></code> draws with, and <strong>width</strong> sets the thickness of the line.</p>
+<p>To have <code class="docutils literal notranslate"><span class="pre">turtle1</span></code> draw with a distinct red line, change the value of <strong>r</strong> to 255, and the value of <strong>width</strong> to 5.
+Don’t forget to call the service after updating the values.</p>
+<p>If you return to the terminal where <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> is running and press the arrow keys, you will see <code class="docutils literal notranslate"><span class="pre">turtle1</span></code>’s pen has changed.</p>
+<img alt="../../../_images/new_pen.png" src="../../../_images/new_pen.png" />
+<p>You’ve probably also noticed that there’s no way to move <code class="docutils literal notranslate"><span class="pre">turtle2</span></code>.
+That’s because there is no teleop node for <code class="docutils literal notranslate"><span class="pre">turtle2</span></code>.</p>
+</section>
+</section>
+<section id="remapping">
+<h3>6 Remapping<a class="headerlink" href="#remapping" title="Link to this heading"></a></h3>
+<p>You need a second teleop node in order to control <code class="docutils literal notranslate"><span class="pre">turtle2</span></code>.
+However, if you try to run the same command as before, you will notice that this one also controls <code class="docutils literal notranslate"><span class="pre">turtle1</span></code>.
+The way to change this behavior is by remapping the <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code> topic and the <code class="docutils literal notranslate"><span class="pre">rotate_absolute</span></code> action.</p>
+<p>In a new terminal, source ROS 2, and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key<span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>turtle1/cmd_vel:<span class="o">=</span>turtle2/cmd_vel<span class="w"> </span>--remap<span class="w"> </span>turtle1/rotate_absolute:<span class="o">=</span>turtle2/rotate_absolute
+</pre></div>
+</div>
+<p>Now, you can move <code class="docutils literal notranslate"><span class="pre">turtle2</span></code> when this terminal is active, and <code class="docutils literal notranslate"><span class="pre">turtle1</span></code> when the other terminal running <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> is active.</p>
+<img alt="../../../_images/remap.png" src="../../../_images/remap.png" />
+</section>
+<section id="close-turtlesim">
+<h3>7 Close turtlesim<a class="headerlink" href="#close-turtlesim" title="Link to this heading"></a></h3>
+<p>To stop the simulation, you can enter <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> in the <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> terminal, and <code class="docutils literal notranslate"><span class="pre">q</span></code> in the <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> terminals.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>Using turtlesim and rqt is a great way to learn the core concepts of ROS 2.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>Now that you have turtlesim and rqt up and running, and an idea of how they work, let’s dive into the first core ROS 2 concept with the next tutorial, <a class="reference internal" href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html"><span class="doc">Understanding nodes</span></a>.</p>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<p>The turtlesim package can be found in the <a class="reference external" href="https://github.com/ros/ros_tutorials/tree/jazzy/turtlesim">ros_tutorials</a> repo.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Configuring-ROS2-Environment.html" class="btn btn-neutral float-left" title="Configuring environment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html" class="btn btn-neutral float-right" title="Understanding nodes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a Custom RViz Panel &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/RViz/RViz-Custom-Panel/RViz-Custom-Panel.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Advanced" href="../../../Advanced.html" />
+    <link rel="prev" title="Building a Custom RViz Display" href="../RViz-Custom-Display/RViz-Custom-Display.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="../RViz-Main.html">RViz</a></li>
+      <li class="breadcrumb-item active">Building a Custom RViz Panel</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="building-a-custom-rviz-panel">
+<h1>Building a Custom RViz Panel<a class="headerlink" href="#building-a-custom-rviz-panel" title="Link to this heading"></a></h1>
+<p>This tutorial is for people who would like to work within the RViz environment to either display or interact with some data in a two-dimensional environment.</p>
+<p>In this tutorial you will learn how to do three things within RViz:</p>
+<ul class="simple">
+<li><p>Create a new QT panel within RViz.</p></li>
+<li><p>Create a topic subscriber within RViz that can monitor messages published on that topic and display them within the RViz panel.</p></li>
+<li><p>Create a topic publisher such button presses within RViz publish to an output topic in ROS.</p></li>
+</ul>
+<p>All of the code for this tutorial can be found in <a class="reference external" href="https://github.com/MetroRobots/rviz_panel_tutorial">this repository</a>.</p>
+<section id="boilerplate-code">
+<h2>Boilerplate Code<a class="headerlink" href="#boilerplate-code" title="Link to this heading"></a></h2>
+<section id="header-file">
+<h3>Header File<a class="headerlink" href="#header-file" title="Link to this heading"></a></h3>
+<p>Here are the contents of <code class="docutils literal notranslate"><span class="pre">demo_panel.hpp</span></code></p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef RVIZ_PANEL_TUTORIAL__DEMO_PANEL_HPP_</span>
+<span class="cp">#define RVIZ_PANEL_TUTORIAL__DEMO_PANEL_HPP_</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rviz_common/panel.hpp&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">rviz_panel_tutorial</span>
+<span class="p">{</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DemoPanel</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rviz_common</span><span class="o">::</span><span class="n">Panel</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">Q_OBJECT</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="n">DemoPanel</span><span class="p">(</span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="o">~</span><span class="n">DemoPanel</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace rviz_panel_tutorial</span>
+
+<span class="cp">#endif  </span><span class="c1">// RVIZ_PANEL_TUTORIAL__DEMO_PANEL_HPP_</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>We’re extending the <a class="reference external" href="https://github.com/ros2/rviz/blob/9a94bdf2f5f92ccdac4037c9268b95940845d609/rviz_common/include/rviz_common/panel.hpp#L46">rviz_common::Panel</a> class.</p></li>
+<li><p><a class="reference external" href="https://doc.qt.io/qt-5/moc.html">For reasons outside the scope of this tutorial</a>, you need the <code class="docutils literal notranslate"><span class="pre">Q_OBJECT</span></code> macro in there to get the QT parts of the GUI to work.</p></li>
+<li><p>We start by declaring just a constructor and destructor, implemented in the cpp file.</p></li>
+</ul>
+</section>
+<section id="source-file">
+<h3>Source File<a class="headerlink" href="#source-file" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">demo_panel.cpp</span></code></p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rviz_panel_tutorial/demo_panel.hpp&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">rviz_panel_tutorial</span>
+<span class="p">{</span>
+<span class="n">DemoPanel</span><span class="o">::</span><span class="n">DemoPanel</span><span class="p">(</span><span class="n">QWidget</span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Panel</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="n">DemoPanel</span><span class="o">::~</span><span class="n">DemoPanel</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace rviz_panel_tutorial</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pluginlib/class_list_macros.hpp&gt;</span>
+<span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span><span class="n">rviz_panel_tutorial</span><span class="o">::</span><span class="n">DemoPanel</span><span class="p">,</span><span class="w"> </span><span class="n">rviz_common</span><span class="o">::</span><span class="n">Panel</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Overriding the constructor and deconstructor are not strictly necessary, but we can do more with them later.</p></li>
+<li><p>In order for RViz to find our plugin, we need this <code class="docutils literal notranslate"><span class="pre">PLUGINLIB</span></code> invocation in our code (as well as other things below).</p></li>
+</ul>
+</section>
+<section id="package-xml">
+<h3>package.xml<a class="headerlink" href="#package-xml" title="Link to this heading"></a></h3>
+<p>We need the following dependencies in our package.xml:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;depend&gt;</span>pluginlib<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>rviz_common<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="rviz-common-plugins-xml">
+<h3>rviz_common_plugins.xml<a class="headerlink" href="#rviz-common-plugins-xml" title="Link to this heading"></a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;library</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;demo_panel&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;rviz_panel_tutorial::DemoPanel&quot;</span><span class="w"> </span><span class="na">base_class_type=</span><span class="s">&quot;rviz_common::Panel&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;description&gt;&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/class&gt;</span>
+<span class="nt">&lt;/library&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>This is standard <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> code.</p>
+<ul>
+<li><p>The library <code class="docutils literal notranslate"><span class="pre">path</span></code> is the name of the library we’ll assign in the CMake.</p></li>
+<li><p>The class should match the <code class="docutils literal notranslate"><span class="pre">PLUGINLIB</span></code> invocation from above.</p></li>
+</ul>
+</li>
+<li><p>We’ll come back to the description later, I promise.</p></li>
+</ul>
+</section>
+<section id="cmakelists-txt">
+<h3>CMakeLists.txt<a class="headerlink" href="#cmakelists-txt" title="Link to this heading"></a></h3>
+<p>Add the following lines to the top of the standard boilerplate.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">ament_cmake_ros</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">pluginlib</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">rviz_common</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_AUTOMOC</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+<span class="nb">qt5_wrap_cpp</span><span class="p">(</span><span class="s">MOC_FILES</span>
+<span class="w">  </span><span class="s">include/rviz_panel_tutorial/demo_panel.hpp</span>
+<span class="p">)</span>
+
+<span class="nb">add_library</span><span class="p">(</span><span class="s">demo_panel</span><span class="w"> </span><span class="s">src/demo_panel.cpp</span><span class="w"> </span><span class="o">${</span><span class="nv">MOC_FILES</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">demo_panel</span><span class="w"> </span><span class="s">PUBLIC</span>
+<span class="w">  </span><span class="o">$&lt;</span><span class="nv">BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="o">$&lt;</span><span class="nv">INSTALL_INTERFACE:include</span><span class="o">&gt;</span>
+<span class="p">)</span>
+<span class="nb">ament_target_dependencies</span><span class="p">(</span><span class="s">demo_panel</span>
+<span class="w">  </span><span class="s">pluginlib</span>
+<span class="w">  </span><span class="s">rviz_common</span>
+<span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">demo_panel</span>
+<span class="w">        </span><span class="s">EXPORT</span><span class="w"> </span><span class="s">export_rviz_panel_tutorial</span>
+<span class="w">        </span><span class="s">ARCHIVE</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">        </span><span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">        </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span>
+<span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span><span class="w"> </span><span class="s">include/</span>
+<span class="w">        </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">include</span>
+<span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">FILES</span><span class="w"> </span><span class="s">rviz_common_plugins.xml</span>
+<span class="w">        </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+<span class="nb">ament_export_include_directories</span><span class="p">(</span><span class="s">include</span><span class="p">)</span>
+<span class="nb">ament_export_targets</span><span class="p">(</span><span class="s">export_rviz_panel_tutorial</span><span class="p">)</span>
+<span class="nb">pluginlib_export_plugin_description_file</span><span class="p">(</span><span class="s">rviz_common</span><span class="w"> </span><span class="s">rviz_common_plugins.xml</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To generate the proper Qt files, we need to</p>
+<ul>
+<li><p>Turn <code class="docutils literal notranslate"><span class="pre">CMAKE_AUTOMOC</span></code> on.</p></li>
+<li><p>Wrap the headers by calling <code class="docutils literal notranslate"><span class="pre">qt5_wrap_cpp</span></code> with each header that has <code class="docutils literal notranslate"><span class="pre">Q_OBJECT</span></code> in it.</p></li>
+<li><p>Include the <code class="docutils literal notranslate"><span class="pre">MOC_FILES</span></code> in the library alongside our other cpp files.</p></li>
+</ul>
+</li>
+<li><p>A lot of the other code ensures that the plugin portion works.
+Namely, calling <code class="docutils literal notranslate"><span class="pre">pluginlib_export_plugin_description_file</span></code> is essential to getting RViz to find your new plugin.</p></li>
+</ul>
+</section>
+<section id="testing-it-out">
+<h3>Testing it out<a class="headerlink" href="#testing-it-out" title="Link to this heading"></a></h3>
+<p>Compile your code, source your workspace and run <code class="docutils literal notranslate"><span class="pre">rviz2</span></code>.</p>
+<p>In the top Menu bar, there should be a “Panels” menu.
+Select “Add New Panel” from that menu.</p>
+<a class="reference external image-reference" href="../../../../_images/Select0.png"><img alt="screenshot of Add New Panel dialog" src="../../../../_images/Select0.png" />
+</a>
+<p>A dialog will pop up showing all the panels accessible in your ROS environment, grouped into folders based on their ROS package.
+Create a new instance of your panel by either double clicking on its name, or selecting it and clicking OK.</p>
+<p>This should create a new panel in your RViz window, albeit with nothing but a title bar with the name of your panel.</p>
+<a class="reference external image-reference" href="../../../../_images/RViz0.png"><img alt="screenshot of the whole RViz window showing the new simple panel" src="../../../../_images/RViz0.png" />
+</a>
+</section>
+</section>
+<section id="filling-in-the-panel">
+<h2>Filling in the Panel<a class="headerlink" href="#filling-in-the-panel" title="Link to this heading"></a></h2>
+<p>We’re going to update our panel with some very basic ROS/QT interaction.
+What we will do, roughly, is access the ROS node from within RViz that can both subscribe and publish to ROS topics.
+We will use our subscriber to monitor an <code class="docutils literal notranslate"><span class="pre">/input</span></code> topic within ROS and display the published <code class="docutils literal notranslate"><span class="pre">String</span></code> values in the widget.
+We use our publisher to map button presses within RViz to messages published on a ROS topic named <code class="docutils literal notranslate"><span class="pre">/output</span></code> .</p>
+<section id="updated-header-file">
+<h3>Updated Header File<a class="headerlink" href="#updated-header-file" title="Link to this heading"></a></h3>
+<p>Update <code class="docutils literal notranslate"><span class="pre">demo_panel.hpp</span></code> to include the following includes and class Body.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rviz_common/panel.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rviz_common/ros_integration/ros_node_abstraction_iface.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;std_msgs/msg/string.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QLabel&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QPushButton&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">rviz_panel_tutorial</span>
+<span class="p">{</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DemoPanel</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rviz_common</span><span class="o">::</span><span class="n">Panel</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">Q_OBJECT</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="n">DemoPanel</span><span class="p">(</span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="o">~</span><span class="n">DemoPanel</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">onInitialize</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">rviz_common</span><span class="o">::</span><span class="n">ros_integration</span><span class="o">::</span><span class="n">RosNodeAbstractionIface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">node_ptr_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Publisher</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">publisher_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Subscription</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">subscription_</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">topicCallback</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">QLabel</span><span class="o">*</span><span class="w"> </span><span class="n">label_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">QPushButton</span><span class="o">*</span><span class="w"> </span><span class="n">button_</span><span class="p">;</span>
+
+<span class="k">private</span><span class="w"> </span><span class="n">Q_SLOTS</span><span class="o">:</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">buttonActivated</span><span class="p">();</span>
+<span class="p">};</span>
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace rviz_panel_tutorial</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>On the ROS side, we declare an abstract node pointer, which we will use to create interfaces to the wider ROS ecosystem.
+We have a subscriber which will allow us to take information from ROS and use it in RViz.
+The publisher allows us to publish information/events from within RViz and make them available in ROS.
+We also have methods an initialization method for setting up the ROS components (<code class="docutils literal notranslate"><span class="pre">onInitialize</span></code>) and a callback for the subscriber (<code class="docutils literal notranslate"><span class="pre">topicCallback</span></code>).</p></li>
+<li><p>On the QT side, we declare a label and a button, as well as a callback for the button (<code class="docutils literal notranslate"><span class="pre">buttonActivated</span></code>).</p></li>
+</ul>
+</section>
+<section id="updated-source-file">
+<h3>Updated Source File<a class="headerlink" href="#updated-source-file" title="Link to this heading"></a></h3>
+<p>Update <code class="docutils literal notranslate"><span class="pre">demo_panel.cpp</span></code> to have the following contents:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rviz_panel_tutorial/demo_panel.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QVBoxLayout&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rviz_common/display_context.hpp&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">rviz_panel_tutorial</span>
+<span class="p">{</span>
+
+<span class="n">DemoPanel</span><span class="o">::</span><span class="n">DemoPanel</span><span class="p">(</span><span class="n">QWidget</span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Panel</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Create a label and a button, displayed vertically (the V in VBox means vertical)</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">layout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QVBoxLayout</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// Create a button and a label for the button</span>
+<span class="w">  </span><span class="n">label_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QLabel</span><span class="p">(</span><span class="s">&quot;[no data]&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">button_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QPushButton</span><span class="p">(</span><span class="s">&quot;GO!&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// Add those elements to the GUI layout</span>
+<span class="w">  </span><span class="n">layout</span><span class="o">-&gt;</span><span class="n">addWidget</span><span class="p">(</span><span class="n">label_</span><span class="p">);</span>
+<span class="w">  </span><span class="n">layout</span><span class="o">-&gt;</span><span class="n">addWidget</span><span class="p">(</span><span class="n">button_</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Connect the event of when the button is released to our callback,</span>
+<span class="w">  </span><span class="c1">// so pressing the button results in the buttonActivated callback being called.</span>
+<span class="w">  </span><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="n">button_</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">QPushButton</span><span class="o">::</span><span class="n">released</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DemoPanel</span><span class="o">::</span><span class="n">buttonActivated</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">DemoPanel</span><span class="o">::~</span><span class="n">DemoPanel</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">DemoPanel::onInitialize</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Access the abstract ROS Node and</span>
+<span class="w">  </span><span class="c1">// in the process lock it for exclusive use until the method is done.</span>
+<span class="w">  </span><span class="n">node_ptr_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getDisplayContext</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">getRosNodeAbstraction</span><span class="p">().</span><span class="n">lock</span><span class="p">();</span>
+
+<span class="w">  </span><span class="c1">// Get a pointer to the familiar rclcpp::Node for making subscriptions/publishers</span>
+<span class="w">  </span><span class="c1">// (as per normal rclcpp code)</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node_ptr_</span><span class="o">-&gt;</span><span class="n">get_raw_node</span><span class="p">();</span>
+
+<span class="w">  </span><span class="c1">// Create a String publisher for the output</span>
+<span class="w">  </span><span class="n">publisher_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">create_publisher</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;/output&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Create a String subscription and bind it to the topicCallback inside this class.</span>
+<span class="w">  </span><span class="n">subscription_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">create_subscription</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;/input&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">DemoPanel</span><span class="o">::</span><span class="n">topicCallback</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">placeholders</span><span class="o">::</span><span class="n">_1</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="c1">// When the subscriber gets a message, this callback is triggered,</span>
+<span class="c1">// and then we copy its data into the widget&#39;s label</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">DemoPanel::topicCallback</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">label_</span><span class="o">-&gt;</span><span class="n">setText</span><span class="p">(</span><span class="n">QString</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">.</span><span class="n">c_str</span><span class="p">()));</span>
+<span class="p">}</span>
+
+<span class="c1">// When the widget&#39;s button is pressed, this callback is triggered,</span>
+<span class="c1">// and then we publish a new message on our topic.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">DemoPanel::buttonActivated</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="p">();</span>
+<span class="w">  </span><span class="n">message</span><span class="p">.</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Button clicked!&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">publisher_</span><span class="o">-&gt;</span><span class="n">publish</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace rviz_panel_tutorial</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pluginlib/class_list_macros.hpp&gt;</span>
+
+<span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span><span class="n">rviz_panel_tutorial</span><span class="o">::</span><span class="n">DemoPanel</span><span class="p">,</span><span class="w"> </span><span class="n">rviz_common</span><span class="o">::</span><span class="n">Panel</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="testing-with-ros">
+<h3>Testing with ROS<a class="headerlink" href="#testing-with-ros" title="Link to this heading"></a></h3>
+<p>Compile and launch RViz2 with your panel again.
+You should see your label and button in the panel now.</p>
+<a class="reference external image-reference" href="../../../../_images/RViz1.png"><img alt="screenshot of the RViz panel in its default state" src="../../../../_images/RViz1.png" />
+</a>
+<p>To change the label, we simply have to publish a message on the <code class="docutils literal notranslate"><span class="pre">/input</span></code> topic, which you can do with this command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/input<span class="w"> </span>std_msgs/msg/String<span class="w"> </span><span class="s2">&quot;{data: &#39;Please be kind.&#39;}&quot;</span>
+</pre></div>
+</div>
+<p>Since the widget is subscribed to this topic, it will trigger the callback and change the text of the label.</p>
+<a class="reference external image-reference" href="../../../../_images/RViz2.png"><img alt="screenshot of the RViz panel with custom string message displayed" src="../../../../_images/RViz2.png" />
+</a>
+<p>Pressing the button will publish a message, which you can see by echoing the <code class="docutils literal notranslate"><span class="pre">/output</span></code> topic, like with this command.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/output
+</pre></div>
+</div>
+</section>
+</section>
+<section id="cleanup">
+<h2>Cleanup<a class="headerlink" href="#cleanup" title="Link to this heading"></a></h2>
+<p>Now its time to clean it up a bit.
+This makes things look nicer and be a little easier to use, but aren’t strictly required.</p>
+<p>First, you should update the description of your plugin in <code class="docutils literal notranslate"><span class="pre">rviz_common_plugins.xml</span></code></p>
+<p>We also add an icon for the plugin at <code class="docutils literal notranslate"><span class="pre">icons/classes/DemoPanel.png</span></code>.
+The folder is hardcoded, and the filename should match the name from the plugin declaration (or the name of the class if not specified).</p>
+<p>We need to install the image file in the CMake.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">install</span><span class="p">(</span><span class="s">FILES</span><span class="w"> </span><span class="s">icons/classes/DemoPanel.png</span>
+<span class="w">        </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="s">/icons/classes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Now when you add the panel, it should show up with an icon and description.</p>
+<a class="reference external image-reference" href="../../../../_images/Select1.png"><img alt="screenshot of Add New Panel dialog with our custom icon and description" src="../../../../_images/Select1.png" />
+</a>
+<p>The panel will also have an updated icon.</p>
+<a class="reference external image-reference" href="../../../../_images/RViz3.png"><img alt="screenshot of the RViz panel with custom icon" src="../../../../_images/RViz3.png" />
+</a>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../RViz-Custom-Display/RViz-Custom-Display.html" class="btn btn-neutral float-left" title="Building a Custom RViz Display" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../Advanced.html" class="btn btn-neutral float-right" title="Advanced" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

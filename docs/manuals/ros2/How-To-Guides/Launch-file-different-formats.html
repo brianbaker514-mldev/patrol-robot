@@ -1,0 +1,473 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using XML, YAML, and Python for ROS 2 Launch Files &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Launch-file-different-formats.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using ROS 2 launch to launch composable nodes" href="Launching-composable-nodes.html" />
+    <link rel="prev" title="Migrating Scripts" href="Migrating-from-ROS1/Migrating-Scripts.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">Using XML, YAML, and Python for ROS 2 Launch Files</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-xml-yaml-and-python-for-ros-2-launch-files">
+<h1>Using XML, YAML, and Python for ROS 2 Launch Files<a class="headerlink" href="#using-xml-yaml-and-python-for-ros-2-launch-files" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#launch-file-examples" id="id1">Launch file examples</a></p></li>
+<li><p><a class="reference internal" href="#using-the-launch-files-from-the-command-line" id="id2">Using the Launch files from the command line</a></p>
+<ul>
+<li><p><a class="reference internal" href="#launching" id="id3">Launching</a></p></li>
+<li><p><a class="reference internal" href="#setting-arguments" id="id4">Setting arguments</a></p></li>
+<li><p><a class="reference internal" href="#controlling-the-turtles" id="id5">Controlling the turtles</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#xml-yaml-or-python-which-should-i-use" id="id6">XML, YAML, or Python: Which should I use?</a></p></li>
+</ul>
+</nav>
+<p>ROS 2 launch files can be written in XML, YAML, and Python.
+This guide shows how to use these different formats to accomplish the same task, as well as has some discussion on when to use each format.</p>
+<section id="launch-file-examples">
+<h2>Launch file examples<a class="headerlink" href="#launch-file-examples" title="Link to this heading"></a></h2>
+<p>Below is a launch file implemented in XML, YAML, and Python.
+Each launch file performs the following actions:</p>
+<ul class="simple">
+<li><p>Setup command line arguments with defaults</p></li>
+<li><p>Include another launch file</p></li>
+<li><p>Include another launch file in another namespace</p></li>
+<li><p>Start a node and setting its namespace</p></li>
+<li><p>Start a node, setting its namespace, and setting parameters in that node (using the args)</p></li>
+<li><p>Create a node to remap messages from one topic to another</p></li>
+</ul>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-WE1M" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-WE1M" name="WE1M" role="tab" tabindex="0">XML</button><button aria-controls="panel-0-WUFNTA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-WUFNTA==" name="WUFNTA==" role="tab" tabindex="-1">YAML</button><button aria-controls="panel-0-UHl0aG9u" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="-1">Python</button></div><div aria-labelledby="tab-0-WE1M" class="sphinx-tabs-panel group-tab" id="panel-0-WE1M" name="WE1M" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="nt">&lt;launch&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- args that can be set from the command line or a default will be used --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;background_r&quot;</span><span class="w"> </span><span class="na">default=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;background_g&quot;</span><span class="w"> </span><span class="na">default=</span><span class="s">&quot;255&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;background_b&quot;</span><span class="w"> </span><span class="na">default=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;chatter_py_ns&quot;</span><span class="w"> </span><span class="na">default=</span><span class="s">&quot;chatter/py/ns&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;chatter_xml_ns&quot;</span><span class="w"> </span><span class="na">default=</span><span class="s">&quot;chatter/xml/ns&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;chatter_yaml_ns&quot;</span><span class="w"> </span><span class="na">default=</span><span class="s">&quot;chatter/yaml/ns&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- include another launch file --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;$(find-pkg-share demo_nodes_cpp)/launch/topics/talker_listener_launch.py&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- include a Python launch file in the chatter_py_ns namespace--&gt;</span>
+<span class="w">  </span><span class="nt">&lt;group&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- push_ros_namespace to set namespace of included nodes --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;push_ros_namespace</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;$(var chatter_py_ns)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;$(find-pkg-share demo_nodes_cpp)/launch/topics/talker_listener_launch.py&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/group&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- include a xml launch file in the chatter_xml_ns namespace--&gt;</span>
+<span class="w">  </span><span class="nt">&lt;group&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- push_ros_namespace to set namespace of included nodes --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;push_ros_namespace</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;$(var chatter_xml_ns)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;$(find-pkg-share demo_nodes_cpp)/launch/topics/talker_listener_launch.xml&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/group&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- include a yaml launch file in the chatter_yaml_ns namespace--&gt;</span>
+<span class="w">  </span><span class="nt">&lt;group&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- push_ros_namespace to set namespace of included nodes --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;push_ros_namespace</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;$(var chatter_yaml_ns)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;$(find-pkg-share demo_nodes_cpp)/launch/topics/talker_listener_launch.yaml&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/group&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- start a turtlesim_node in the turtlesim1 namespace and use args to set the log level --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;turtlesim&quot;</span><span class="w"> </span><span class="na">exec=</span><span class="s">&quot;turtlesim_node&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;sim&quot;</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;turtlesim1&quot;</span><span class="w"> </span><span class="na">args=</span><span class="s">&quot;--ros-args --log-level info&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- start another turtlesim_node in the turtlesim2 namespace, use ros_args to set the log level, and child elements to set the parameters --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;turtlesim&quot;</span><span class="w"> </span><span class="na">exec=</span><span class="s">&quot;turtlesim_node&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;sim&quot;</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;turtlesim2&quot;</span><span class="w"> </span><span class="na">ros_args=</span><span class="s">&quot;--log-level warn&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;background_r&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;$(var background_r)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;background_g&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;$(var background_g)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;background_b&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;$(var background_b)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/node&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- perform remap so both turtles listen to the same command topic --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;turtlesim&quot;</span><span class="w"> </span><span class="na">exec=</span><span class="s">&quot;mimic&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;mimic&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">from=</span><span class="s">&quot;/input/pose&quot;</span><span class="w"> </span><span class="na">to=</span><span class="s">&quot;/turtlesim1/turtle1/pose&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">from=</span><span class="s">&quot;/output/cmd_vel&quot;</span><span class="w"> </span><span class="na">to=</span><span class="s">&quot;/turtlesim2/turtle1/cmd_vel&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/node&gt;</span>
+<span class="nt">&lt;/launch&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-WUFNTA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-WUFNTA==" name="WUFNTA==" role="tabpanel" tabindex="0"><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">%YAML</span><span class="w"> </span><span class="m">1.2</span>
+<span class="nn">---</span>
+<span class="nt">launch</span><span class="p">:</span>
+<span class="c1"># args that can be set from the command line or a default will be used</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">arg</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;background_r&quot;</span>
+<span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">arg</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;background_g&quot;</span>
+<span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;255&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">arg</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;background_b&quot;</span>
+<span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">arg</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chatter_py_ns&quot;</span>
+<span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chatter/py/ns&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">arg</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chatter_xml_ns&quot;</span>
+<span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chatter/xml/ns&quot;</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">arg</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chatter_yaml_ns&quot;</span>
+<span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;chatter/yaml/ns&quot;</span>
+
+<span class="c1"># include another launch file</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">include</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(find-pkg-share</span><span class="nv"> </span><span class="s">demo_nodes_cpp)/launch/topics/talker_listener_launch.py&quot;</span>
+
+<span class="c1"># include a Python launch file in the chatter_py_ns namespace</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">group</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">push_ros_namespace</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(var</span><span class="nv"> </span><span class="s">chatter_py_ns)&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">include</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(find-pkg-share</span><span class="nv"> </span><span class="s">demo_nodes_cpp)/launch/topics/talker_listener_launch.py&quot;</span>
+
+<span class="c1"># include a xml launch file in the chatter_xml_ns namespace</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">group</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">push_ros_namespace</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(var</span><span class="nv"> </span><span class="s">chatter_xml_ns)&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">include</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(find-pkg-share</span><span class="nv"> </span><span class="s">demo_nodes_cpp)/launch/topics/talker_listener_launch.xml&quot;</span>
+
+<span class="c1"># include a yaml launch file in the chatter_yaml_ns namespace</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">group</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">push_ros_namespace</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(var</span><span class="nv"> </span><span class="s">chatter_yaml_ns)&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">include</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(find-pkg-share</span><span class="nv"> </span><span class="s">demo_nodes_cpp)/launch/topics/talker_listener_launch.yaml&quot;</span>
+
+<span class="c1"># start a turtlesim_node in the turtlesim1 namespace and use args to set the log level</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">node</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim&quot;</span>
+<span class="w">    </span><span class="nt">exec</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim_node&quot;</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;sim&quot;</span>
+<span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim1&quot;</span>
+<span class="w">    </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;--ros-args</span><span class="nv"> </span><span class="s">--log-level</span><span class="nv"> </span><span class="s">info&quot;</span>
+
+<span class="c1"># start another turtlesim_node in the turtlesim2 namespace, use ros_args to set the log level, and param to set the parameters</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">node</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim&quot;</span>
+<span class="w">    </span><span class="nt">exec</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim_node&quot;</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;sim&quot;</span>
+<span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim2&quot;</span>
+<span class="w">    </span><span class="nt">ros_args</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;--log-level</span><span class="nv"> </span><span class="s">warn&quot;</span>
+<span class="w">    </span><span class="nt">param</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;background_r&quot;</span>
+<span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(var</span><span class="nv"> </span><span class="s">background_r)&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;background_g&quot;</span>
+<span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(var</span><span class="nv"> </span><span class="s">background_g)&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;background_b&quot;</span>
+<span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$(var</span><span class="nv"> </span><span class="s">background_b)&quot;</span>
+
+<span class="c1"># perform remap so both turtles listen to the same command topic</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">node</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;turtlesim&quot;</span>
+<span class="w">    </span><span class="nt">exec</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;mimic&quot;</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;mimic&quot;</span>
+<span class="w">    </span><span class="nt">remap</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/input/pose&quot;</span>
+<span class="w">      </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/turtlesim1/turtle1/pose&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/output/cmd_vel&quot;</span>
+<span class="w">      </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/turtlesim2/turtle1/cmd_vel&quot;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclareLaunchArgument</span><span class="p">,</span> <span class="n">GroupAction</span><span class="p">,</span> <span class="n">IncludeLaunchDescription</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchConfiguration</span><span class="p">,</span> <span class="n">PathJoinSubstitution</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span><span class="p">,</span> <span class="n">PushROSNamespace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FindPackageShare</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="n">launch_dir</span> <span class="o">=</span> <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">FindPackageShare</span><span class="p">(</span><span class="s1">&#39;demo_nodes_cpp&#39;</span><span class="p">),</span> <span class="s1">&#39;launch&#39;</span><span class="p">,</span> <span class="s1">&#39;topics&#39;</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="c1"># args that can be set from the command line or a default will be used</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">&#39;background_r&#39;</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;0&#39;</span><span class="p">),</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">&#39;background_g&#39;</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;255&#39;</span><span class="p">),</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">&#39;background_b&#39;</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;0&#39;</span><span class="p">),</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">&#39;chatter_py_ns&#39;</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;chatter/py/ns&#39;</span><span class="p">),</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">&#39;chatter_xml_ns&#39;</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;chatter/xml/ns&#39;</span><span class="p">),</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">&#39;chatter_yaml_ns&#39;</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;chatter/yaml/ns&#39;</span><span class="p">),</span>
+
+        <span class="c1"># include another launch file</span>
+        <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+            <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">launch_dir</span><span class="p">,</span> <span class="s1">&#39;talker_listener_launch.py&#39;</span><span class="p">])</span>
+        <span class="p">),</span>
+
+        <span class="c1"># include a Python launch file in the chatter_py_ns namespace</span>
+        <span class="n">GroupAction</span><span class="p">(</span>
+            <span class="n">actions</span><span class="o">=</span><span class="p">[</span>
+                <span class="c1"># push_ros_namespace first to set namespace of included nodes for following actions</span>
+                <span class="n">PushROSNamespace</span><span class="p">(</span><span class="s1">&#39;chatter_py_ns&#39;</span><span class="p">),</span>
+                <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+                    <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">launch_dir</span><span class="p">,</span> <span class="s1">&#39;talker_listener_launch.py&#39;</span><span class="p">])),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+
+        <span class="c1"># include a xml launch file in the chatter_xml_ns namespace</span>
+        <span class="n">GroupAction</span><span class="p">(</span>
+            <span class="n">actions</span><span class="o">=</span><span class="p">[</span>
+                <span class="c1"># push_ros_namespace first to set namespace of included nodes for following actions</span>
+                <span class="n">PushROSNamespace</span><span class="p">(</span><span class="s1">&#39;chatter_xml_ns&#39;</span><span class="p">),</span>
+                <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+                    <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">launch_dir</span><span class="p">,</span> <span class="s1">&#39;talker_listener_launch.xml&#39;</span><span class="p">])),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+
+        <span class="c1"># include a yaml launch file in the chatter_yaml_ns namespace</span>
+        <span class="n">GroupAction</span><span class="p">(</span>
+            <span class="n">actions</span><span class="o">=</span><span class="p">[</span>
+                <span class="c1"># push_ros_namespace first to set namespace of included nodes for following actions</span>
+                <span class="n">PushROSNamespace</span><span class="p">(</span><span class="s1">&#39;chatter_yaml_ns&#39;</span><span class="p">),</span>
+                <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+                    <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">launch_dir</span><span class="p">,</span> <span class="s1">&#39;talker_listener_launch.yaml&#39;</span><span class="p">])),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+
+        <span class="c1"># start a turtlesim_node in the turtlesim1 namespace and use arguments to set the log level</span>
+        <span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;turtlesim&#39;</span><span class="p">,</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="s1">&#39;turtlesim1&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;turtlesim_node&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;sim&#39;</span><span class="p">,</span>
+            <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;--ros-args&#39;</span><span class="p">,</span> <span class="s1">&#39;--log-level&#39;</span><span class="p">,</span> <span class="s1">&#39;info&#39;</span><span class="p">]</span>
+        <span class="p">),</span>
+
+        <span class="c1"># start another turtlesim_node in the turtlesim2 namespace,</span>
+        <span class="c1"># use ros_arguments to set the log level, and parameters to set the parameters</span>
+        <span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;turtlesim&#39;</span><span class="p">,</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="s1">&#39;turtlesim2&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;turtlesim_node&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;sim&#39;</span><span class="p">,</span>
+            <span class="n">ros_arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;--log-level&#39;</span><span class="p">,</span> <span class="s1">&#39;warn&#39;</span><span class="p">],</span>
+            <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span>
+                <span class="s1">&#39;background_r&#39;</span><span class="p">:</span> <span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s1">&#39;background_r&#39;</span><span class="p">),</span>
+                <span class="s1">&#39;background_g&#39;</span><span class="p">:</span> <span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s1">&#39;background_g&#39;</span><span class="p">),</span>
+                <span class="s1">&#39;background_b&#39;</span><span class="p">:</span> <span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s1">&#39;background_b&#39;</span><span class="p">),</span>
+            <span class="p">}]</span>
+        <span class="p">),</span>
+
+        <span class="c1"># perform remap so both turtles listen to the same command topic</span>
+        <span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;turtlesim&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;mimic&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;mimic&#39;</span><span class="p">,</span>
+            <span class="n">remappings</span><span class="o">=</span><span class="p">[</span>
+                <span class="p">(</span><span class="s1">&#39;/input/pose&#39;</span><span class="p">,</span> <span class="s1">&#39;/turtlesim1/turtle1/pose&#39;</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">&#39;/output/cmd_vel&#39;</span><span class="p">,</span> <span class="s1">&#39;/turtlesim2/turtle1/cmd_vel&#39;</span><span class="p">),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="using-the-launch-files-from-the-command-line">
+<h2>Using the Launch files from the command line<a class="headerlink" href="#using-the-launch-files-from-the-command-line" title="Link to this heading"></a></h2>
+<section id="launching">
+<h3>Launching<a class="headerlink" href="#launching" title="Link to this heading"></a></h3>
+<p>Any of the launch files above can be run with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code>.
+To try them locally, you can either create a new package and use</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>&lt;package_name&gt;<span class="w"> </span>&lt;launch_file_name&gt;
+</pre></div>
+</div>
+<p>or run the file directly by specifying the path to the launch file</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>&lt;path_to_launch_file&gt;
+</pre></div>
+</div>
+</section>
+<section id="setting-arguments">
+<h3>Setting arguments<a class="headerlink" href="#setting-arguments" title="Link to this heading"></a></h3>
+<p>To set the arguments that are passed to the launch file, you should use <code class="docutils literal notranslate"><span class="pre">key:=value</span></code> syntax.
+For example, you can set the value of <code class="docutils literal notranslate"><span class="pre">background_r</span></code> in the following way:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>&lt;package_name&gt;<span class="w"> </span>&lt;launch_file_name&gt;<span class="w"> </span>background_r:<span class="o">=</span><span class="m">255</span>
+</pre></div>
+</div>
+<p>or</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>&lt;path_to_launch_file&gt;<span class="w"> </span>background_r:<span class="o">=</span><span class="m">255</span>
+</pre></div>
+</div>
+</section>
+<section id="controlling-the-turtles">
+<h3>Controlling the turtles<a class="headerlink" href="#controlling-the-turtles" title="Link to this heading"></a></h3>
+<p>To test that the remapping is working, you can control the turtles by running the following command in another terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key<span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>__ns:<span class="o">=</span>/turtlesim1
+</pre></div>
+</div>
+</section>
+</section>
+<section id="xml-yaml-or-python-which-should-i-use">
+<span id="launch-file-different-formats-which"></span><h2>XML, YAML, or Python: Which should I use?<a class="headerlink" href="#xml-yaml-or-python-which-should-i-use" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Launch files in ROS 1 were written in XML, so XML may be the most familiar to people coming from ROS 1.
+To see what’s changed, you can visit <a class="reference internal" href="Migrating-from-ROS1/Migrating-Launch-Files.html"><span class="doc">Migrating Launch Files</span></a>.</p>
+</div>
+<p>For most applications the choice of which ROS 2 launch format comes down to developer preference.
+However, if your launch file requires flexibility that you cannot achieve with XML or YAML, you can use Python to write your launch file.
+Using Python for ROS 2 launch is more flexible because of following two reasons:</p>
+<ul class="simple">
+<li><p>Python is a scripting language, and thus you can leverage the language and its libraries in your launch files.</p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/launch">ros2/launch</a> (general launch features) and <a class="reference external" href="https://github.com/ros2/launch_ros">ros2/launch_ros</a> (ROS 2 specific launch features) are written in Python and thus you have lower level access to launch features that may not be exposed by XML and YAML.</p></li>
+</ul>
+<p>That being said, a launch file written in Python may be more complex and verbose than one in XML or YAML.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Migrating-from-ROS1/Migrating-Scripts.html" class="btn btn-neutral float-left" title="Migrating Scripts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Launching-composable-nodes.html" class="btn btn-neutral float-right" title="Using ROS 2 launch to launch composable nodes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

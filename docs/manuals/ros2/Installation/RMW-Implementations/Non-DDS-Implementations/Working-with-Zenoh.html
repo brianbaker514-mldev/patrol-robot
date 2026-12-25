@@ -1,0 +1,232 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenoh &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Mirrors" href="../../ROS-2-Mirrors.html" />
+    <link rel="prev" title="Non-DDS-Implementations" href="../Non-DDS-Implementations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Installation.html">Installation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../Ubuntu-Install-Debs.html">Ubuntu (deb packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Windows-Install-Binary.html">Windows (binary)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../RHEL-Install-RPMs.html">RHEL (RPM packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Maintaining-a-Source-Checkout.html">Maintain source checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Testing.html">Testing with pre-release binaries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../RMW-Implementations.html">RMW implementations</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../DDS-Implementations.html">DDS implementations</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Non-DDS-Implementations.html">Non-DDS-Implementations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../ROS-2-Mirrors.html">Mirrors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Snapshot-Repository.html">Installing from the snapshot repository</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Installation.html">Installation</a></li>
+          <li class="breadcrumb-item"><a href="../../RMW-Implementations.html">RMW implementations</a></li>
+          <li class="breadcrumb-item"><a href="../Non-DDS-Implementations.html">Non-DDS-Implementations</a></li>
+      <li class="breadcrumb-item active">Zenoh</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="zenoh">
+<h1>Zenoh<a class="headerlink" href="#zenoh" title="Link to this heading"></a></h1>
+<p>Zenoh is an open source communication protocol and middleware designed to facilitate efficient data distribution across heterogeneous systems.
+It provides location-transparent abstractions for high performance pub/sub and distributed queries.
+See also: <a class="reference external" href="https://zenoh.io/docs/getting-started/first-app/">https://zenoh.io/docs/getting-started/first-app/</a></p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>Have <a class="reference internal" href="../../../Tutorials/Intermediate/Rosdep.html"><span class="doc">rosdep installed</span></a>.</p>
+</section>
+<section id="installation-packages">
+<h2>Installation packages<a class="headerlink" href="#installation-packages" title="Link to this heading"></a></h2>
+<p>The rmw implementation Zenoh can be installed via binaries, recommended for stable development.</p>
+<p>Binary packages for supported ROS 2 distributions (see distro branches) are available on respective Tier-1 platforms for the distributions.
+First ensure that your system is set up to install ROS 2 binaries by following the instructions here.</p>
+<p>Then install rmw_zenoh binaries using the command</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-rmw-zenoh-cpp
+</pre></div>
+</div>
+</section>
+<section id="build-from-source-code">
+<h2>Build from source code<a class="headerlink" href="#build-from-source-code" title="Link to this heading"></a></h2>
+<p>Building from source is only recommended if latest features are needed.</p>
+<p>By default, we vendor and compile <code class="docutils literal notranslate"><span class="pre">zenoh-cpp</span></code> with a subset of zenoh features.
+The <code class="docutils literal notranslate"><span class="pre">ZENOHC_CARGO_FLAGS</span></code> CMake argument may be overwritten with other features included if required.
+See <a class="reference external" href="https://github.com/ros2/rmw_zenoh/blob/jazzy/zenoh_cpp_vendor/CMakeLists.txt">zenoh_cpp_vendor/CMakeLists.txt</a> for more details.</p>
+<ol class="arabic simple">
+<li><p>Clone the repository</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>~/ws_rmw_zenoh/src<span class="w"> </span>-p<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/ws_rmw_zenoh/src
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ros2/rmw_zenoh.git<span class="w"> </span>-b<span class="w"> </span>jazzy
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Install dependencies:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/ws_rmw_zenoh
+rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>--rosdistro<span class="w"> </span>jazzy<span class="w"> </span>-y
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Build the workspace using Colcon:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+colcon<span class="w"> </span>build<span class="w"> </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+</pre></div>
+</div>
+</section>
+<section id="switch-to-rmw-zenoh-cpp">
+<h2>Switch to rmw_zenoh_cpp<a class="headerlink" href="#switch-to-rmw-zenoh-cpp" title="Link to this heading"></a></h2>
+<p>Switch from other rmw to rmw_zenoh_cpp by specifying the environment variable.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_zenoh_cpp
+</pre></div>
+</div>
+</section>
+<section id="run-the-talker-and-listener">
+<h2>Run the talker and listener<a class="headerlink" href="#run-the-talker-and-listener" title="Link to this heading"></a></h2>
+<p>Now run <code class="docutils literal notranslate"><span class="pre">talker</span></code> and <code class="docutils literal notranslate"><span class="pre">listener</span></code> to test Zenoh.</p>
+<p>Start the Zenoh router</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># terminal 1</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>rmw_zenoh_cpp<span class="w"> </span>rmw_zenohd
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Without the Zenoh router, nodes will not be able to discover each other since multicast discovery is disabled by default in the node’s session config.
+Instead, nodes will receive discovery information about other peers via the Zenoh router’s gossip functionality.</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># terminal 2</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_zenoh_cpp
+<span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># terminal 3</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_zenoh_cpp
+<span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>listener
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remember to source your ROS 2 setup script before running these commands.</p>
+</div>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Non-DDS-Implementations.html" class="btn btn-neutral float-left" title="Non-DDS-Implementations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../ROS-2-Mirrors.html" class="btn btn-neutral float-right" title="Mirrors" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

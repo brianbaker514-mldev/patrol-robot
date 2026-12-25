@@ -1,0 +1,487 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creating and using plugins (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Beginner-Client-Libraries/Pluginlib.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Intermediate" href="../Intermediate.html" />
+    <link rel="prev" title="Using ros2doctor to identify issues" href="Getting-Started-With-Ros2doctor.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Colcon-Tutorial.html">Using <code class="docutils literal notranslate"><span class="pre">colcon</span></code> to build packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-A-Workspace/Creating-A-Workspace.html">Creating a workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-Your-First-ROS2-Package.html">Creating a package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-A-Simple-Cpp-Publisher-And-Subscriber.html">Writing a simple publisher and subscriber (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-A-Simple-Py-Publisher-And-Subscriber.html">Writing a simple publisher and subscriber (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-A-Simple-Cpp-Service-And-Client.html">Writing a simple service and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-A-Simple-Py-Service-And-Client.html">Writing a simple service and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Custom-ROS2-Interfaces.html">Creating custom msg and srv files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Single-Package-Define-And-Use-Interface.html">Implementing custom interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Parameters-In-A-Class-CPP.html">Using parameters in a class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Parameters-In-A-Class-Python.html">Using parameters in a class (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Getting-Started-With-Ros2doctor.html">Using <code class="docutils literal notranslate"><span class="pre">ros2doctor</span></code> to identify issues</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Creating and using plugins (C++)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+      <li class="breadcrumb-item active">Creating and using plugins (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="creating-and-using-plugins-c">
+<h1>Creating and using plugins (C++)<a class="headerlink" href="#creating-and-using-plugins-c" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn to create and load a simple plugin using <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code>.</p>
+<p><strong>Tutorial level:</strong> Beginner</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-the-base-class-package" id="id4">1 Create the Base Class Package</a></p></li>
+<li><p><a class="reference internal" href="#create-the-plugin-package" id="id5">2 Create the Plugin Package</a></p>
+<ul>
+<li><p><a class="reference internal" href="#source-code-for-the-plugins" id="id6">2.1 Source code for the plugins</a></p></li>
+<li><p><a class="reference internal" href="#plugin-declaration-xml" id="id7">2.2 Plugin Declaration XML</a></p></li>
+<li><p><a class="reference internal" href="#cmake-plugin-declaration" id="id8">2.3 CMake Plugin Declaration</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#use-the-plugins" id="id9">3 Use the Plugins</a></p></li>
+<li><p><a class="reference internal" href="#build-and-run" id="id10">4 Build and run</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id11">Summary</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>This tutorial is derived from <a class="reference external" href="http://wiki.ros.org/pluginlib">http://wiki.ros.org/pluginlib</a> and <a class="reference external" href="http://wiki.ros.org/pluginlib/Tutorials/Writing%20and%20Using%20a%20Simple%20Plugin">Writing and Using a Simple Plugin Tutorial</a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> is a C++ library for loading and unloading plugins from within a ROS package.
+Plugins are dynamically loadable classes that are loaded from a runtime library (i.e. shared object, dynamically linked library).
+With pluginlib, you do not have to explicitly link your application against the library containing the classes – instead <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> can open a library containing exported classes at any point without the application having any prior awareness of the library or the header file containing the class definition.
+Plugins are useful for extending/modifying application behavior without needing the application source code.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>This tutorial assumes basic C++ knowledge and that you have successfully <a class="reference internal" href="../../Installation.html"><span class="doc">installed ROS 2</span></a>.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<p>In this tutorial, you will create two new packages, one that defines the base class, and another that provides the plugins.
+The base class will define a generic polygon class, and then our plugins will define specific shapes.</p>
+<section id="create-the-base-class-package">
+<h3>1 Create the Base Class Package<a class="headerlink" href="#create-the-base-class-package" title="Link to this heading"></a></h3>
+<p>Create a new empty package in your <code class="docutils literal notranslate"><span class="pre">ros2_ws/src</span></code> folder with the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_cmake<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>--dependencies<span class="w"> </span>pluginlib<span class="w"> </span>--node-name<span class="w"> </span>area_node<span class="w"> </span>polygon_base
+</pre></div>
+</div>
+<p>Open your favorite editor, edit <code class="docutils literal notranslate"><span class="pre">ros2_ws/src/polygon_base/include/polygon_base/regular_polygon.hpp</span></code>, and paste the following inside of it:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef POLYGON_BASE_REGULAR_POLYGON_HPP</span>
+<span class="cp">#define POLYGON_BASE_REGULAR_POLYGON_HPP</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">polygon_base</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">class</span><span class="w"> </span><span class="nc">RegularPolygon</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">      </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">initialize</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">side_length</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">      </span><span class="k">virtual</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">      </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">RegularPolygon</span><span class="p">(){}</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="o">:</span>
+<span class="w">      </span><span class="n">RegularPolygon</span><span class="p">(){}</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace polygon_base</span>
+
+<span class="cp">#endif  </span><span class="c1">// POLYGON_BASE_REGULAR_POLYGON_HPP</span>
+</pre></div>
+</div>
+<p>The code above creates an abstract class called <code class="docutils literal notranslate"><span class="pre">RegularPolygon</span></code>.
+One thing to notice is the presence of the initialize method.
+With <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code>, a constructor without parameters is required, so if any parameters to the class are needed, we use the initialize method to pass them to the object.</p>
+<p>We need to make this header available to other classes by exporting it as an interface library.
+To do so, open <code class="docutils literal notranslate"><span class="pre">~/ros2_ws/src/polygon_base/CMakeLists.txt</span></code> for editing
+and add the following lines after the <code class="docutils literal notranslate"><span class="pre">find_package(pluginlib</span> <span class="pre">REQUIRED)</span></code> command:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># Library (this will be used as the base class for plugins)</span>
+<span class="nb">add_library</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">INTERFACE</span><span class="p">)</span>
+<span class="nb">add_library</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="s">::</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">ALIAS</span><span class="w"> </span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">target_compile_features</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">INTERFACE</span><span class="w"> </span><span class="s">c_std_99</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">INTERFACE</span>
+<span class="w">  </span><span class="o">$&lt;</span><span class="nv">BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="o">$&lt;</span><span class="nv">INSTALL_INTERFACE:include/${PROJECT_NAME}</span><span class="o">&gt;</span>
+<span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">INTERFACE</span><span class="w"> </span><span class="o">${</span><span class="nv">pluginlib_TARGETS</span><span class="o">}</span><span class="p">)</span>
+
+<span class="c"># Install headers</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span><span class="w"> </span><span class="s">include/</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">include/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+
+<span class="c"># Install library and export targets</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="w">  </span><span class="s">EXPORT</span><span class="w"> </span><span class="s">export_</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="w">  </span><span class="s">ARCHIVE</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">  </span><span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">  </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span>
+<span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">EXPORT</span><span class="w"> </span><span class="s">export_</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="w">  </span><span class="s">NAMESPACE</span><span class="w"> </span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="s">::</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="s">/cmake</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>And add this commands before the <code class="docutils literal notranslate"><span class="pre">ament_package</span></code> command:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># Export old-style CMake variables</span>
+<span class="nb">ament_export_include_directories</span><span class="p">(</span>
+<span class="w">  </span><span class="s">include</span>
+<span class="p">)</span>
+
+<span class="c"># Export modern CMake targets</span>
+<span class="nb">ament_export_targets</span><span class="p">(</span>
+<span class="w">  </span><span class="s">export_</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>We will return to this package later to write our test node.</p>
+</section>
+<section id="create-the-plugin-package">
+<h3>2 Create the Plugin Package<a class="headerlink" href="#create-the-plugin-package" title="Link to this heading"></a></h3>
+<p>Now we’re going to write two non-virtual implementations of our abstract class.
+Create a second empty package in your <code class="docutils literal notranslate"><span class="pre">ros2_ws/src</span></code> folder with the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_cmake<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>--dependencies<span class="w"> </span>polygon_base<span class="w"> </span>pluginlib<span class="w"> </span>--library-name<span class="w"> </span>polygon_plugins<span class="w"> </span>polygon_plugins
+</pre></div>
+</div>
+<section id="source-code-for-the-plugins">
+<h4>2.1 Source code for the plugins<a class="headerlink" href="#source-code-for-the-plugins" title="Link to this heading"></a></h4>
+<p>Open <code class="docutils literal notranslate"><span class="pre">ros2_ws/src/polygon_plugins/src/polygon_plugins.cpp</span></code> for editing, and paste the following inside of it:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;polygon_base/regular_polygon.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">polygon_plugins</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">      </span><span class="kt">void</span><span class="w"> </span><span class="n">initialize</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">side_length</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="n">side_length_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">side_length</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">side_length_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">side_length_</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="o">:</span>
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">side_length_</span><span class="p">;</span>
+<span class="w">  </span><span class="p">};</span>
+
+<span class="w">  </span><span class="k">class</span><span class="w"> </span><span class="nc">Triangle</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">      </span><span class="kt">void</span><span class="w"> </span><span class="n">initialize</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">side_length</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="n">side_length_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">side_length</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">side_length_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">getHeight</span><span class="p">();</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">getHeight</span><span class="p">()</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">sqrt</span><span class="p">((</span><span class="n">side_length_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">side_length_</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">((</span><span class="n">side_length_</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">side_length_</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)));</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="o">:</span>
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">side_length_</span><span class="p">;</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pluginlib/class_list_macros.hpp&gt;</span>
+
+<span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span><span class="n">polygon_plugins</span><span class="o">::</span><span class="n">Square</span><span class="p">,</span><span class="w"> </span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span><span class="p">)</span>
+<span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span><span class="n">polygon_plugins</span><span class="o">::</span><span class="n">Triangle</span><span class="p">,</span><span class="w"> </span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The implementation of the Square and Triangle classes is fairly straightforward: save the side length, and use it to calculate the area.
+The only piece that is pluginlib specific is the last three lines, which invokes some magical macros that register the classes as actual plugins.
+Let’s go through the arguments to the <code class="docutils literal notranslate"><span class="pre">PLUGINLIB_EXPORT_CLASS</span></code> macro:</p>
+<ol class="arabic simple">
+<li><p>The fully-qualified type of the plugin class, in this case, <code class="docutils literal notranslate"><span class="pre">polygon_plugins::Square</span></code>.</p></li>
+<li><p>The fully-qualified type of the base class, in this case, <code class="docutils literal notranslate"><span class="pre">polygon_base::RegularPolygon</span></code>.</p></li>
+</ol>
+</section>
+<section id="plugin-declaration-xml">
+<h4>2.2 Plugin Declaration XML<a class="headerlink" href="#plugin-declaration-xml" title="Link to this heading"></a></h4>
+<p>The steps above enable plugin instances to be created when the containing library is loaded, but the plugin loader still needs a way to find that library and to know what to reference within that library.
+To this end, we’ll also create an XML file that, along with a special export line in the package manifest, makes all the necessary information about our plugins available to the ROS toolchain.</p>
+<p>Create <code class="docutils literal notranslate"><span class="pre">ros2_ws/src/polygon_plugins/plugins.xml</span></code> with the following code:</p>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;library</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;polygon_plugins&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;polygon_plugins::Square&quot;</span><span class="w"> </span><span class="na">base_class_type=</span><span class="s">&quot;polygon_base::RegularPolygon&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;description&gt;</span>This<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>square<span class="w"> </span>plugin.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/class&gt;</span>
+<span class="w">  </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;polygon_plugins::Triangle&quot;</span><span class="w"> </span><span class="na">base_class_type=</span><span class="s">&quot;polygon_base::RegularPolygon&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;awesome_triangle&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;description&gt;</span>This<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>triangle<span class="w"> </span>plugin.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/class&gt;</span>
+<span class="nt">&lt;/library&gt;</span>
+</pre></div>
+</div>
+<p>A couple things to note:</p>
+<ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">library</span></code> tag gives the relative path to a library that contains the plugins that we want to export.
+In ROS 2, that is just the name of the library.
+In ROS 1, it contained the prefix <code class="docutils literal notranslate"><span class="pre">lib</span></code> or sometimes <code class="docutils literal notranslate"><span class="pre">lib/lib</span></code> (i.e. <code class="docutils literal notranslate"><span class="pre">lib/libpolygon_plugins</span></code>), but here it is simpler.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">class</span></code> tag declares a plugin that we want to export from our library.
+Let’s go through its parameters:</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>: The fully qualified type of the plugin.
+For us, that’s <code class="docutils literal notranslate"><span class="pre">polygon_plugins::Square</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_class</span></code>: The fully qualified base class type for the plugin.
+For us, that’s <code class="docutils literal notranslate"><span class="pre">polygon_base::RegularPolygon</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code>: A description of the plugin and what it does.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (optional): A lookup name (i.e. magic name) used by the class loader.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="cmake-plugin-declaration">
+<h4>2.3 CMake Plugin Declaration<a class="headerlink" href="#cmake-plugin-declaration" title="Link to this heading"></a></h4>
+<p>The last step is to export your plugins via <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.
+This is a change from ROS 1, where the exporting was done via <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>.
+Add the following line to your <code class="docutils literal notranslate"><span class="pre">ros2_ws/src/polygon_plugins/CMakeLists.txt</span></code> after the line reading <code class="docutils literal notranslate"><span class="pre">find_package(pluginlib</span> <span class="pre">REQUIRED)</span></code>:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">pluginlib_export_plugin_description_file</span><span class="p">(</span><span class="s">polygon_base</span><span class="w"> </span><span class="s">plugins.xml</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The arguments to the <code class="docutils literal notranslate"><span class="pre">pluginlib_export_plugin_description_file</span></code> command are:</p>
+<ol class="arabic simple">
+<li><p>The package with the base class, i.e. <code class="docutils literal notranslate"><span class="pre">polygon_base</span></code>.</p></li>
+<li><p>The relative path to the Plugin Declaration xml, i.e. <code class="docutils literal notranslate"><span class="pre">plugins.xml</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<section id="use-the-plugins">
+<h3>3 Use the Plugins<a class="headerlink" href="#use-the-plugins" title="Link to this heading"></a></h3>
+<p>Now it’s time to use the plugins.
+This can be done in any package, but here we’re going to do it in the base package.
+Edit <code class="docutils literal notranslate"><span class="pre">ros2_ws/src/polygon_base/src/area_node.cpp</span></code> to contain the following:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pluginlib/class_loader.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;polygon_base/regular_polygon.hpp&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// To avoid unused parameter warnings</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">argc</span><span class="p">;</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="n">argv</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">pluginlib</span><span class="o">::</span><span class="n">ClassLoader</span><span class="o">&lt;</span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span><span class="o">&gt;</span><span class="w"> </span><span class="n">poly_loader</span><span class="p">(</span><span class="s">&quot;polygon_base&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;polygon_base::RegularPolygon&quot;</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">try</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span><span class="o">&gt;</span><span class="w"> </span><span class="n">triangle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">poly_loader</span><span class="p">.</span><span class="n">createSharedInstance</span><span class="p">(</span><span class="s">&quot;awesome_triangle&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">triangle</span><span class="o">-&gt;</span><span class="n">initialize</span><span class="p">(</span><span class="mf">10.0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">polygon_base</span><span class="o">::</span><span class="n">RegularPolygon</span><span class="o">&gt;</span><span class="w"> </span><span class="n">square</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">poly_loader</span><span class="p">.</span><span class="n">createSharedInstance</span><span class="p">(</span><span class="s">&quot;polygon_plugins::Square&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">square</span><span class="o">-&gt;</span><span class="n">initialize</span><span class="p">(</span><span class="mf">10.0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Triangle area: %.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">triangle</span><span class="o">-&gt;</span><span class="n">area</span><span class="p">());</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Square area: %.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">square</span><span class="o">-&gt;</span><span class="n">area</span><span class="p">());</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">catch</span><span class="p">(</span><span class="n">pluginlib</span><span class="o">::</span><span class="n">PluginlibException</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;The plugin failed to load for some reason. Error: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">ClassLoader</span></code> is the key class to understand, defined in the <code class="docutils literal notranslate"><span class="pre">class_loader.hpp</span></code> <a class="reference external" href="https://github.com/ros/pluginlib/blob/ros2/pluginlib/include/pluginlib/class_loader.hpp">header file</a>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>It is templated with the base class, i.e. <code class="docutils literal notranslate"><span class="pre">polygon_base::RegularPolygon</span></code>.</p></li>
+<li><p>The first argument is a string for the package name of the base class, i.e. <code class="docutils literal notranslate"><span class="pre">polygon_base</span></code>.</p></li>
+<li><p>The second argument is a string with the fully qualified base class type for the plugin, i.e. <code class="docutils literal notranslate"><span class="pre">polygon_base::RegularPolygon</span></code>.</p></li>
+</ul>
+</div></blockquote>
+<p>There are a number of ways to instantiate an instance of the class.
+In this example, we’re using shared pointers.
+We just need to call <code class="docutils literal notranslate"><span class="pre">createSharedInstance</span></code> with a reference to the plugin: This can be either the fully-qualified type of the plugin class (the <code class="docutils literal notranslate"><span class="pre">type</span></code> attribute of the declaration XML file, e.g. <code class="docutils literal notranslate"><span class="pre">polygon_plugins::Square</span></code>), or the optional magic name (the <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute of the declaration XML file, e.g., <code class="docutils literal notranslate"><span class="pre">awesome_triangle</span></code>).</p>
+<p>Important note: the <code class="docutils literal notranslate"><span class="pre">polygon_base</span></code> package in which this node is defined does NOT depend on the <code class="docutils literal notranslate"><span class="pre">polygon_plugins</span></code> class.
+The plugins will be loaded dynamically without any dependency needing to be declared.
+Furthermore, we’re instantiating the classes with hardcoded plugin names, but you can also do so dynamically with parameters, etc.</p>
+</section>
+<section id="build-and-run">
+<h3>4 Build and run<a class="headerlink" href="#build-and-run" title="Link to this heading"></a></h3>
+<p>Navigate back to the root of your workspace, <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>, and build your new packages:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>polygon_base<span class="w"> </span>polygon_plugins
+</pre></div>
+</div>
+<p>From <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>, be sure to source the setup files:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>.<span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>install/setup.bat
+</pre></div>
+</div>
+</div></div>
+<p>The <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">plugin</span></code> command is provided by the <code class="docutils literal notranslate"><span class="pre">ros2plugin</span></code> package.
+If this command is unavailable on a Debian package installation, install it with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-ros2plugin
+</pre></div>
+</div>
+<p>You can verify that your plugins were successfully registered by listing them:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>plugin<span class="w"> </span>list
+<span class="go">polygon_plugins:</span>
+<span class="go">   Plugin(name=&#39;polygon_plugins::Square&#39;, type=&#39;polygon_plugins::Square&#39;, base=&#39;polygon_base::RegularPolygon&#39;)</span>
+<span class="go">   Plugin(name=&#39;polygon_plugins::Triangle&#39;, type=&#39;polygon_plugins::Triangle&#39;, base=&#39;polygon_base::RegularPolygon&#39;)</span>
+</pre></div>
+</div>
+<p>Now run the node:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>polygon_base<span class="w"> </span>area_node
+<span class="go">Triangle area: 43.30</span>
+<span class="go">Square area: 100.00</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>Congratulations!
+You’ve just written and used your first plugins.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Getting-Started-With-Ros2doctor.html" class="btn btn-neutral float-left" title="Using ros2doctor to identify issues" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Intermediate.html" class="btn btn-neutral float-right" title="Intermediate" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

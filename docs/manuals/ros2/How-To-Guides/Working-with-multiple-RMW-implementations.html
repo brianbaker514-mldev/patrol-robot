@@ -1,0 +1,309 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working with multiple ROS 2 middleware implementations &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Working-with-multiple-RMW-implementations.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Cross-compilation" href="Cross-compilation.html" />
+    <link rel="prev" title="rosbag2: Overriding QoS Policies" href="Overriding-QoS-Policies-For-Recording-And-Playback.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launching-composable-nodes.html">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">Working with multiple ROS 2 middleware implementations</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="working-with-multiple-ros-2-middleware-implementations">
+<h1>Working with multiple ROS 2 middleware implementations<a class="headerlink" href="#working-with-multiple-ros-2-middleware-implementations" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#prerequisites" id="id1">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#specifying-rmw-implementations" id="id2">Specifying RMW implementations</a></p></li>
+<li><p><a class="reference internal" href="#adding-rmw-implementations-to-your-workspace" id="id3">Adding RMW implementations to your workspace</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id4">Troubleshooting</a></p>
+<ul>
+<li><p><a class="reference internal" href="#checking-the-current-rmw" id="id5">Checking the Current RMW</a></p></li>
+<li><p><a class="reference internal" href="#ensuring-use-of-a-particular-rmw-implementation" id="id6">Ensuring use of a particular RMW implementation</a></p></li>
+<li><p><a class="reference internal" href="#rti-connext-on-osx-failure-due-to-insufficient-shared-memory-kernel-settings" id="id7">RTI Connext on OSX: Failure due to insufficient shared memory kernel settings</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<p>This page explains the default RMW implementation and how to specify an alternative.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>You should have already read the <a class="reference internal" href="../Concepts/Intermediate/About-Different-Middleware-Vendors.html"><span class="doc">DDS and ROS middleware implementations page</span></a>.</p>
+</section>
+<section id="specifying-rmw-implementations">
+<h2>Specifying RMW implementations<a class="headerlink" href="#specifying-rmw-implementations" title="Link to this heading"></a></h2>
+<p>To have multiple RMW implementations available for use you must have installed the ROS 2 binaries and any additional dependencies for specific RMW implementations, or built ROS 2 from source with multiple RMW implementations in the workspace (the RMW implementations are included in the build by default if their compile-time dependencies are met).
+See <a class="reference internal" href="../Installation/RMW-Implementations.html"><span class="doc">Install RMW implementations</span></a>.</p>
+<hr class="docutils" />
+<p>Both C++ and Python nodes support an environment variable <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> that allows the user to select the RMW implementation to use when running ROS 2 applications.</p>
+<p>The user may set this variable to a specific implementation identifier, such as <code class="docutils literal notranslate"><span class="pre">rmw_cyclonedds_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_fastrtps_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmw_connextdds</span></code>, or <code class="docutils literal notranslate"><span class="pre">rmw_gurumdds_cpp</span></code>.</p>
+<p>For example, to run the talker demo using the C++ talker and Python listener with the Connext RMW implementation:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>Run in one terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</pre></div>
+</div>
+<p>Run in another terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_py<span class="w"> </span>listener
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><p>Run in one terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</pre></div>
+</div>
+<p>Run in another terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_py<span class="w"> </span>listener
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>Run in one terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">set</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</pre></div>
+</div>
+<p>Run in another terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">set</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_py<span class="w"> </span>listener
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="adding-rmw-implementations-to-your-workspace">
+<h2>Adding RMW implementations to your workspace<a class="headerlink" href="#adding-rmw-implementations-to-your-workspace" title="Link to this heading"></a></h2>
+<p>Additional DDS and RMW implementations can be added to your workspace by installing the necessary dependencies and rebuilding the workspace.
+See the <a class="reference internal" href="../Installation/RMW-Implementations.html"><span class="doc">RMW implementations</span></a> page for more information about installing the available DDS options.</p>
+<p>Suppose that you have built your ROS 2 workspace with only Fast DDS installed and therefore only the Fast DDS RMW implementation built.
+The last time your workspace was built, any other RMW implementation packages, <code class="docutils literal notranslate"><span class="pre">rmw_connextdds</span></code> for example, were probably unable to find installations of the relevant DDS implementations.
+If you then install an additional DDS implementation, Connext for example, you will need to re-trigger the check for a Connext installation that occurs when the Connext RMW implementation is being built.
+You can do this by specifying the <code class="docutils literal notranslate"><span class="pre">--cmake-clean-cache</span></code> flag on your next workspace build, and you should see that the RMW implementation package then gets built for the newly installed DDS implementation.</p>
+<p>It is possible to run into a problem when “rebuilding” the workspace with an additional RMW implementation using the <code class="docutils literal notranslate"><span class="pre">--cmake-clean-cache</span></code> option where the build complains about the default RMW implementation changing.
+To resolve this, you can either set the default implementation to what is was before with the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> CMake argument or you can delete the build folder for packages that complain and continue the build with <code class="docutils literal notranslate"><span class="pre">--packages-start</span> <span class="pre">&lt;package</span> <span class="pre">name&gt;</span></code>.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="checking-the-current-rmw">
+<h3>Checking the Current RMW<a class="headerlink" href="#checking-the-current-rmw" title="Link to this heading"></a></h3>
+<p>To check the RMW that is currently in use you simply check the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable.
+On Linux systems <code class="docutils literal notranslate"><span class="pre">printenv</span></code> prints the full list of environment variables.
+Other operating systems will have other procedures for viewing environment variables.
+If <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> is not in the environment it is safe to assume you are using the default for your ROS distro, otherwise the current RMW is the value listed.
+The default RMW for each ROS Distro can be found in <a class="reference external" href="https://reps.openrobotics.org/rep-2000/#platforms-by-distribution">REP-2000</a>.</p>
+</section>
+<section id="ensuring-use-of-a-particular-rmw-implementation">
+<h3>Ensuring use of a particular RMW implementation<a class="headerlink" href="#ensuring-use-of-a-particular-rmw-implementation" title="Link to this heading"></a></h3>
+<p>If the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable is set to an RMW implementation for which support is not installed, you will see an error message similar to the following if you have only one implementation installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Expected<span class="w"> </span>RMW<span class="w"> </span>implementation<span class="w"> </span>identifier<span class="w"> </span>of<span class="w"> </span><span class="s1">&#39;rmw_connextdds&#39;</span><span class="w"> </span>but<span class="w"> </span>instead<span class="w"> </span>found<span class="w"> </span><span class="s1">&#39;rmw_fastrtps_cpp&#39;</span>,<span class="w"> </span>exiting<span class="w"> </span>with<span class="w"> </span><span class="m">102</span>.
+</pre></div>
+</div>
+<p>If you have support for multiple RMW implementations installed and you request use of one that is not installed, you will see something similar to:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Error<span class="w"> </span>getting<span class="w"> </span>RMW<span class="w"> </span>implementation<span class="w"> </span>identifier<span class="w"> </span>/<span class="w"> </span>RMW<span class="w"> </span>implementation<span class="w"> </span>not<span class="w"> </span>installed<span class="w"> </span><span class="o">(</span>expected<span class="w"> </span>identifier<span class="w"> </span>of<span class="w"> </span><span class="s1">&#39;rmw_connextdds&#39;</span><span class="o">)</span>,<span class="w"> </span>exiting<span class="w"> </span>with<span class="w"> </span><span class="m">1</span>.
+</pre></div>
+</div>
+<p>If this occurs, double check that your ROS 2 installation includes support for the RMW implementation that you have specified in the <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> environment variable.</p>
+<p>If you want to switch between RMW implementations, verify that the ROS 2 daemon process is not running with the previous RMW implementation to avoid any issues between nodes and command line tools such as <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span></code>.
+For example, if you run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_connextdds<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</pre></div>
+</div>
+<p>and</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>list
+</pre></div>
+</div>
+<p>it will generate a daemon with a Fast DDS implementation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="m">21318</span><span class="w"> </span><span class="m">22</span>.0<span class="w">  </span><span class="m">0</span>.6<span class="w"> </span><span class="m">535896</span><span class="w"> </span><span class="m">55044</span><span class="w"> </span>pts/8<span class="w">    </span>Sl<span class="w">   </span><span class="m">16</span>:14<span class="w">   </span><span class="m">0</span>:00<span class="w"> </span>/usr/bin/python3<span class="w"> </span>/opt/ros/jazzy/bin/_ros2_daemon<span class="w"> </span>--rmw-implementation<span class="w"> </span>rmw_fastrtps_cpp<span class="w"> </span>--ros-domain-id<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>Even if you run the command line tool again with the correct RMW implementation, the daemon’s RMW implementation will not change and the ROS 2 command line tools will fail.</p>
+<p>To solve this, simply stop the daemon process:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>daemon<span class="w"> </span>stop
+</pre></div>
+</div>
+<p>and rerun the ROS 2 command line tool with the correct RMW implementation.</p>
+</section>
+<section id="rti-connext-on-osx-failure-due-to-insufficient-shared-memory-kernel-settings">
+<h3>RTI Connext on OSX: Failure due to insufficient shared memory kernel settings<a class="headerlink" href="#rti-connext-on-osx-failure-due-to-insufficient-shared-memory-kernel-settings" title="Link to this heading"></a></h3>
+<p>If you receive an error message similar to below when running RTI Connext on OSX:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[D0062|ENABLE]DDS_DomainParticipantPresentation_reserve_participant_index_entryports:!enable reserve participant index</span>
+<span class="go">[D0062|ENABLE]DDS_DomainParticipant_reserve_participant_index_entryports:Unusable shared memory transport. For a more in-   depth explanation of the possible problem and solution, please visit https://community.rti.com/kb/osx510.</span>
+</pre></div>
+</div>
+<p>This error is caused by an insufficient number or size of shared memory segments allowed by the operating system.
+As a result, the <code class="docutils literal notranslate"><span class="pre">DomainParticipant</span></code> is unable to allocate enough resources and calculate its participant index which causes the error.</p>
+<p>You can increase the shared memory resources of your machine either temporarily or permanently.</p>
+<p>To increase the settings temporarily, you can run the following commands as user root:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>/usr/sbin/sysctl<span class="w"> </span>-w<span class="w"> </span>kern.sysv.shmmax<span class="o">=</span><span class="m">419430400</span>
+<span class="gp">$ </span>/usr/sbin/sysctl<span class="w"> </span>-w<span class="w"> </span>kern.sysv.shmmin<span class="o">=</span><span class="m">1</span>
+<span class="gp">$ </span>/usr/sbin/sysctl<span class="w"> </span>-w<span class="w"> </span>kern.sysv.shmmni<span class="o">=</span><span class="m">128</span>
+<span class="gp">$ </span>/usr/sbin/sysctl<span class="w"> </span>-w<span class="w"> </span>kern.sysv.shmseg<span class="o">=</span><span class="m">1024</span>
+<span class="gp">$ </span>/usr/sbin/sysctl<span class="w"> </span>-w<span class="w"> </span>kern.sysv.shmall<span class="o">=</span><span class="m">262144</span>
+</pre></div>
+</div>
+<p>To increase the settings permanently, you will need to edit or create the file <code class="docutils literal notranslate"><span class="pre">/etc/sysctl.conf</span></code>.
+Creating or editing this file will require root permissions.
+Either add to your existing <code class="docutils literal notranslate"><span class="pre">etc/sysctl.conf</span></code> file or create <code class="docutils literal notranslate"><span class="pre">/etc/sysctl.conf</span></code> with the following lines:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kern.sysv.shmmax<span class="o">=</span><span class="m">419430400</span>
+kern.sysv.shmmin<span class="o">=</span><span class="m">1</span>
+kern.sysv.shmmni<span class="o">=</span><span class="m">128</span>
+kern.sysv.shmseg<span class="o">=</span><span class="m">1024</span>
+kern.sysv.shmall<span class="o">=</span><span class="m">262144</span>
+</pre></div>
+</div>
+<p>You will need to reboot the machine after modifying this file to have the changes take effect.</p>
+<p>This solution is edited from the RTI Connext community forum.
+See the <a class="reference external" href="https://community.rti.com/kb/osx510">original post</a> for a more detailed explanation.</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Overriding-QoS-Policies-For-Recording-And-Playback.html" class="btn btn-neutral float-left" title="rosbag2: Overriding QoS Policies" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Cross-compilation.html" class="btn btn-neutral float-right" title="Cross-compilation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

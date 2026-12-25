@@ -1,0 +1,265 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a real-time Linux kernel [community-contributed] &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Miscellaneous/Building-Realtime-rt_preempt-kernel-for-ROS-2.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Building a package with Eclipse 2021-06" href="Building-ROS2-Package-with-eclipse-2021-06.html" />
+    <link rel="prev" title="Using Eclipse Oxygen with rviz2 [community-contributed]" href="Eclipse-Oxygen-with-ROS-2-and-rviz2.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Deploying-ROS-2-on-IBM-Cloud.html">Deploying on IBM Cloud Kubernetes [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Eclipse-Oxygen-with-ROS-2-and-rviz2.html">Using Eclipse Oxygen with <code class="docutils literal notranslate"><span class="pre">rviz2</span></code> [community-contributed]</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Building a real-time Linux kernel [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Building-ROS2-Package-with-eclipse-2021-06.html">Building a package with Eclipse 2021-06</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Miscellaneous.html">Miscellaneous</a></li>
+      <li class="breadcrumb-item active">Building a real-time Linux kernel [community-contributed]</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="building-a-real-time-linux-kernel-community-contributed">
+<h1>Building a real-time Linux kernel [community-contributed]<a class="headerlink" href="#building-a-real-time-linux-kernel-community-contributed" title="Link to this heading"></a></h1>
+<p>This tutorial begins with a clean Ubuntu 20.04.1 install on Intel x86_64.
+Actual kernel is 5.4.0-54-generic, but we will install the Latest Stable RT_PREEMPT Version.
+To build the kernel you need at least 30GB free disk space.</p>
+<p>Check <a class="reference external" href="https://wiki.linuxfoundation.org/realtime/start">this wiki</a> for the latest stable version, at the time of writing this is “Latest Stable Version 5.4-rt”.
+If we click on the <a class="reference external" href="http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/">link</a>, we get the exact version.
+Currently it is <code class="docutils literal notranslate"><span class="pre">patch-5.4.78-rt44.patch.gz</span></code>.</p>
+<img alt="../../_images/realtime-kernel-patch-version.png" src="../../_images/realtime-kernel-patch-version.png" />
+<p>We create a directory in our home dir with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>~/kernel
+</pre></div>
+</div>
+<p>and switch into it with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/kernel
+</pre></div>
+</div>
+<p>We can go with a browser to <a class="reference external" href="https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/">this page</a> and see if the version is there.
+You can download it from the site and move it manually from /Downloads to the /kernel folder, or download it using wget by right clicking the link using “copy link location”.
+Example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wget<span class="w"> </span>https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/linux-5.4.78.tar.gz
+</pre></div>
+</div>
+<p>unpack it with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tar<span class="w"> </span>-xzf<span class="w"> </span>linux-5.4.78.tar.gz
+</pre></div>
+</div>
+<p>download rt_preempt patch matching the Kernel version we just downloaded over at <a class="reference external" href="http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/">kernel.org</a></p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wget<span class="w"> </span>http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/older/patch-5.4.78-rt44.patch.gz
+</pre></div>
+</div>
+<p>unpack it with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>gunzip<span class="w"> </span>patch-5.4.78-rt44.patch.gz
+</pre></div>
+</div>
+<p>Then switch into the linux directory with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>linux-5.4.78/
+</pre></div>
+</div>
+<p>and patch the kernel with the realtime patch</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>patch<span class="w"> </span>-p1<span class="w"> </span>&lt;<span class="w"> </span>../patch-5.4.78-rt44.patch
+</pre></div>
+</div>
+<p>We simply want to use the config of our Ubuntu installation, so we get the Ubuntu config with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cp<span class="w"> </span>/boot/config-5.4.0-54-generic<span class="w"> </span>.config
+</pre></div>
+</div>
+<p>Open Software &amp; Updates.
+in the Ubuntu Software menu tick the ‘Source code’ box</p>
+<p>We need some tools to build kernel, install them with</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>build-dep<span class="w"> </span>linux
+<span class="gp">$ </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libncurses-dev<span class="w"> </span>flex<span class="w"> </span>bison<span class="w"> </span>openssl<span class="w"> </span>libssl-dev<span class="w"> </span>dkms<span class="w"> </span>libelf-dev<span class="w"> </span>libudev-dev<span class="w"> </span>libpci-dev<span class="w"> </span>libiberty-dev<span class="w"> </span>autoconf<span class="w"> </span>fakeroot
+</pre></div>
+</div>
+<p>To enable all Ubuntu configurations, we simply use</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>yes<span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>make<span class="w"> </span>oldconfig
+</pre></div>
+</div>
+<p>Then we need to enable rt_preempt in the kernel.
+We call</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>make<span class="w"> </span>menuconfig
+</pre></div>
+</div>
+<p>and set the following</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable CONFIG_PREEMPT_RT</span>
+<span class="w"> </span>-&gt;<span class="w"> </span>General<span class="w"> </span>Setup
+<span class="w">  </span>-&gt;<span class="w"> </span>Preemption<span class="w"> </span>Model<span class="w"> </span><span class="o">(</span>Fully<span class="w"> </span>Preemptible<span class="w"> </span>Kernel<span class="w"> </span><span class="o">(</span>Real-Time<span class="o">))</span>
+<span class="w">   </span><span class="o">(</span>X<span class="o">)</span><span class="w"> </span>Fully<span class="w"> </span>Preemptible<span class="w"> </span>Kernel<span class="w"> </span><span class="o">(</span>Real-Time<span class="o">)</span>
+
+<span class="c1"># Enable CONFIG_HIGH_RES_TIMERS</span>
+<span class="w"> </span>-&gt;<span class="w"> </span>General<span class="w"> </span>setup
+<span class="w">  </span>-&gt;<span class="w"> </span>Timers<span class="w"> </span>subsystem
+<span class="w">   </span><span class="o">[</span>*<span class="o">]</span><span class="w"> </span>High<span class="w"> </span>Resolution<span class="w"> </span>Timer<span class="w"> </span>Support
+
+<span class="c1"># Enable CONFIG_NO_HZ_FULL</span>
+<span class="w"> </span>-&gt;<span class="w"> </span>General<span class="w"> </span>setup
+<span class="w">  </span>-&gt;<span class="w"> </span>Timers<span class="w"> </span>subsystem
+<span class="w">   </span>-&gt;<span class="w"> </span>Timer<span class="w"> </span>tick<span class="w"> </span>handling<span class="w"> </span><span class="o">(</span>Full<span class="w"> </span>dynticks<span class="w"> </span>system<span class="w"> </span><span class="o">(</span>tickless<span class="o">))</span>
+<span class="w">    </span><span class="o">(</span>X<span class="o">)</span><span class="w"> </span>Full<span class="w"> </span>dynticks<span class="w"> </span>system<span class="w"> </span><span class="o">(</span>tickless<span class="o">)</span>
+
+<span class="c1"># Set CONFIG_HZ_1000 (note: this is no longer in the General Setup menu, go back twice)</span>
+<span class="w"> </span>-&gt;<span class="w"> </span>Processor<span class="w"> </span><span class="nb">type</span><span class="w"> </span>and<span class="w"> </span>features
+<span class="w">  </span>-&gt;<span class="w"> </span>Timer<span class="w"> </span>frequency<span class="w"> </span><span class="o">(</span><span class="m">1000</span><span class="w"> </span>HZ<span class="o">)</span>
+<span class="w">   </span><span class="o">(</span>X<span class="o">)</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span>HZ
+
+<span class="c1"># Set CPU_FREQ_DEFAULT_GOV_PERFORMANCE [=y]</span>
+<span class="w"> </span>-&gt;<span class="w">  </span>Power<span class="w"> </span>management<span class="w"> </span>and<span class="w"> </span>ACPI<span class="w"> </span>options
+<span class="w">  </span>-&gt;<span class="w"> </span>CPU<span class="w"> </span>Frequency<span class="w"> </span>scaling
+<span class="w">   </span>-&gt;<span class="w"> </span>CPU<span class="w"> </span>Frequency<span class="w"> </span>scaling<span class="w"> </span><span class="o">(</span>CPU_FREQ<span class="w"> </span><span class="o">[=</span>y<span class="o">])</span>
+<span class="w">    </span>-&gt;<span class="w"> </span>Default<span class="w"> </span>CPUFreq<span class="w"> </span>governor<span class="w"> </span><span class="o">(</span>&lt;choice&gt;<span class="w"> </span><span class="o">[=</span>y<span class="o">])</span>
+<span class="w">     </span><span class="o">(</span>X<span class="o">)</span><span class="w"> </span>performance
+</pre></div>
+</div>
+<p>Save and exit menuconfig.
+Now we’re going to build the kernel which will take quite some time.
+(10-30min on a modern cpu)</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>make<span class="w"> </span>-j<span class="w"> </span><span class="sb">`</span>nproc<span class="sb">`</span><span class="w"> </span>deb-pkg
+</pre></div>
+</div>
+<p>After the build is finished check the deb packages</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ls<span class="w"> </span>../*deb
+<span class="go">../linux-headers-5.4.78-rt41_5.4.78-rt44-1_amd64.deb  ../linux-image-5.4.78-rt44-dbg_5.4.78-rt44-1_amd64.deb</span>
+<span class="go">../linux-image-5.4.78-rt41_5.4.78-rt44-1_amd64.deb    ../linux-libc-dev_5.4.78-rt44-1_amd64.deb</span>
+</pre></div>
+</div>
+<p>Then we install all kernel deb packages</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>../*.deb
+</pre></div>
+</div>
+<p>Now the real time kernel should be installed.
+Reboot the system:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>reboot
+</pre></div>
+</div>
+<p>And check the new kernel version:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uname<span class="w"> </span>-a
+<span class="go">Linux ros2host 5.4.78-rt44 #1 SMP PREEMPT_RT Fri Nov 6 10:37:59 CET 2020 x86_64 xx</span>
+</pre></div>
+</div>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Eclipse-Oxygen-with-ROS-2-and-rviz2.html" class="btn btn-neutral float-left" title="Using Eclipse Oxygen with rviz2 [community-contributed]" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Building-ROS2-Package-with-eclipse-2021-06.html" class="btn btn-neutral float-right" title="Building a package with Eclipse 2021-06" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

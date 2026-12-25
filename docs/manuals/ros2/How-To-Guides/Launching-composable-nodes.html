@@ -1,0 +1,426 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using ROS 2 launch to launch composable nodes &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/How-To-Guides/Launching-composable-nodes.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Passing ROS arguments to nodes via the command-line" href="Node-arguments.html" />
+    <link rel="prev" title="Using XML, YAML, and Python for ROS 2 Launch Files" href="Launch-file-different-formats.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Installation-Troubleshooting.html">Installation troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Developing-a-ROS-2-Package.html">Developing a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Documenting-a-ROS-2-Package.html">Documenting a ROS 2 package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Documentation.html">ament_cmake user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Ament-CMake-Python-Documentation.html">ament_cmake_python user documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Migrating-from-ROS1.html">Migrating from ROS 1 to ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Launch-file-different-formats.html">Using XML, YAML, and Python for ROS 2 Launch Files</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Using ROS 2 launch to launch composable nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Node-arguments.html">Passing ROS arguments to nodes via the command-line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Sync-Vs-Async.html">Synchronous vs. asynchronous service clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DDS-tuning.html">DDS tuning information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Overriding-QoS-Policies-For-Recording-And-Playback.html">rosbag2: Overriding QoS Policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Working-with-multiple-RMW-implementations.html">Working with multiple ROS 2 middleware implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Cross-compilation.html">Cross-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Releasing/Releasing-a-Package.html">Releasing a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Python-Packages.html">Using Python Packages with ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Run-2-nodes-in-single-or-separate-docker-containers.html">Running ROS 2 nodes in Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Visualizing-ROS-2-Data-With-Foxglove-Studio.html">Visualizing ROS 2 data with Foxglove Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Core-maintainer-guide.html">ROS 2 Core Maintainer Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-a-Custom-Deb-Package.html">Building a custom deb package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Building-ROS-2-with-Tracing.html">Building ROS 2 with tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Variants.html">Using variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros2-param.html">Using the <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span></code> command-line tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-ros1_bridge-Jammy-upstream.html">Using <code class="docutils literal notranslate"><span class="pre">ros1_bridge</span></code> with upstream ROS on Ubuntu 22.04</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configure-ZeroCopy-loaned-messages.html">Configure Zero Copy Loaned Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installing-on-Raspberry-Pi.html">ROS 2 on Raspberry Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-callback-groups.html">Using Callback Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting-Backtraces-in-ROS-2.html">Getting Backtraces in ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-IDEs.html">IDEs and Debugging [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Setup-ROS-2-with-VSCode-and-Docker-Container.html">Setup ROS 2 with VSCode and Docker [community-contributed]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Using-Custom-Rosdistro.html">Using Custom Rosdistro Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../How-To-Guides.html">How-to Guides</a></li>
+      <li class="breadcrumb-item active">Using ROS 2 launch to launch composable nodes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-ros-2-launch-to-launch-composable-nodes">
+<h1>Using ROS 2 launch to launch composable nodes<a class="headerlink" href="#using-ros-2-launch-to-launch-composable-nodes" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#setup" id="id1">Setup</a></p></li>
+<li><p><a class="reference internal" href="#launch-file-examples" id="id2">Launch file examples</a></p></li>
+<li><p><a class="reference internal" href="#loading-composable-nodes-into-an-existing-container" id="id3">Loading composable nodes into an existing container</a></p></li>
+<li><p><a class="reference internal" href="#using-the-launch-files-from-the-command-line" id="id4">Using the Launch files from the command-line</a></p></li>
+<li><p><a class="reference internal" href="#intra-process-communications" id="id5">Intra-process communications</a></p></li>
+<li><p><a class="reference internal" href="#xml-yaml-or-python-which-should-i-use" id="id6">XML, YAML, or Python: Which should I use?</a></p></li>
+</ul>
+</nav>
+<p>In the <a class="reference internal" href="../Tutorials/Intermediate/Composition.html"><span class="doc">Composition tutorial</span></a>, you learned about composable nodes and how to use them from the command-line.
+In the <a class="reference internal" href="../Tutorials/Intermediate/Launch/Launch-Main.html"><span class="doc">Launch tutorials</span></a>, you learned about launch files and how to use them to manage multiple nodes.</p>
+<p>This guide will combine the above two topics and teach you how to write launch files for composable nodes.</p>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="../Installation.html"><span class="doc">installation instructions</span></a> for details on installing ROS 2.</p>
+<p>If you’ve installed ROS 2 from packages, ensure that you have <code class="docutils literal notranslate"><span class="pre">ros-jazzy-image-tools</span></code> installed.
+If you downloaded the archive or built ROS 2 from source, it will already be part of the installation.</p>
+</section>
+<section id="launch-file-examples">
+<h2>Launch file examples<a class="headerlink" href="#launch-file-examples" title="Link to this heading"></a></h2>
+<p>Below is a launch file that launches composable nodes in XML, YAML, and Python.
+The launch files all do the following:</p>
+<ul class="simple">
+<li><p>Instantiate a cam2image composable node with remappings, custom parameters, and extra arguments</p></li>
+<li><p>Instantiate a showimage composable node with remappings, custom parameters, and extra arguments</p></li>
+</ul>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-WE1M" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-WE1M" name="WE1M" role="tab" tabindex="0">XML</button><button aria-controls="panel-0-WUFNTA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-WUFNTA==" name="WUFNTA==" role="tab" tabindex="-1">YAML</button><button aria-controls="panel-0-UHl0aG9u" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="-1">Python</button></div><div aria-labelledby="tab-0-WE1M" class="sphinx-tabs-panel group-tab" id="panel-0-WE1M" name="WE1M" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="nt">&lt;launch&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node_container</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;rclcpp_components&quot;</span><span class="w"> </span><span class="na">exec=</span><span class="s">&quot;component_container&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;image_container&quot;</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;composable_node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;image_tools&quot;</span><span class="w"> </span><span class="na">plugin=</span><span class="s">&quot;image_tools::Cam2Image&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;cam2image&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">from=</span><span class="s">&quot;/image&quot;</span><span class="w"> </span><span class="na">to=</span><span class="s">&quot;/burgerimage&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;width&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;320&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;height&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;240&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;burger_mode&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;history&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;keep_last&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;extra_arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;use_intra_process_comms&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/composable_node&gt;</span>
+<span class="w">    </span><span class="nt">&lt;composable_node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;image_tools&quot;</span><span class="w"> </span><span class="na">plugin=</span><span class="s">&quot;image_tools::ShowImage&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;showimage&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">from=</span><span class="s">&quot;/image&quot;</span><span class="w"> </span><span class="na">to=</span><span class="s">&quot;/burgerimage&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;history&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;keep_last&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;extra_arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;use_intra_process_comms&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/composable_node&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/node_container&gt;</span>
+<span class="nt">&lt;/launch&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-WUFNTA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-WUFNTA==" name="WUFNTA==" role="tabpanel" tabindex="0"><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">%YAML</span><span class="w"> </span><span class="m">1.2</span>
+<span class="nn">---</span>
+<span class="nt">launch</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">node_container</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rclcpp_components</span>
+<span class="w">      </span><span class="nt">exec</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">component_container</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_container</span>
+<span class="w">      </span><span class="nt">composable_node</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools</span>
+<span class="w">          </span><span class="nt">plugin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools::Cam2Image</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cam2image</span>
+<span class="w">          </span><span class="nt">remap</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/image</span>
+<span class="w">              </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/burgerimage</span>
+<span class="w">          </span><span class="nt">param</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">width</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">320</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">height</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">240</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">burger_mode</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">history</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">keep_last</span>
+<span class="w">          </span><span class="nt">extra_arg</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">use_intra_process_comms</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools</span>
+<span class="w">          </span><span class="nt">plugin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools::ShowImage</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">showimage</span>
+<span class="w">          </span><span class="nt">remap</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/image</span>
+<span class="w">              </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/burgerimage</span>
+<span class="w">          </span><span class="nt">param</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">history</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">keep_last</span>
+<span class="w">          </span><span class="nt">extra_arg</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">use_intra_process_comms</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">launch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComposableNodeContainer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.descriptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComposableNode</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate launch description with multiple components.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">launch</span><span class="o">.</span><span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">ComposableNodeContainer</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;image_container&#39;</span><span class="p">,</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;rclcpp_components&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;component_container&#39;</span><span class="p">,</span>
+            <span class="n">composable_node_descriptions</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">ComposableNode</span><span class="p">(</span>
+                    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;image_tools&#39;</span><span class="p">,</span>
+                    <span class="n">plugin</span><span class="o">=</span><span class="s1">&#39;image_tools::Cam2Image&#39;</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;cam2image&#39;</span><span class="p">,</span>
+                    <span class="n">remappings</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;/image&#39;</span><span class="p">,</span> <span class="s1">&#39;/burgerimage&#39;</span><span class="p">)],</span>
+                    <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span>
+                        <span class="s1">&#39;width&#39;</span><span class="p">:</span> <span class="mi">320</span><span class="p">,</span>
+                        <span class="s1">&#39;height&#39;</span><span class="p">:</span> <span class="mi">240</span><span class="p">,</span>
+                        <span class="s1">&#39;burger_mode&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                        <span class="s1">&#39;history&#39;</span><span class="p">:</span> <span class="s1">&#39;keep_last&#39;</span><span class="p">}],</span>
+                    <span class="n">extra_arguments</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;use_intra_process_comms&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}]),</span>
+                <span class="n">ComposableNode</span><span class="p">(</span>
+                    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;image_tools&#39;</span><span class="p">,</span>
+                    <span class="n">plugin</span><span class="o">=</span><span class="s1">&#39;image_tools::ShowImage&#39;</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;showimage&#39;</span><span class="p">,</span>
+                    <span class="n">remappings</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;/image&#39;</span><span class="p">,</span> <span class="s1">&#39;/burgerimage&#39;</span><span class="p">)],</span>
+                    <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;history&#39;</span><span class="p">:</span> <span class="s1">&#39;keep_last&#39;</span><span class="p">}],</span>
+                    <span class="n">extra_arguments</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;use_intra_process_comms&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}])</span>
+            <span class="p">],</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="loading-composable-nodes-into-an-existing-container">
+<h2>Loading composable nodes into an existing container<a class="headerlink" href="#loading-composable-nodes-into-an-existing-container" title="Link to this heading"></a></h2>
+<p>Containers can sometimes be launched by other launch files or from a commandline.
+In that case, you need to add your components to an existing container.
+For this, you may use <code class="docutils literal notranslate"><span class="pre">LoadComposableNodes</span></code> to load components into a given container.
+The below example launches the same nodes as above.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-WE1M" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-WE1M" name="WE1M" role="tab" tabindex="0">XML</button><button aria-controls="panel-1-WUFNTA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-WUFNTA==" name="WUFNTA==" role="tab" tabindex="-1">YAML</button><button aria-controls="panel-1-UHl0aG9u" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="-1">Python</button></div><div aria-labelledby="tab-1-WE1M" class="sphinx-tabs-panel group-tab" id="panel-1-WE1M" name="WE1M" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="nt">&lt;launch&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;rclcpp_components&quot;</span><span class="w"> </span><span class="na">exec=</span><span class="s">&quot;component_container&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;image_container&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;load_composable_node</span><span class="w"> </span><span class="na">target=</span><span class="s">&quot;image_container&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;composable_node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;image_tools&quot;</span><span class="w"> </span><span class="na">plugin=</span><span class="s">&quot;image_tools::Cam2Image&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;cam2image&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">from=</span><span class="s">&quot;/image&quot;</span><span class="w"> </span><span class="na">to=</span><span class="s">&quot;/burgerimage&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;width&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;320&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;height&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;240&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;burger_mode&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;history&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;keep_last&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;extra_arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;use_intra_process_comms&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/composable_node&gt;</span>
+<span class="w">    </span><span class="nt">&lt;composable_node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">&quot;image_tools&quot;</span><span class="w"> </span><span class="na">plugin=</span><span class="s">&quot;image_tools::ShowImage&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;showimage&quot;</span><span class="w"> </span><span class="na">namespace=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">from=</span><span class="s">&quot;/image&quot;</span><span class="w"> </span><span class="na">to=</span><span class="s">&quot;/burgerimage&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;history&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;keep_last&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;extra_arg</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;use_intra_process_comms&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/composable_node&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/load_composable_node&gt;</span>
+<span class="nt">&lt;/launch&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-WUFNTA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-WUFNTA==" name="WUFNTA==" role="tabpanel" tabindex="0"><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">%YAML</span><span class="w"> </span><span class="m">1.2</span>
+<span class="nn">---</span>
+<span class="nt">launch</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">node_container</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rclcpp_components</span>
+<span class="w">      </span><span class="nt">exec</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">component_container</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_container</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">load_composable_node</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;image_container&quot;</span>
+<span class="w">      </span><span class="nt">composable_node</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools</span>
+<span class="w">          </span><span class="nt">plugin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools::Cam2Image</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cam2image</span>
+<span class="w">          </span><span class="nt">remap</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/image</span>
+<span class="w">              </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/burgerimage</span>
+<span class="w">          </span><span class="nt">param</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">width</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">320</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">height</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">240</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">burger_mode</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">history</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">keep_last</span>
+<span class="w">          </span><span class="nt">extra_arg</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">use_intra_process_comms</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pkg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools</span>
+<span class="w">          </span><span class="nt">plugin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_tools::ShowImage</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">showimage</span>
+<span class="w">          </span><span class="nt">remap</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/image</span>
+<span class="w">              </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/burgerimage</span>
+<span class="w">          </span><span class="nt">param</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">history</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">keep_last</span>
+<span class="w">          </span><span class="nt">extra_arg</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">use_intra_process_comms</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoadComposableNodes</span><span class="p">,</span> <span class="n">Node</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.descriptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComposableNode</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">Node</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;image_container&#39;</span><span class="p">,</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;rclcpp_components&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;component_container&#39;</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">LoadComposableNodes</span><span class="p">(</span>
+            <span class="n">target_container</span><span class="o">=</span><span class="s1">&#39;image_container&#39;</span><span class="p">,</span>
+            <span class="n">composable_node_descriptions</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">ComposableNode</span><span class="p">(</span>
+                    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;image_tools&#39;</span><span class="p">,</span>
+                    <span class="n">plugin</span><span class="o">=</span><span class="s1">&#39;image_tools::Cam2Image&#39;</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;cam2image&#39;</span><span class="p">,</span>
+                    <span class="n">remappings</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;/image&#39;</span><span class="p">,</span> <span class="s1">&#39;/burgerimage&#39;</span><span class="p">)],</span>
+                    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+                        <span class="p">{</span><span class="s1">&#39;width&#39;</span><span class="p">:</span> <span class="mi">320</span><span class="p">,</span> <span class="s1">&#39;height&#39;</span><span class="p">:</span> <span class="mi">240</span><span class="p">,</span> <span class="s1">&#39;burger_mode&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;history&#39;</span><span class="p">:</span> <span class="s1">&#39;keep_last&#39;</span><span class="p">}</span>
+                    <span class="p">],</span>
+                    <span class="n">extra_arguments</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;use_intra_process_comms&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}],</span>
+                <span class="p">),</span>
+                <span class="n">ComposableNode</span><span class="p">(</span>
+                    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;image_tools&#39;</span><span class="p">,</span>
+                    <span class="n">plugin</span><span class="o">=</span><span class="s1">&#39;image_tools::ShowImage&#39;</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;showimage&#39;</span><span class="p">,</span>
+                    <span class="n">remappings</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;/image&#39;</span><span class="p">,</span> <span class="s1">&#39;/burgerimage&#39;</span><span class="p">)],</span>
+                    <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;history&#39;</span><span class="p">:</span> <span class="s1">&#39;keep_last&#39;</span><span class="p">}],</span>
+                    <span class="n">extra_arguments</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;use_intra_process_comms&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}]</span>
+                <span class="p">),</span>
+            <span class="p">],</span>
+        <span class="p">)</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="using-the-launch-files-from-the-command-line">
+<h2>Using the Launch files from the command-line<a class="headerlink" href="#using-the-launch-files-from-the-command-line" title="Link to this heading"></a></h2>
+<p>Any of the launch files above can be run with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code>.
+Copy the data into a local file, and then run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>&lt;path_to_launch_file&gt;
+</pre></div>
+</div>
+</section>
+<section id="intra-process-communications">
+<h2>Intra-process communications<a class="headerlink" href="#intra-process-communications" title="Link to this heading"></a></h2>
+<p>All of the above examples use an extra argument to setup intra-process communication between the nodes.
+For more information on what intra-process communications are, see the <a class="reference internal" href="../Tutorials/Demos/Intra-Process-Communication.html"><span class="doc">intra-process comms tutorial</span></a>.</p>
+</section>
+<section id="xml-yaml-or-python-which-should-i-use">
+<h2>XML, YAML, or Python: Which should I use?<a class="headerlink" href="#xml-yaml-or-python-which-should-i-use" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="Launch-file-different-formats.html#launch-file-different-formats-which"><span class="std std-ref">discussion</span></a> in <a class="reference internal" href="Launch-file-different-formats.html"><span class="doc">Using XML, YAML, and Python for ROS 2 Launch Files</span></a> for more information.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Launch-file-different-formats.html" class="btn btn-neutral float-left" title="Using XML, YAML, and Python for ROS 2 Launch Files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Node-arguments.html" class="btn btn-neutral float-right" title="Passing ROS arguments to nodes via the command-line" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

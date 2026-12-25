@@ -1,0 +1,267 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testing with pre-release binaries &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Installation/Testing.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/adopters.js?v=a71d1400"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="RMW implementations" href="RMW-Implementations.html" />
+    <link rel="prev" title="Maintain source checkout" href="Maintaining-a-Source-Checkout.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../Installation.html">Installation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Ubuntu-Install-Debs.html">Ubuntu (deb packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Windows-Install-Binary.html">Windows (binary)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RHEL-Install-RPMs.html">RHEL (RPM packages)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Maintaining-a-Source-Checkout.html">Maintain source checkout</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Testing with pre-release binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RMW-Implementations.html">RMW implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ROS-2-Mirrors.html">Mirrors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Snapshot-Repository.html">Installing from the snapshot repository</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../Installation.html">Installation</a></li>
+      <li class="breadcrumb-item active">Testing with pre-release binaries</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="testing-with-pre-release-binaries">
+<h1>Testing with pre-release binaries<a class="headerlink" href="#testing-with-pre-release-binaries" title="Link to this heading"></a></h1>
+<p>Many ROS packages are provided as pre-built binaries.
+Usually, you will get the released version of binaries when following <a class="reference internal" href="../Installation.html"><span class="doc">Installation</span></a>.
+There are also pre-released versions of binaries that are useful for testing before making an official release.
+This article describes several options if you would like to try out pre-released versions of ROS binaries.</p>
+<p>When packages are released into a ROS distribution (using bloom), the buildfarm builds them into deb packages which are stored temporarily in the <strong>building</strong> apt repository.
+As dependent packages are rebuilt, an automatic process periodically synchronizes the packages in <strong>building</strong> to a secondary repository called <strong>ros-testing</strong>.
+<strong>ros-testing</strong> is intended as a soaking area where developers and bleeding-edge users may give the packages extra testing, before they are manually synced into the public ros repository from which users typically install packages.</p>
+<p>Approximately every two weeks, the rosdistro’s release manager manually synchronizes the contents of <strong>ros-testing</strong> into the <strong>main</strong> ROS repository.</p>
+<section id="deb-testing-repository">
+<h2>deb testing repository<a class="headerlink" href="#deb-testing-repository" title="Link to this heading"></a></h2>
+<p>For Debian-based operating systems, you can install binary packages from the <strong>ros-testing</strong> repository.</p>
+<ol class="arabic">
+<li><p>Make sure you have a working ROS 2 installation from deb packages (see <a class="reference internal" href="../Installation.html"><span class="doc">Installation</span></a>).</p></li>
+<li><p>Install the ros2-testing-apt-source package.
+This will automatically uninstall the ros2-apt-source package since only one repository may be enabled at a time.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ros2-testing-apt-source
+</pre></div>
+</div>
+</li>
+<li><p>Update the apt index:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>You can now install individual packages from the testing repository, for example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-my-just-released-package
+</pre></div>
+</div>
+</li>
+<li><p>Alternatively, you can move your entire ROS 2 installation to the testing repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>dist-upgrade
+</pre></div>
+</div>
+</li>
+<li><p>Once you are finished testing, you can switch back to the normal repository by re-installing the ros-apt-source package:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ros2-apt-source
+</pre></div>
+</div>
+<p>and doing an update and upgrade:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>dist-upgrade
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="rhel-testing-repository">
+<h2>RHEL testing repository<a class="headerlink" href="#rhel-testing-repository" title="Link to this heading"></a></h2>
+<p>For RHEL you can install binary packages from the <strong>ros-testing</strong> repository, by enabling the testing repository on the source configuration:</p>
+<ol class="arabic">
+<li><p>Make sure you have a working ROS 2 installation for rpm packages (see the <a class="reference internal" href="RHEL-Install-RPMs.html"><span class="doc">RHEL installation instructions</span></a>).</p></li>
+<li><p>Enable testing and disable main repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>config-manager<span class="w"> </span>--set-enabled<span class="w"> </span>ros2-testing
+<span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>config-manager<span class="w"> </span>--set-disabled<span class="w"> </span>ros2
+</pre></div>
+</div>
+</li>
+<li><p>Update the dnf index:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>You can now install individual packages from the testing repository, for example:</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>ros-jazzy-my-just-released-package
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li><p>Once you are finished testing, you can switch back to the normal repository by re-enabling the main repository:</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>config-manager<span class="w"> </span>--set-disabled<span class="w"> </span>ros2-testing
+<span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>config-manager<span class="w"> </span>--set-enabled<span class="w"> </span>ros2
+</pre></div>
+</div>
+<p>and doing an update and upgrade:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>update
+<span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>system-upgrade
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="binary-archives">
+<span id="prerelease-binaries"></span><h2>Binary archives<a class="headerlink" href="#binary-archives" title="Link to this heading"></a></h2>
+<p>For core packages, we run nightly packaging jobs for Ubuntu Linux, RHEL, and Windows.
+These packaging jobs produce archives with pre-built binaries that can be downloaded and extracted to your filesystem.</p>
+<ol class="arabic">
+<li><p>Make sure you have all dependencies installed according to the <a class="reference internal" href="Alternatives/Latest-Development-Setup.html"><span class="doc">latest development setup</span></a> for your platform.</p></li>
+<li><p>Go to <a class="reference external" href="https://ci.ros2.org/view/packaging/">https://ci.ros2.org/view/packaging/</a> and select a packaging job from the list corresponding to your platform.</p></li>
+<li><p>Under the heading “Last Successful Artifacts” you should see a download link (e.g. for Windows, <code class="docutils literal notranslate"><span class="pre">ros2-package-windows-AMD64.zip</span></code>).</p></li>
+<li><p>Download and extract the archive to your file system.</p></li>
+<li><p>To use the binary archive installation, source the <code class="docutils literal notranslate"><span class="pre">setup.*</span></code> file that can be found in the root of the archive.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-VWJ1bnR1IExpbnV4IGFuZCBSSEVM" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-VWJ1bnR1IExpbnV4IGFuZCBSSEVM" name="VWJ1bnR1IExpbnV4IGFuZCBSSEVM" role="tab" tabindex="0">Ubuntu Linux and RHEL</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-VWJ1bnR1IExpbnV4IGFuZCBSSEVM" class="sphinx-tabs-panel group-tab" id="panel-0-VWJ1bnR1IExpbnV4IGFuZCBSSEVM" name="VWJ1bnR1IExpbnV4IGFuZCBSSEVM" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>path/to/extracted/archive/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>path<span class="se">\t</span>o<span class="se">\e</span>xtracted<span class="se">\a</span>rchive<span class="se">\s</span>etup.bat
+</pre></div>
+</div>
+</div></div>
+</li>
+</ol>
+</section>
+<section id="docker">
+<h2>Docker<a class="headerlink" href="#docker" title="Link to this heading"></a></h2>
+<p>For Ubuntu Linux, there is also a nightly Docker image based on the nightly binary archive.</p>
+<ol class="arabic">
+<li><p>Pull the Docker image:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>pull<span class="w"> </span>osrf/ros2:nightly
+</pre></div>
+</div>
+</li>
+<li><p>Start an interactive container:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>osrf/ros2:nightly
+</pre></div>
+</div>
+</li>
+</ol>
+<p>For support on running GUI applications in Docker, take a look at the tutorial <a class="reference external" href="https://wiki.ros.org/docker/Tutorials/GUI">User GUI’s with Docker</a> or the tool <a class="reference external" href="https://github.com/osrf/rocker">rocker</a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Maintaining-a-Source-Checkout.html" class="btn btn-neutral float-left" title="Maintain source checkout" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="RMW-Implementations.html" class="btn btn-neutral float-right" title="RMW implementations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

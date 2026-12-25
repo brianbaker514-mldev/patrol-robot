@@ -1,0 +1,170 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodes &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Concepts/Basic/About-Nodes.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Discovery" href="About-Discovery.html" />
+    <link rel="prev" title="Actions" href="About-Actions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../Basic.html">Basic Concepts</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Interfaces-Topics-Services-Actions.html">Interfaces (topics, services, actions)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Discovery.html">Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Parameters.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Command-Line-Tools.html">Introspection with command line tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Client-Libraries.html">Client libraries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced Concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Concepts.html">Concepts</a></li>
+          <li class="breadcrumb-item"><a href="../Basic.html">Basic Concepts</a></li>
+      <li class="breadcrumb-item active">Nodes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="nodes">
+<h1>Nodes<a class="headerlink" href="#nodes" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#subordinate-nodes-sub-nodes" id="id1">Subordinate nodes (sub-nodes)</a></p></li>
+</ul>
+</nav>
+<p>A node is a participant in the ROS 2 graph, which uses a <a class="reference internal" href="About-Client-Libraries.html"><span class="doc">client library</span></a> to communicate with other nodes.
+Nodes can communicate with other nodes within the same process, in a different process, or on a different machine.
+Nodes are typically the unit of computation in a ROS graph; each node should do one logical thing.</p>
+<p>Nodes can <a class="reference internal" href="About-Topics.html"><span class="doc">publish</span></a> to named topics to deliver data to other nodes, or <a class="reference internal" href="About-Topics.html"><span class="doc">subscribe</span></a> to named topics to get data from other nodes.
+They can also act as a <a class="reference internal" href="About-Services.html"><span class="doc">service client</span></a> to have another node perform a computation on their behalf, or as a <a class="reference internal" href="About-Services.html"><span class="doc">service server</span></a> to provide functionality to other nodes.
+For long-running computations, a node can act as an <a class="reference internal" href="About-Actions.html"><span class="doc">action client</span></a> to have another node perform it on their behalf, or as an <a class="reference internal" href="About-Actions.html"><span class="doc">action server</span></a> to provide functionality to other nodes.
+Nodes can provide configurable <a class="reference internal" href="About-Parameters.html"><span class="doc">parameters</span></a> to change behavior during run-time.</p>
+<p>Nodes are often a complex combination of publishers, subscribers, service servers, service clients, action servers, and action clients, all at the same time.</p>
+<p>Connections between nodes are established through a distributed <a class="reference internal" href="About-Discovery.html"><span class="doc">discovery</span></a> process.</p>
+<section id="subordinate-nodes-sub-nodes">
+<h2>Subordinate nodes (sub-nodes)<a class="headerlink" href="#subordinate-nodes-sub-nodes" title="Link to this heading"></a></h2>
+<p>In C++ (<code class="docutils literal notranslate"><span class="pre">rclcpp</span></code>), a node can create secondary instances known as <strong>subordinate nodes</strong> (or <strong>sub-nodes</strong>) using <code class="docutils literal notranslate"><span class="pre">rclcpp::Node::create_sub_node()</span></code>.
+A subordinate node shares the parent node’s context, node interfaces (including logging, parameters, timers, and clock), and ROS graph identity, while specifying an additional relative <em>sub-namespace</em>.</p>
+<p>Subordinate nodes are useful for modular C++ software architecture.
+Internal subsystems or helper libraries running inside the same node process can use a subordinate node to publish or subscribe under scoped topic and service names without creating separate nodes, avoiding additional middleware discovery overhead and multi-node execution management.</p>
+<p>For a practical guide, see the <a class="reference internal" href="../../Tutorials/Intermediate/Using-Sub-Nodes.html"><span class="doc">Using subordinate nodes tutorial</span></a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="About-Actions.html" class="btn btn-neutral float-left" title="Actions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="About-Discovery.html" class="btn btn-neutral float-right" title="Discovery" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

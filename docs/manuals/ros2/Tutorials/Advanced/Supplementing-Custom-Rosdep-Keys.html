@@ -1,0 +1,284 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplementing custom rosdep keys &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Supplementing-Custom-Rosdep-Keys.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Enabling topic statistics (C++)" href="Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html" />
+    <link rel="prev" title="Advanced" href="../Advanced.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Simulators/Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Advanced.html">Advanced</a></li>
+      <li class="breadcrumb-item active">Supplementing custom rosdep keys</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="supplementing-custom-rosdep-keys">
+<h1>Supplementing custom rosdep keys<a class="headerlink" href="#supplementing-custom-rosdep-keys" title="Link to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview-and-motivation" id="id1">Overview and motivation</a></p></li>
+<li><p><a class="reference internal" href="#preliminaries-how-rosdep-fetches-rosdep-keys" id="id2">Preliminaries: How <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> fetches rosdep keys</a></p></li>
+<li><p><a class="reference internal" href="#extending-rosdep-with-a-custom-sources-file" id="id3">Extending <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> with a custom sources file</a></p></li>
+<li><p><a class="reference internal" href="#closing-remarks" id="id4">Closing remarks</a></p></li>
+<li><p><a class="reference internal" href="#further-reading" id="id5">Further reading</a></p></li>
+</ul>
+</nav>
+<section id="overview-and-motivation">
+<h2>Overview and motivation<a class="headerlink" href="#overview-and-motivation" title="Link to this heading"></a></h2>
+<p>As explained in <a class="reference internal" href="../Intermediate/Rosdep.html"><span class="doc">Managing Dependencies with rosdep</span></a>, <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> looks for rosdep keys in <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> files and maps them to packages to be installed for the ROS distribution and OS in use.
+Anyone can request for new rosdep keys to be added by <a class="reference external" href="https://github.com/ros/rosdistro/blob/master/CONTRIBUTING.md#rosdep-rules-contributions">contributing to rosdistro</a>.
+This is the preferred course of action when you have some dependency (like a <code class="docutils literal notranslate"><span class="pre">apt</span></code> or <code class="docutils literal notranslate"><span class="pre">pip</span></code> package) that you wish to be able to install via <code class="docutils literal notranslate"><span class="pre">rosdep</span></code>.</p>
+<p>However, there are many cases when contributing your keys directly might be difficult.
+For example, if the dependency</p>
+<ol class="arabic simple">
+<li><p>is not available on the target distributions default APT (or pip) repositories</p></li>
+<li><p>is a proprietary library</p></li>
+<li><p>is some niche library which is useful only for you or your organization</p></li>
+<li><p>is a ROS package you <a class="reference internal" href="../../How-To-Guides/Building-a-Custom-Deb-Package.html"><span class="doc">built and packaged yourself</span></a>, but don’t wish to share with the broader ROS community</p></li>
+</ol>
+<p>While the option exists to <a class="reference internal" href="../../How-To-Guides/Using-Custom-Rosdistro.html"><span class="doc">fork rosdistro</span></a> in its entirety, this might be overkill if you just want to keep using a official ROS distribution as usual, only with some extra rosdep keys defined on top.
+This tutorial explains how to achieve this.</p>
+<p>As a word of warning though, please don’t use this indiscriminately.
+It can cause very hard to debug problems because of binary incompatibilities which can manifest in silent failures, unexplained crashes, or data corruption.
+And if you’re asking anyone for help on a system with this enabled, make sure to explain everything that’s being added or overridden.</p>
+</section>
+<section id="preliminaries-how-rosdep-fetches-rosdep-keys">
+<h2>Preliminaries: How <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> fetches rosdep keys<a class="headerlink" href="#preliminaries-how-rosdep-fetches-rosdep-keys" title="Link to this heading"></a></h2>
+<p>In order to get a good understanding of what we’re about to do, let’s first explore some relevant details about how <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> works.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rosdep</span></code> is similar to other tools like <code class="docutils literal notranslate"><span class="pre">apt</span></code> that use a sources list to maintain a local index.
+These sources are stored in <code class="docutils literal notranslate"><span class="pre">/etc/ros/rosdep/sources.list.d</span></code>.
+This is similar to how apt stores repositories in <code class="docutils literal notranslate"><span class="pre">/etc/apt/sources.list.d</span></code>.</p>
+<p>By default (as part of first-time setup, <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">init</span></code>), you only have a single sources file: <code class="docutils literal notranslate"><span class="pre">/etc/ros/rosdep/sources.list.d/20-default.list</span></code>.
+Inspecting its contents, you will see entries like these:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cat<span class="w"> </span>/etc/ros/rosdep/sources.list.d/20-default.list
+<span class="go">...</span>
+<span class="go">yaml https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/base.yaml</span>
+<span class="go">yaml https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/python.yaml</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+<p>These entries are what dictates where <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> fetches rosdep keys and their mappings (rosdep <strong>rules</strong>) from when <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">update</span></code> is called.
+When called, <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> compiles the relevant contents from all declared entries in all sources files into a local cached index.
+This local index is then used when installing or looking up (“resolving”) rosdep keys.</p>
+<p>For example, the fact that the first entry (<code class="docutils literal notranslate"><span class="pre">base.yaml</span></code>) defines the <code class="docutils literal notranslate"><span class="pre">libopencv-dev</span></code> key (see <a class="reference external" href="https://github.com/ros/rosdistro/blob/72f24d6/rosdep/base.yaml#L5240-L5252">here</a>) is what allows <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> to resolve it:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rosdep<span class="w"> </span>where-defined<span class="w"> </span>libopencv-dev
+<span class="go">https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/base.yaml</span>
+<span class="gp">$ </span>rosdep<span class="w"> </span>resolve<span class="w"> </span>libopencv-dev
+<span class="gp">#</span>apt
+<span class="go">libopencv-dev</span>
+</pre></div>
+</div>
+<p>In summary, it allows <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> to resolve the <code class="docutils literal notranslate"><span class="pre">libopencv-dev</span></code> key to the <code class="docutils literal notranslate"><span class="pre">apt</span></code> package of the same name.</p>
+<p>Note that, from the output above, we can deduce that the command was run on a Ubuntu or Debian OS.
+On RHEL, the key instead resolves to the DNF package <code class="docutils literal notranslate"><span class="pre">opencv-devel</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rosdep<span class="w"> </span>resolve<span class="w"> </span>libopencv-dev<span class="w"> </span>--os<span class="o">=</span>rhel:9
+<span class="gp">#</span>dnf
+<span class="go">opencv-devel</span>
+</pre></div>
+</div>
+</section>
+<section id="extending-rosdep-with-a-custom-sources-file">
+<h2>Extending <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> with a custom sources file<a class="headerlink" href="#extending-rosdep-with-a-custom-sources-file" title="Link to this heading"></a></h2>
+<p>The above hopefully makes it clear what needs to be done to get <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> to understand new keys: add a new custom sources file!</p>
+<p>As a toy example, let’s add a new sources file telling <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> to fetch keys from a YAML file stored on the local machine.
+Fire up your favorite text editor and write the following into <code class="docutils literal notranslate"><span class="pre">/etc/ros/rosdep/sources.list.d/30-custom.list</span></code> (the editor will need to be launched with root privileges, e.g. via <code class="docutils literal notranslate"><span class="pre">sudo</span></code>):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="l l-Scalar l-Scalar-Plain">yaml file:///etc/ros/rosdep/custom_rules.yaml</span>
+</pre></div>
+</div>
+<p>Now write the following into <code class="docutils literal notranslate"><span class="pre">/etc/ros/rosdep/custom_rules.yaml</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">awesome_library</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ubuntu</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">awesome_library</span><span class="p p-Indicator">]</span>
+<span class="nt">that_other_library</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ubuntu</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">pip</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">packages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">another_library</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>This defines two new rosdep rules:</p>
+<ol class="arabic simple">
+<li><p>The key <code class="docutils literal notranslate"><span class="pre">awesome_library</span></code>, defined only for Ubuntu, mapping to the <code class="docutils literal notranslate"><span class="pre">apt</span></code> package of the same name</p></li>
+<li><p>The key <code class="docutils literal notranslate"><span class="pre">that_other_library</span></code>, defined only for Ubuntu, mapping to the <code class="docutils literal notranslate"><span class="pre">pip</span></code> package named <code class="docutils literal notranslate"><span class="pre">another_library</span></code></p></li>
+</ol>
+<p>After running <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> will detect the new <code class="docutils literal notranslate"><span class="pre">30-custom.list</span></code>, prompting it to scan the contents of the <code class="docutils literal notranslate"><span class="pre">custom_rules.yaml</span></code> file.
+Now <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> is set up to recognize these new keys and what they should map to:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rosdep<span class="w"> </span>resolve<span class="w"> </span>awesome_library
+<span class="gp">#</span>apt
+<span class="go">awesome_library</span>
+<span class="gp">$ </span>rosdep<span class="w"> </span>resolve<span class="w"> </span>that_other_library
+<span class="gp">#</span>pip
+<span class="go">another_library</span>
+</pre></div>
+</div>
+<p>Now all you have to do is add <code class="docutils literal notranslate"><span class="pre">&lt;depend&gt;awesome_library&lt;/depend&gt;</span></code> to your ROS packages <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>, and <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> will know how to install the dependency!</p>
+</section>
+<section id="closing-remarks">
+<h2>Closing remarks<a class="headerlink" href="#closing-remarks" title="Link to this heading"></a></h2>
+<p>The toy example above only hints at what is possible with custom rosdep keys.</p>
+<ul class="simple">
+<li><p><strong>Is your dependency an APT package hosted in a third party PPA?</strong>
+Not a problem.
+Since all <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> does is converting the key to a <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span></code> invocation, APT will have no problem installing the package (provided you have added the PPA).</p></li>
+<li><p><strong>Is your dependency a pip package hosted in a third party index?</strong>
+Add the index to your <code class="docutils literal notranslate"><span class="pre">pip.conf</span></code> and you’re good to go.</p></li>
+<li><p><strong>Sources files don’t have to point to files on the local machine.</strong>
+Both <code class="docutils literal notranslate"><span class="pre">file://</span></code> and <code class="docutils literal notranslate"><span class="pre">https://</span></code> syntax is supported (on Linux, absolute paths start with <code class="docutils literal notranslate"><span class="pre">/</span></code>, which leads to a triple slash like <code class="docutils literal notranslate"><span class="pre">file:///etc/rosdep/my.file</span></code>).</p></li>
+<li><p><strong>Sources are loaded in alphabetical order.</strong>
+If you add a conflicting rule in the 30 prefix it will not be used.
+If you created a sources file with a 10 prefix it will override packages in the default list (prefix 20).
+If you’re using packages installed from binary repositories it’s highly recommended to not override dependency declarations as it will likely cause binary incompatibilities which can be very hard to debug.</p></li>
+<li><p><strong>Merging keys is not possible.</strong>
+It is not possible to e.g. only add a <code class="docutils literal notranslate"><span class="pre">fedora</span></code> installation rule to an existing rosdep key.
+Depending on the load order, such rule would either be ignored, or it would completely override the whole rosdep key, removing all other installers.</p></li>
+</ul>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.ros.org/en/independent/api/rosdep/html/rosdep_yaml_format.html">https://docs.ros.org/en/independent/api/rosdep/html/rosdep_yaml_format.html</a></p></li>
+<li><p><a class="reference external" href="https://docs.ros.org/en/independent/api/rosdep/html/contributing_rules.html">https://docs.ros.org/en/independent/api/rosdep/html/contributing_rules.html</a></p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Advanced.html" class="btn btn-neutral float-left" title="Advanced" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html" class="btn btn-neutral float-right" title="Enabling topic statistics (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

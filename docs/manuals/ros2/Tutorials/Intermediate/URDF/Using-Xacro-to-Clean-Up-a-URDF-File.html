@@ -1,0 +1,436 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Xacro to clean up your code &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/URDF/Using-Xacro-to-Clean-Up-a-URDF-File.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Using URDF with robot_state_publisher (C++)" href="Using-URDF-with-Robot-State-Publisher-cpp.html" />
+    <link rel="prev" title="Adding physical and collision properties" href="Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="URDF-Main.html">URDF</a></li>
+      <li class="breadcrumb-item active">Using Xacro to clean up your code</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-xacro-to-clean-up-your-code">
+<span id="urdfxacro"></span><h1>Using Xacro to clean up your code<a class="headerlink" href="#using-xacro-to-clean-up-your-code" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn some tricks to reduce the amount of code in a URDF file using Xacro</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#using-xacro" id="id2">Using Xacro</a></p></li>
+<li><p><a class="reference internal" href="#constants" id="id3">Constants</a></p></li>
+<li><p><a class="reference internal" href="#math" id="id4">Math</a></p></li>
+<li><p><a class="reference internal" href="#macros" id="id5">Macros</a></p>
+<ul>
+<li><p><a class="reference internal" href="#simple-macro" id="id6">Simple Macro</a></p></li>
+<li><p><a class="reference internal" href="#parameterized-macro" id="id7">Parameterized Macro</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#practical-usage" id="id8">Practical Usage</a></p>
+<ul>
+<li><p><a class="reference internal" href="#leg-macro" id="id9">Leg macro</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<p>By now, if you’re following all these steps at home with your own robot design, you might be sick of doing all sorts of math to get very simple robot descriptions to parse correctly.
+Fortunately, you can use the <a class="reference external" href="https://index.ros.org/p/xacro">xacro</a> package to make your life simpler.
+It does three things that are very helpful.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Constants</p></li>
+<li><p>Simple Math</p></li>
+<li><p>Macros</p></li>
+</ul>
+</div></blockquote>
+<p>In this tutorial, we take a look at all these shortcuts to help reduce the overall size of the URDF file and make it easier to read and maintain.</p>
+<section id="using-xacro">
+<h2>Using Xacro<a class="headerlink" href="#using-xacro" title="Link to this heading"></a></h2>
+<p>As its name implies, <a class="reference external" href="https://index.ros.org/p/xacro">xacro</a> is a macro language for XML.
+The xacro program runs all of the macros and outputs the result.
+Typical usage looks something like this:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>xacro<span class="w"> </span>model.xacro<span class="w"> </span>&gt;<span class="w"> </span>model.urdf
+</pre></div>
+</div>
+<p>You can also automatically generate the urdf in a launch file.
+This is convenient because it stays up to date and doesn’t use up hard drive space.
+However, it does take time to generate, so be aware that your launch file might take longer to start up.</p>
+<p>To run xacro within your launch file, you need to put the <code class="docutils literal notranslate"><span class="pre">Command</span></code> substitution as a parameter to the <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">path_to_urdf</span> <span class="o">=</span> <span class="n">get_package_share_path</span><span class="p">(</span><span class="s1">&#39;turtlebot3_description&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="s1">&#39;urdf&#39;</span> <span class="o">/</span> <span class="s1">&#39;turtlebot3_burger.urdf&#39;</span>
+<span class="n">robot_state_publisher_node</span> <span class="o">=</span> <span class="n">launch_ros</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
+    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+    <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span>
+        <span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="n">ParameterValue</span><span class="p">(</span>
+            <span class="n">Command</span><span class="p">([</span><span class="s1">&#39;xacro &#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">path_to_urdf</span><span class="p">)]),</span> <span class="n">value_type</span><span class="o">=</span><span class="nb">str</span>
+        <span class="p">)</span>
+    <span class="p">}]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>An easier way to load the robot model is to use the <a class="reference external" href="https://github.com/ros/urdf_launch">urdf_launch</a> package to automatically load the xacro/urdf.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IncludeLaunchDescription</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathJoinSubstitution</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FindPackageShare</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+            <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">FindPackageShare</span><span class="p">(</span><span class="s1">&#39;urdf_launch&#39;</span><span class="p">),</span> <span class="s1">&#39;launch&#39;</span><span class="p">,</span> <span class="s1">&#39;display.launch.py&#39;</span><span class="p">]),</span>
+            <span class="n">launch_arguments</span><span class="o">=</span><span class="p">{</span>
+                <span class="s1">&#39;urdf_package&#39;</span><span class="p">:</span> <span class="s1">&#39;turtlebot3_description&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;urdf_package_path&#39;</span><span class="p">:</span> <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="s1">&#39;urdf&#39;</span><span class="p">,</span> <span class="s1">&#39;turtlebot3_burger.urdf&#39;</span><span class="p">])</span>
+            <span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">)</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+<p>At the top of the URDF file, you must specify a namespace in order for the file to parse properly.
+For example, these are the first two lines of a valid xacro file:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
+<span class="nt">&lt;robot</span><span class="w"> </span><span class="na">xmlns:xacro=</span><span class="s">&quot;http://www.ros.org/wiki/xacro&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;firefighter&quot;</span><span class="nt">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<p>Let’s take a quick look at our base_link in R2D2.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;base_link&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">      </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">    </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;blue&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/visual&gt;</span>
+<span class="w">  </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">      </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/collision&gt;</span>
+<span class="nt">&lt;/link&gt;</span>
+</pre></div>
+</div>
+<p>The information here is a little redundant.
+We specify the length and radius of the cylinder twice.
+Worse, if we want to change that, we need to do so in two different places.</p>
+<p>Fortunately, xacro allows you to specify properties which act as constants.
+Instead, of the above code, we can write this.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;width&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;xacro:property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;bodylen&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.6&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;base_link&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">        </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">            </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;${width}&quot;</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;${bodylen}&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">        </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;blue&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/visual&gt;</span>
+<span class="w">    </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">        </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">            </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;${width}&quot;</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;${bodylen}&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/collision&gt;</span>
+<span class="nt">&lt;/link&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The two values are specified in the first two lines.
+They can be defined just about anywhere (assuming valid XML), at any level, before or after they are used.
+Usually they go at the top.</p></li>
+<li><p>Instead of specifying the actual radius in the geometry element, we use a dollar sign and curly brackets to signify the value.</p></li>
+<li><p>This code will generate the same code shown above.</p></li>
+</ul>
+<p>The value of the contents of the ${} construct are then used to replace the ${}.
+This means you can combine it with other text in the attribute.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;robotname&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;marvin&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;${robotname}s_leg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>This will generate</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;marvins_leg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>However, the contents in the ${} don’t have to only be a property, which brings us to our next point…</p>
+</section>
+<section id="math">
+<h2>Math<a class="headerlink" href="#math" title="Link to this heading"></a></h2>
+<p>You can build up arbitrarily complex expressions in the ${} construct using the four basic operations (+,-,*,/), the unary minus, and parenthesis.
+Examples:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;${wheeldiam/2}&quot;</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;0.1&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;${reflect*(width+.02)} 0 0.25&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>You can also use more than the basic mathematical operations, like <code class="docutils literal notranslate"><span class="pre">sin</span></code> and <code class="docutils literal notranslate"><span class="pre">cos</span></code>.</p>
+</section>
+<section id="macros">
+<h2>Macros<a class="headerlink" href="#macros" title="Link to this heading"></a></h2>
+<p>Here’s the biggest and most useful component to the xacro package.</p>
+<section id="simple-macro">
+<h3>Simple Macro<a class="headerlink" href="#simple-macro" title="Link to this heading"></a></h3>
+<p>Let’s take a look at a simple useless macro.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:macro</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;default_origin&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 0&quot;</span><span class="w"> </span><span class="na">rpy=</span><span class="s">&quot;0 0 0&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/xacro:macro&gt;</span>
+<span class="nt">&lt;xacro:default_origin</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>(This is useless, since if the origin is not specified, it has the same value as this.)
+This code will generate the following.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">rpy=</span><span class="s">&quot;0 0 0&quot;</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 0&quot;</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The name is not technically a required element, but you need to specify it to be able to use it.</p></li>
+<li><p>Every instance of the <code class="docutils literal notranslate"><span class="pre">&lt;xacro:$NAME</span> <span class="pre">/&gt;</span></code> is replaced with the contents of the <code class="docutils literal notranslate"><span class="pre">xacro:macro</span></code> tag.</p></li>
+<li><p>Note that even though its not exactly the same (the two attributes have switched order), the generated XML is equivalent.</p></li>
+<li><p>If the xacro with a specified name is not found, it will not be expanded and will NOT generate an error.</p></li>
+</ul>
+</section>
+<section id="parameterized-macro">
+<h3>Parameterized Macro<a class="headerlink" href="#parameterized-macro" title="Link to this heading"></a></h3>
+<p>You can also parameterize macros so that they don’t generate the same exact text every time.
+When combined with the math functionality, this is even more powerful.</p>
+<p>First, let’s take an example of a simple macro used in R2D2.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:macro</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;default_inertial&quot;</span><span class="w"> </span><span class="na">params=</span><span class="s">&quot;mass&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;inertial&gt;</span>
+<span class="w">            </span><span class="nt">&lt;mass</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;${mass}&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;inertia</span><span class="w"> </span><span class="na">ixx=</span><span class="s">&quot;1e-3&quot;</span><span class="w"> </span><span class="na">ixy=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">ixz=</span><span class="s">&quot;0.0&quot;</span>
+<span class="w">                 </span><span class="na">iyy=</span><span class="s">&quot;1e-3&quot;</span><span class="w"> </span><span class="na">iyz=</span><span class="s">&quot;0.0&quot;</span>
+<span class="w">                 </span><span class="na">izz=</span><span class="s">&quot;1e-3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/inertial&gt;</span>
+<span class="nt">&lt;/xacro:macro&gt;</span>
+</pre></div>
+</div>
+<p>This can be used with the code</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:default_inertial</span><span class="w"> </span><span class="na">mass=</span><span class="s">&quot;10&quot;</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>The parameters act just like properties, and you can use them in expressions</p>
+<p>You can also use entire blocks as parameters too.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:macro</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;blue_shape&quot;</span><span class="w"> </span><span class="na">params=</span><span class="s">&quot;name *shape&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;${name}&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">            </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">                </span><span class="nt">&lt;xacro:insert_block</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;shape&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">            </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;blue&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/visual&gt;</span>
+<span class="w">        </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">            </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">                </span><span class="nt">&lt;xacro:insert_block</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;shape&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/collision&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/link&gt;</span>
+<span class="nt">&lt;/xacro:macro&gt;</span>
+
+<span class="nt">&lt;xacro:blue_shape</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;base_link&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;cylinder</span><span class="w"> </span><span class="na">radius=</span><span class="s">&quot;.42&quot;</span><span class="w"> </span><span class="na">length=</span><span class="s">&quot;.01&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/xacro:blue_shape&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To specify a block parameter, include an asterisk before its parameter name.</p></li>
+<li><p>A block can be inserted using the insert_block command</p></li>
+<li><p>Insert the block as many times as you wish.</p></li>
+</ul>
+</section>
+</section>
+<section id="practical-usage">
+<h2>Practical Usage<a class="headerlink" href="#practical-usage" title="Link to this heading"></a></h2>
+<p>The xacro language is rather flexible in what it allows you to do.
+Here are a few useful ways that xacro is used in the <a class="reference external" href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/08-macroed.urdf.xacro">R2D2 model</a>, in addition to the default inertial macro shown above.</p>
+<p>To see the model generated by a xacro file, run the same command as with previous tutorials:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>urdf_tutorial<span class="w"> </span>display.launch.py<span class="w"> </span>model:<span class="o">=</span>urdf/08-macroed.urdf.xacro
+</pre></div>
+</div>
+<p>(The launch file has been running the xacro command this whole time, but since there were no macros to expand, it didn’t matter)</p>
+<section id="leg-macro">
+<h3>Leg macro<a class="headerlink" href="#leg-macro" title="Link to this heading"></a></h3>
+<p>Often you want to create multiple similar looking objects in different locations.
+You can use a macro and some simple math to reduce the amount of code you have to write, like we do with R2’s two legs.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xacro:macro</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;leg&quot;</span><span class="w"> </span><span class="na">params=</span><span class="s">&quot;prefix reflect&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;${prefix}_leg&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">            </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">                </span><span class="nt">&lt;box</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;${leglen} 0.1 0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">            </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 -${leglen/2}&quot;</span><span class="w"> </span><span class="na">rpy=</span><span class="s">&quot;0 ${pi/2} 0&quot;</span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;white&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/visual&gt;</span>
+<span class="w">        </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">            </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">                </span><span class="nt">&lt;box</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;${leglen} 0.1 0.2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">            </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 0 -${leglen/2}&quot;</span><span class="w"> </span><span class="na">rpy=</span><span class="s">&quot;0 ${pi/2} 0&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/collision&gt;</span>
+<span class="w">        </span><span class="nt">&lt;xacro:default_inertial</span><span class="w"> </span><span class="na">mass=</span><span class="s">&quot;10&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/link&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;base_to_${prefix}_leg&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;fixed&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;base_link&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">&quot;${prefix}_leg&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">&quot;0 ${reflect*(width+.02)} 0.25&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/joint&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- A bunch of stuff cut --&gt;</span>
+<span class="nt">&lt;/xacro:macro&gt;</span>
+<span class="nt">&lt;xacro:leg</span><span class="w"> </span><span class="na">prefix=</span><span class="s">&quot;right&quot;</span><span class="w"> </span><span class="na">reflect=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;xacro:leg</span><span class="w"> </span><span class="na">prefix=</span><span class="s">&quot;left&quot;</span><span class="w"> </span><span class="na">reflect=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Common Trick 1: Use a name prefix to get two similarly named objects.</p></li>
+<li><p>Common Trick 2: Use math to calculate joint origins.
+In the case that you change the size of your robot, changing a property with some math to calculate the joint offset will save a lot of trouble.</p></li>
+<li><p>Common Trick 3: Using a reflect parameter, and setting it to 1 or -1.
+See how we use the reflect parameter to put the legs on either side of the body in the base_to_${prefix}_leg origin.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html" class="btn btn-neutral float-left" title="Adding physical and collision properties" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Using-URDF-with-Robot-State-Publisher-cpp.html" class="btn btn-neutral float-right" title="Using URDF with robot_state_publisher (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

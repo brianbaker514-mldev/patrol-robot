@@ -1,0 +1,20 @@
+# Offline copy of the Nav2 manual: opens from a folder, scripts and fonts are saved locally.
+INHERIT: mkdocs.yml
+site_url: ""
+use_directory_urls: false
+strict: false
+plugins:
+  - autorefs
+  - awesome-nav
+  - glightbox
+  - macros:
+      module_name: macros/main
+      include_yaml: [macros/variables.yml]
+      on_error_fail: true
+      on_undefined: strict
+  - search
+  - privacy
+  - offline
+theme:
+  name: material
+  features: [content.code.copy, navigation.tabs, navigation.path, navigation.indexes, navigation.top, navigation.prune]

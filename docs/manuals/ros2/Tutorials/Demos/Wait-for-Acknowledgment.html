@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wait for acknowledgment &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Demos/Wait-for-Acknowledgment.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Miscellaneous" href="../Miscellaneous.html" />
+    <link rel="prev" title="Configure service introspection" href="Service-Introspection.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Demos.html">Demos</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Quality-of-Service.html">Using quality-of-service settings for lossy networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Managed-Nodes.html">Managing node lifecycles - example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Intra-Process-Communication.html">Setting up efficient intra-process communication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Rosbag-with-ROS1-Bridge.html">Recording and playing back data with <code class="docutils literal notranslate"><span class="pre">rosbag</span></code> using the ROS 1 bridge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Real-Time-Programming.html">Understanding real-time programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy-robot-demo.html">Experimenting with a dummy robot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Logging-and-logger-configuration.html">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Content-Filtering-Subscription.html">Creating a content filtering subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Service-Introspection.html">Configure service introspection</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Wait for acknowledgment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Demos.html">Demos</a></li>
+      <li class="breadcrumb-item active">Wait for acknowledgment</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="wait-for-acknowledgment">
+<h1>Wait for acknowledgment<a class="headerlink" href="#wait-for-acknowledgment" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Wait for acknowledgment of messages sent by a publisher.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id2">Overview</a></p></li>
+<li><p><a class="reference internal" href="#rmw-support" id="id3">RMW Support</a></p></li>
+<li><p><a class="reference internal" href="#installing-the-demo" id="id4">Installing the demo</a></p></li>
+<li><p><a class="reference internal" href="#running-the-demo" id="id5">Running the demo</a></p></li>
+<li><p><a class="reference internal" href="#related-content" id="id6">Related content</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>In Publisher-Subscriber architecture, messages are sent from the publisher to the subscribers, and the publisher does not have any built-in mechanism to confirm that the subscriber has received the messages.
+This feature enables the publisher to wait for acknowledgment of messages it sent.
+This is useful in scenarios where the publisher needs to ensure that the subscriber has received the message before proceeding with further actions, such as sending more messages or performing other operations.</p>
+</section>
+<section id="rmw-support">
+<h2>RMW Support<a class="headerlink" href="#rmw-support" title="Link to this heading"></a></h2>
+<p>Wait for acknowledgment requires RMW implementation support.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Wait-for-Acknowledgment Support Status</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>rmw_fastrtps</p></td>
+<td><p>supported</p></td>
+</tr>
+<tr class="row-even"><td><p>rmw_connextdds</p></td>
+<td><p>supported</p></td>
+</tr>
+<tr class="row-odd"><td><p>rmw_cyclonedds</p></td>
+<td><p>supported</p></td>
+</tr>
+</tbody>
+</table>
+<p>The publisher’s <a class="reference internal" href="../../Concepts/Intermediate/About-Quality-of-Service-Settings.html#about-qos-policies"><span class="std std-ref">QoS reliability policy</span></a> needs to be <code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code> to use the wait for acknowledgment feature, otherwise the publisher will not wait for acknowledgment.</p>
+</section>
+<section id="installing-the-demo">
+<h2>Installing the demo<a class="headerlink" href="#installing-the-demo" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="../../Installation.html"><span class="doc">installation instructions</span></a> for details on installing ROS 2.</p>
+<p>If you’ve installed ROS 2 from packages, ensure that you have <code class="docutils literal notranslate"><span class="pre">ros-jazzy-examples-rclcpp-minimal-publisher</span></code> and <code class="docutils literal notranslate"><span class="pre">ros-jazzy-examples-rclcpp-minimal-subscriber</span></code> installed.
+If you downloaded the archive or built ROS 2 from source, it will already be part of the installation.</p>
+</section>
+<section id="running-the-demo">
+<h2>Running the demo<a class="headerlink" href="#running-the-demo" title="Link to this heading"></a></h2>
+<p>This demo shows how to use the wait for acknowledgment feature in the publisher to ensure that messages sent by the publisher are acknowledged by all subscriptions.</p>
+<p><a class="reference external" href="https://github.com/ros2/examples/blob/jazzy/rclcpp/topics/minimal_publisher/member_function_with_wait_for_all_acked.cpp">https://github.com/ros2/examples/blob/jazzy/rclcpp/topics/minimal_publisher/member_function_with_wait_for_all_acked.cpp</a></p>
+<p>The publisher can use the <code class="docutils literal notranslate"><span class="pre">wait_for_all_acked</span></code> method to wait for message acknowledgments within a specified timeout before shutdown by the signal.</p>
+<p>We can start the demo by running the <code class="docutils literal notranslate"><span class="pre">publisher_wait_for_all_acked</span></code> and <code class="docutils literal notranslate"><span class="pre">subscriber_member_function</span></code> executables from the <code class="docutils literal notranslate"><span class="pre">examples_rclcpp_minimal_publisher</span></code> package (don’t forget to source the setup file first):</p>
+<p>Start the subscriber in one terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>examples_rclcpp_minimal_subscriber<span class="w"> </span>subscriber_member_function
+<span class="go">[INFO] [1743121567.030751270] [minimal_subscriber]: I heard: &#39;Hello, world! 0&#39;</span>
+<span class="go">[INFO] [1743121567.530981660] [minimal_subscriber]: I heard: &#39;Hello, world! 1&#39;</span>
+<span class="go">[INFO] [1743121568.031032935] [minimal_subscriber]: I heard: &#39;Hello, world! 2&#39;</span>
+<span class="go">[INFO] [1743121568.531048458] [minimal_subscriber]: I heard: &#39;Hello, world! 3&#39;</span>
+<span class="go">[INFO] [1743121569.031049351] [minimal_subscriber]: I heard: &#39;Hello, world! 4&#39;</span>
+<span class="go">[INFO] [1743121569.530980327] [minimal_subscriber]: I heard: &#39;Hello, world! 5&#39;</span>
+<span class="go">[INFO] [1743121570.030825871] [minimal_subscriber]: I heard: &#39;Hello, world! 6&#39;</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+<p>Then start the publisher in another terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>examples_rclcpp_minimal_publisher<span class="w"> </span>publisher_wait_for_all_acked
+<span class="go">[INFO] [1743121567.030353553] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 0&#39;</span>
+<span class="go">[INFO] [1743121567.530420788] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 1&#39;</span>
+<span class="go">[INFO] [1743121568.030461599] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 2&#39;</span>
+<span class="go">[INFO] [1743121568.530435646] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 3&#39;</span>
+<span class="go">[INFO] [1743121569.030431263] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 4&#39;</span>
+<span class="go">[INFO] [1743121569.530447106] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 5&#39;</span>
+<span class="go">[INFO] [1743121570.030353934] [minimal_publisher_with_wait_for_all_acked]: Publishing: &#39;Hello, world! 6&#39;</span>
+<span class="go">^C[INFO] [1743121570.344981639] [rclcpp]: signal_handler(signum=2)</span>
+<span class="go">[INFO] [1743121570.345398788] [minimal_publisher_with_wait_for_all_acked]: All subscribers acknowledge messages</span>
+</pre></div>
+</div>
+<p>When the publisher is terminated (e.g., by pressing <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd>), it will wait for acknowledgment of all messages sent before shutdown.
+If all subscribers acknowledge the messages, the publisher will print a message indicating that all subscribers have acknowledged the messages.
+If not, it will print a message indicating that not all subscribers acknowledged the messages within the specified timeout.</p>
+</section>
+<section id="related-content">
+<h2>Related content<a class="headerlink" href="#related-content" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/examples/blob/jazzy/rclpy/topics/minimal_publisher/examples_rclpy_minimal_publisher/publisher_member_function_with_wait_for_all_acked.py">Wait-for-Acknowledgment example with rclpy</a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Service-Introspection.html" class="btn btn-neutral float-left" title="Configure service introspection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Miscellaneous.html" class="btn btn-neutral float-right" title="Miscellaneous" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

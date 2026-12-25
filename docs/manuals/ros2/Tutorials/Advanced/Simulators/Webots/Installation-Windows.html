@@ -1,0 +1,326 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation (Windows) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Advanced/Simulators/Webots/Installation-Windows.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Installation (macOS)" href="Installation-MacOS.html" />
+    <link rel="prev" title="Installation (Ubuntu)" href="Installation-Ubuntu.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../Advanced.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Supplementing-Custom-Rosdep-Keys.html">Supplementing custom rosdep keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Topic-Statistics-Tutorial/Topic-Statistics-Tutorial.html">Enabling topic statistics (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Discovery-Server/Discovery-Server.html">Using Fast DDS Discovery Server as discovery protocol [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Allocator-Template-Tutorial.html">Implementing a custom memory allocator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Ament-Lint-For-Clean-Code.html">Ament Lint CLI Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../FastDDS-Configuration.html">Unlocking the potential of Fast DDS middleware [community-contributed]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Improved-Dynamic-Discovery.html">Improved Dynamic Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-CPP.html">Recording a bag from a node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Recording-A-Bag-From-Your-Own-Node-Py.html">Recording a bag from a node (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Reading-From-A-Bag-File-CPP.html">Reading from a bag file (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Create-An-Rqtbag-Plugin.html">Create an rqt_bag Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ROS2-Tracing-Trace-and-Analyze.html">How to use ros2_tracing to trace and analyze an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Creating-An-RMW-Implementation.html">Creating an <code class="docutils literal notranslate"><span class="pre">rmw</span></code> implementation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../Simulation-Main.html">Simulators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/Security-Main.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../../Advanced.html">Advanced</a></li>
+          <li class="breadcrumb-item"><a href="../Simulation-Main.html">Simulators</a></li>
+          <li class="breadcrumb-item"><a href="Simulation-Webots.html">Webots</a></li>
+      <li class="breadcrumb-item active">Installation (Windows)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="installation-windows">
+<h1>Installation (Windows)<a class="headerlink" href="#installation-windows" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Install the <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package and run simulation examples on Windows.</p>
+<p><strong>Tutorial level:</strong> Advanced</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p>
+<ul>
+<li><p><a class="reference internal" href="#multiple-installations-of-webots" id="id3">Multiple Installations of Webots</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#tasks" id="id4">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#install-wsl2" id="id5">1 Install WSL2</a></p></li>
+<li><p><a class="reference internal" href="#install-ros-2-in-wsl" id="id6">2 Install ROS 2 in WSL</a></p></li>
+<li><p><a class="reference internal" href="#install-webots-ros2" id="id7">3 Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#launch-the-webots-ros2-universal-robot-example" id="id8">4 Launch the <code class="docutils literal notranslate"><span class="pre">webots_ros2_universal_robot</span></code> example</a></p></li>
+<li><p><a class="reference internal" href="#rviz-troubleshooting" id="id9">5 RViz troubleshooting</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package provides an interface between ROS 2 and Webots.
+It includes several sub-packages, including <code class="docutils literal notranslate"><span class="pre">webots_ros2_driver</span></code>, which allows ROS nodes to communicate with Webots.
+Other sub-packages are mainly examples that show multiple possible implementations using the interface.
+In this tutorial, you are going to install the package and learn how to run one of these examples.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>It is recommended to understand basic ROS principles covered in the beginner <a class="reference internal" href="../../../../Tutorials.html"><span class="doc">Tutorials</span></a>.
+In particular, <a class="reference internal" href="../../../Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html"><span class="doc">Creating a workspace</span></a> and <a class="reference internal" href="../../../Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html"><span class="doc">Creating a package</span></a> are useful prerequisites.</p>
+<p>Webots is a prerequisite to use the <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> package.
+You can follow the <a class="reference external" href="https://cyberbotics.com/doc/guide/installation-procedure">installation procedure</a> or <a class="reference external" href="https://github.com/cyberbotics/webots/wiki/Windows-installation/">build it from sources</a>.</p>
+<p>Alternatively, you can also let <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> download Webots automatically.
+This option appears when you launch an example of the package and no Webots installation is found.</p>
+<section id="multiple-installations-of-webots">
+<h3>Multiple Installations of Webots<a class="headerlink" href="#multiple-installations-of-webots" title="Link to this heading"></a></h3>
+<p>If you have more than one installation of Webots, ROS 2 will look for Webots at the following locations (in this order):</p>
+<ol class="arabic simple">
+<li><p>If the <code class="docutils literal notranslate"><span class="pre">ROS2_WEBOTS_HOME</span></code> environment variable is set, ROS 2 will use the Webots in this folder, regardless of its version.</p></li>
+<li><p>If the <code class="docutils literal notranslate"><span class="pre">WEBOTS_HOME</span></code> environment variable is set, ROS 2 will use the Webots in this folder, regardless of its version.</p></li>
+<li><p>If none of the previous points is set/installed ROS 2 will look for Webots in the default installation paths for a compatible version: <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Webots</span></code>.</p></li>
+<li><p>If Webots couldn’t be found, <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> will show a window and offer automatic Webots installation of the last compatible version.</p></li>
+</ol>
+</section>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="install-wsl2">
+<h3>1 Install WSL2<a class="headerlink" href="#install-wsl2" title="Link to this heading"></a></h3>
+<p>On Windows, WSL (Windows Subsystem for Linux) improves the user experience with ROS 2 compared to native Windows installation, as it runs on a Linux platform.
+Install WSL with an Ubuntu version which is compatible with your ROS distribution and upgrade to WSL2 following the <a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/install">official Microsoft tutorial</a>.</p>
+</section>
+<section id="install-ros-2-in-wsl">
+<h3>2 Install ROS 2 in WSL<a class="headerlink" href="#install-ros-2-in-wsl" title="Link to this heading"></a></h3>
+<p>Install ROS 2 inside Ubuntu WSL, following <a class="reference internal" href="../../../../Installation/Ubuntu-Install-Debs.html"><span class="doc">Ubuntu (deb packages)</span></a>.</p>
+</section>
+<section id="install-webots-ros2">
+<h3>3 Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code><a class="headerlink" href="#install-webots-ros2" title="Link to this heading"></a></h3>
+<p>You can then either install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> from the official released package, or install it from the latest up-to-date sources from <a class="reference external" href="https://github.com/cyberbotics/webots_ros2">Github</a>.</p>
+<p>The following commands must be run inside the WSL environment.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" role="tab" tabindex="0">Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> distributed package</button><button aria-controls="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" role="tab" tabindex="-1">Install <code class="docutils literal notranslate"><span class="pre">webots_ros2</span></code> from sources</button></div><div aria-labelledby="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" class="sphinx-tabs-panel group-tab" id="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZGlzdHJpYnV0ZWQgcGFja2FnZQ==" role="tabpanel" tabindex="0"><p>Run the following command in a terminal.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-jazzy-webots-ros2
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" name="SW5zdGFsbCBgYHdlYm90c19yb3MyYGAgZnJvbSBzb3VyY2Vz" role="tabpanel" tabindex="0"><p>Create a ROS 2 workspace with its <code class="docutils literal notranslate"><span class="pre">src</span></code> directory.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros2_ws/src
+</pre></div>
+</div>
+<p>Source the ROS 2 environment.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+<p>Retrieve the sources from Github.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
+<span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/cyberbotics/webots_ros2.git<span class="w"> </span>src/webots_ros2
+</pre></div>
+</div>
+<p>Install the package dependencies.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-pip<span class="w"> </span>python3-rosdep<span class="w"> </span>python3-colcon-common-extensions
+<span class="gp">$ </span>sudo<span class="w"> </span>rosdep<span class="w"> </span>init<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>update
+<span class="gp">$ </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>--rosdistro<span class="w"> </span>jazzy
+</pre></div>
+</div>
+<p>Build the package using <code class="docutils literal notranslate"><span class="pre">colcon</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build
+</pre></div>
+</div>
+<p>Source this workspace.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="launch-the-webots-ros2-universal-robot-example">
+<h3>4 Launch the <code class="docutils literal notranslate"><span class="pre">webots_ros2_universal_robot</span></code> example<a class="headerlink" href="#launch-the-webots-ros2-universal-robot-example" title="Link to this heading"></a></h3>
+<p>WSL doesn’t support hardware acceleration (yet).
+Therefore, Webots should be started on Windows, while the ROS part is running inside WSL.
+To do so, the following commands must be run inside the WSL environment.</p>
+<p>First source the ROS 2 environment, if not done already.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+<p>Setting the <code class="docutils literal notranslate"><span class="pre">WEBOTS_HOME</span></code> environment variable allows you to start a specific Webots installation (e.g. <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Webots</span></code>).
+Use the mount point “/mnt” to refer to a path on native Windows.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">WEBOTS_HOME</span><span class="o">=</span>/mnt/c/Program<span class="se">\ </span>Files/Webots
+</pre></div>
+</div>
+<p>If installed from sources, source your ROS 2 workspace, if not done already.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+<p>Use the ROS 2 launch command to start demo packages (e.g. <code class="docutils literal notranslate"><span class="pre">webots_ros2_universal_robot</span></code>).</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>webots_ros2_universal_robot<span class="w"> </span>multirobot_launch.py
+</pre></div>
+</div>
+</section>
+<section id="rviz-troubleshooting">
+<h3>5 RViz troubleshooting<a class="headerlink" href="#rviz-troubleshooting" title="Link to this heading"></a></h3>
+<p>With recent versions of WSL2, RViz should work out of the box.</p>
+<p>You can check if it works correctly by running any example that uses RViz, for example:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-slam-toolbox
+<span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>webots_ros2_tiago<span class="w"> </span>robot_launch.py<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>slam:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>The Tiago robot can be controlled using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>teleop_twist_keyboard<span class="w"> </span>teleop_twist_keyboard
+</pre></div>
+</div>
+<p>With older WSL versions, RViz2 may not work directly, as no display is available.
+To use RViz, you can either upgrade WSL or enable X11 forwarding.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-VXBncmFkZSBXU0w=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-VXBncmFkZSBXU0w=" name="VXBncmFkZSBXU0w=" role="tab" tabindex="0">Upgrade WSL</button><button aria-controls="panel-1-RW5hYmxlIFgxMSBmb3J3YXJkaW5n" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-RW5hYmxlIFgxMSBmb3J3YXJkaW5n" name="RW5hYmxlIFgxMSBmb3J3YXJkaW5n" role="tab" tabindex="-1">Enable X11 forwarding</button></div><div aria-labelledby="tab-1-VXBncmFkZSBXU0w=" class="sphinx-tabs-panel group-tab" id="panel-1-VXBncmFkZSBXU0w=" name="VXBncmFkZSBXU0w=" role="tabpanel" tabindex="0"><p>In a Windows shell:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>wsl<span class="w"> </span>--update
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-RW5hYmxlIFgxMSBmb3J3YXJkaW5n" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-RW5hYmxlIFgxMSBmb3J3YXJkaW5n" name="RW5hYmxlIFgxMSBmb3J3YXJkaW5n" role="tabpanel" tabindex="0"><p>For older versions of WSL, the following steps can be followed:</p>
+<ol class="arabic">
+<li><p>Install <a class="reference external" href="https://sourceforge.net/projects/vcxsrv/">VcXsrv</a>.</p></li>
+<li><p>Launch VcXsrv.
+You can leave most of the parameters default, except the <code class="docutils literal notranslate"><span class="pre">Extra</span> <span class="pre">settings</span></code> page, where you must set <code class="docutils literal notranslate"><span class="pre">Clipboard</span></code>, <code class="docutils literal notranslate"><span class="pre">Primary</span> <span class="pre">Selection</span></code> and <code class="docutils literal notranslate"><span class="pre">Disable</span> <span class="pre">access</span> <span class="pre">control</span></code> and unset <code class="docutils literal notranslate"><span class="pre">Native</span> <span class="pre">opengl</span></code>.</p></li>
+<li><p>You can save the configuration for future launches.</p></li>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Finish</span></code>, you will see that the X11 server is running in the icon tray.</p></li>
+<li><p>In your WSL environment, export the <code class="docutils literal notranslate"><span class="pre">DISPLAY</span></code> variable.</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">DISPLAY</span><span class="o">=</span><span class="k">$(</span>ip<span class="w"> </span>route<span class="w"> </span>list<span class="w"> </span>default<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print }&#39;</span><span class="k">)</span>:0
+</pre></div>
+</div>
+<p>You can add this to your <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code>, so that it is set for every future WSL environment.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export DISPLAY=</span><span class="k">$(</span>ip<span class="w"> </span>route<span class="w"> </span>list<span class="w"> </span>default<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print }&#39;</span><span class="k">)</span><span class="s2">:0&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</div></div>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Installation-Ubuntu.html" class="btn btn-neutral float-left" title="Installation (Ubuntu)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Installation-MacOS.html" class="btn btn-neutral float-right" title="Installation (macOS)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

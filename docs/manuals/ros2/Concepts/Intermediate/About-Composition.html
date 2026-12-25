@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composition &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Concepts/Intermediate/About-Composition.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Cross-compilation" href="About-Cross-Compilation.html" />
+    <link rel="prev" title="Overview and usage of RQt" href="About-RQt.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Basic.html">Basic Concepts</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Intermediate.html">Intermediate Concepts</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="About-Domain-ID.html">The ROS_DOMAIN_ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Different-Middleware-Vendors.html">Different ROS 2 middleware vendors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Logging.html">Logging and logger configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Quality-of-Service-Settings.html">Quality of Service settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Executors.html">Executors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Topic-Statistics.html">Topic statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-RQt.html">Overview and usage of RQt</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Composition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Cross-Compilation.html">Cross-compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Security.html">ROS 2 Security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="About-Tf2.html">Tf2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced Concepts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Concepts.html">Concepts</a></li>
+          <li class="breadcrumb-item"><a href="../Intermediate.html">Intermediate Concepts</a></li>
+      <li class="breadcrumb-item active">Composition</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="composition">
+<h1>Composition<a class="headerlink" href="#composition" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ros-1-nodes-vs-nodelets" id="id1">ROS 1 - Nodes vs. Nodelets</a></p></li>
+<li><p><a class="reference internal" href="#ros-2-unified-api" id="id2">ROS 2 - Unified API</a></p></li>
+<li><p><a class="reference internal" href="#component-container" id="id3">Component Container</a></p></li>
+<li><p><a class="reference internal" href="#writing-a-component" id="id4">Writing a Component</a></p></li>
+<li><p><a class="reference internal" href="#cmake-registration-macros" id="id5">CMake Registration Macros</a></p>
+<ul>
+<li><p><a class="reference internal" href="#rclcpp-components-register-node" id="id6"><code class="docutils literal notranslate"><span class="pre">rclcpp_components_register_node</span></code></a></p></li>
+<li><p><a class="reference internal" href="#rclcpp-components-register-nodes" id="id7"><code class="docutils literal notranslate"><span class="pre">rclcpp_components_register_nodes</span></code></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#using-components" id="id8">Using Components</a></p></li>
+<li><p><a class="reference internal" href="#practical-application" id="id9">Practical application</a></p></li>
+</ul>
+</nav>
+<section id="ros-1-nodes-vs-nodelets">
+<h2>ROS 1 - Nodes vs. Nodelets<a class="headerlink" href="#ros-1-nodes-vs-nodelets" title="Link to this heading"></a></h2>
+<p>In ROS 1 you can write your code either as a <a class="reference external" href="https://wiki.ros.org/Nodes">ROS node</a> or as a <a class="reference external" href="https://wiki.ros.org/nodelet">ROS nodelet</a>.
+ROS 1 nodes are compiled into executables.
+ROS 1 nodelets on the other hand are compiled into a shared library which is then loaded at runtime by a container process.</p>
+</section>
+<section id="ros-2-unified-api">
+<h2>ROS 2 - Unified API<a class="headerlink" href="#ros-2-unified-api" title="Link to this heading"></a></h2>
+<p>In ROS 2 the recommended way of writing your code is similar to a nodelet - we call it a <code class="docutils literal notranslate"><span class="pre">Component</span></code>.
+This makes it easy to add common concepts to existing code, like a <a class="reference external" href="https://design.ros2.org/articles/node_lifecycle.html">life cycle</a>.
+Having different APIs, which was the biggest drawback in ROS 1, is avoided in ROS 2 since both approaches use the same API.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is still possible to use the node-like style of “writing your own main” but for the common case it is not recommended.</p>
+</div>
+<p>By making the process layout a deploy-time decision the user can choose between:</p>
+<ul class="simple">
+<li><p>running multiple nodes in separate processes with the benefits of process/fault isolation as well as easier debugging of individual nodes and</p></li>
+<li><p>running multiple nodes in a single process with the lower overhead and optionally more efficient communication (see <a class="reference internal" href="../../Tutorials/Demos/Intra-Process-Communication.html"><span class="doc">Intra Process Communication</span></a>).</p></li>
+</ul>
+<p>Additionally <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code> can be used to automate these actions through specialized launch actions.</p>
+</section>
+<section id="component-container">
+<span id="componentcontainer"></span><h2>Component Container<a class="headerlink" href="#component-container" title="Link to this heading"></a></h2>
+<p>A component container is a host process that allows you to load and manage multiple components at runtime within the same process space.</p>
+<p>As of now, the following generic component container types are available:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/rclcpp/blob/jazzy/rclcpp_components/src/component_container.cpp">component_container</a></p>
+<ul>
+<li><p>The most generic component container that uses a single <code class="docutils literal notranslate"><span class="pre">SingleThreadedExecutor</span></code> to execute all components.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://github.com/ros2/rclcpp/blob/jazzy/rclcpp_components/src/component_container_mt.cpp">component_container_mt</a></p>
+<ul>
+<li><p>Component container that uses a single <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code> to execute the components.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://github.com/ros2/rclcpp/blob/jazzy/rclcpp_components/src/component_container_isolated.cpp">component_container_isolated</a></p>
+<ul>
+<li><p>Component container that uses a dedicated executor for each component: either <code class="docutils literal notranslate"><span class="pre">SingleThreadedExecutor</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<p>For more information about the types of executors, see the <a class="reference internal" href="About-Executors.html#typesofexecutors"><span class="std std-ref">Types of Executors</span></a>.
+For more information about the options of each component container, see <a class="reference internal" href="../../Tutorials/Intermediate/Composition.html#componentcontainertypes"><span class="std std-ref">Component container types</span></a> in the composition tutorial.</p>
+</section>
+<section id="writing-a-component">
+<h2>Writing a Component<a class="headerlink" href="#writing-a-component" title="Link to this heading"></a></h2>
+<p>Since a component is only built into a shared library, it doesn’t have a <code class="docutils literal notranslate"><span class="pre">main</span></code> function (see <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/talker_component.cpp">Talker source code</a>).
+A component is commonly a subclass of <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code>.
+Since it is not in control of the thread, it shouldn’t perform any long running or blocking tasks in its constructor.
+Instead, it can use timers to get periodic notifications.
+Additionally, it can create publishers, subscriptions, servers, and clients.</p>
+<p>An important aspect of making such a class a component is that the class registers itself using macros from the package <code class="docutils literal notranslate"><span class="pre">rclcpp_components</span></code> (see the last line in the source code).
+This makes the component discoverable when its library is being loaded into a running process - it acts as kind of an entry point.</p>
+<p>Additionally, once a component is created, it must be registered with the index to be discoverable by the tooling.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span><span class="s">talker_component</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/talker_component.cpp</span><span class="p">)</span>
+<span class="nb">rclcpp_components_register_nodes</span><span class="p">(</span><span class="s">talker_component</span><span class="w"> </span><span class="s2">&quot;composition::Talker&quot;</span><span class="p">)</span>
+<span class="c"># To register multiple components in the same shared library, use multiple calls</span>
+<span class="c"># rclcpp_components_register_nodes(talker_component &quot;composition::Talker2&quot;)</span>
+</pre></div>
+</div>
+<p>For an example, <a class="reference internal" href="../../Tutorials/Intermediate/Writing-a-Composable-Node.html"><span class="doc">check out this tutorial</span></a></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In order for the component_container to be able to find desired components, it must be executed or launched from a shell that has sourced the corresponding workspace.</p>
+</div>
+</section>
+<section id="cmake-registration-macros">
+<h2>CMake Registration Macros<a class="headerlink" href="#cmake-registration-macros" title="Link to this heading"></a></h2>
+<p>ROS 2 provides two CMake macros for registering components, each serving a different purpose:</p>
+<section id="rclcpp-components-register-node">
+<h3><code class="docutils literal notranslate"><span class="pre">rclcpp_components_register_node</span></code><a class="headerlink" href="#rclcpp-components-register-node" title="Link to this heading"></a></h3>
+<p>This macro registers a component and generates a standalone executable.
+Use this when you want both composability and the ability to run the node as a standalone process.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span><span class="s">talker_component</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/talker_component.cpp</span><span class="p">)</span>
+<span class="nb">rclcpp_components_register_node</span><span class="p">(</span><span class="s">talker_component</span>
+<span class="w">  </span><span class="s">PLUGIN</span><span class="w"> </span><span class="s2">&quot;composition::Talker&quot;</span>
+<span class="w">  </span><span class="s">EXECUTABLE</span><span class="w"> </span><span class="s">talker</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="rclcpp-components-register-nodes">
+<h3><code class="docutils literal notranslate"><span class="pre">rclcpp_components_register_nodes</span></code><a class="headerlink" href="#rclcpp-components-register-nodes" title="Link to this heading"></a></h3>
+<p>This macro registers one or more components for runtime composition <strong>without</strong> creating standalone executables.
+Use this when you want pure component libraries that will be loaded into component containers at runtime.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span><span class="s">talker_component</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/talker_component.cpp</span><span class="p">)</span>
+<span class="nb">rclcpp_components_register_nodes</span><span class="p">(</span><span class="s">talker_component</span><span class="w"> </span><span class="s2">&quot;composition::Talker&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="using-components">
+<h2>Using Components<a class="headerlink" href="#using-components" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="https://github.com/ros2/demos/tree/jazzy/composition">composition</a> package contains a couple of different approaches on how to use components.
+The three most common ones are:</p>
+<ol class="arabic simple">
+<li><p>Start a (<a class="reference external" href="https://github.com/ros2/rclcpp/blob/jazzy/rclcpp_components/src/component_container.cpp">generic container process</a>) and call the ROS service <a class="reference external" href="https://github.com/ros2/rcl_interfaces/blob/jazzy/composition_interfaces/srv/LoadNode.srv">load_node</a> offered by the container.
+The ROS service will then load the component specified by the passed package name and library name and start executing it within the running process.
+Instead of calling the ROS service programmatically you can also use a <a class="reference external" href="https://github.com/ros2/ros2cli/tree/jazzy/ros2component">command line tool</a> to invoke the ROS service with the passed command line arguments</p></li>
+<li><p>Create a <a class="reference external" href="https://github.com/ros2/demos/blob/jazzy/composition/src/manual_composition.cpp">custom executable</a> containing multiple nodes which are known at compile time.
+This approach requires that each component has a header file (which is not strictly needed for the first case).</p></li>
+<li><p>Create a launch file and use <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code> to create a container process with multiple components loaded.</p></li>
+</ol>
+</section>
+<section id="practical-application">
+<h2>Practical application<a class="headerlink" href="#practical-application" title="Link to this heading"></a></h2>
+<p>Try the <a class="reference internal" href="../../Tutorials/Intermediate/Composition.html"><span class="doc">Composition demos</span></a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="About-RQt.html" class="btn btn-neutral float-left" title="Overview and usage of RQt" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="About-Cross-Compilation.html" class="btn btn-neutral float-right" title="Cross-compilation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

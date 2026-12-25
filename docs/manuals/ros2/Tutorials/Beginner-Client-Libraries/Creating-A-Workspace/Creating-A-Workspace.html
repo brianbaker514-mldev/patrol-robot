@@ -1,0 +1,442 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creating a workspace &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Creating a package" href="../Creating-Your-First-ROS2-Package.html" />
+    <link rel="prev" title="Using colcon to build packages" href="../Colcon-Tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Colcon-Tutorial.html">Using <code class="docutils literal notranslate"><span class="pre">colcon</span></code> to build packages</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Creating a workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-Your-First-ROS2-Package.html">Creating a package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-A-Simple-Cpp-Publisher-And-Subscriber.html">Writing a simple publisher and subscriber (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-A-Simple-Py-Publisher-And-Subscriber.html">Writing a simple publisher and subscriber (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-A-Simple-Cpp-Service-And-Client.html">Writing a simple service and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-A-Simple-Py-Service-And-Client.html">Writing a simple service and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Custom-ROS2-Interfaces.html">Creating custom msg and srv files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Single-Package-Define-And-Use-Interface.html">Implementing custom interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Parameters-In-A-Class-CPP.html">Using parameters in a class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Parameters-In-A-Class-Python.html">Using parameters in a class (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Getting-Started-With-Ros2doctor.html">Using <code class="docutils literal notranslate"><span class="pre">ros2doctor</span></code> to identify issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Pluginlib.html">Creating and using plugins (C++)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Intermediate.html">Intermediate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+      <li class="breadcrumb-item active">Creating a workspace</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="creating-a-workspace">
+<span id="ros2workspace"></span><h1>Creating a workspace<a class="headerlink" href="#creating-a-workspace" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Create a workspace and learn how to set up an overlay for development and testing.</p>
+<p><strong>Tutorial level:</strong> Beginner</p>
+<p><strong>Time:</strong> 20 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#source-ros-2-environment" id="id4">1 Source ROS 2 environment</a></p></li>
+<li><p><a class="reference internal" href="#create-a-new-directory" id="id5">2 Create a new directory</a></p></li>
+<li><p><a class="reference internal" href="#clone-a-sample-repo" id="id6">3 Clone a sample repo</a></p></li>
+<li><p><a class="reference internal" href="#resolve-dependencies" id="id7">4 Resolve dependencies</a></p></li>
+<li><p><a class="reference internal" href="#build-the-workspace-with-colcon" id="id8">5 Build the workspace with colcon</a></p></li>
+<li><p><a class="reference internal" href="#source-the-overlay" id="id9">6 Source the overlay</a></p></li>
+<li><p><a class="reference internal" href="#modify-the-overlay" id="id10">7 Modify the overlay</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id11">Summary</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id12">Next steps</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>A workspace is a directory containing ROS 2 packages.
+Before using ROS 2, it’s necessary to source your ROS 2 installation workspace in the terminal you plan to work in.
+This makes ROS 2’s packages available for you to use in that terminal.</p>
+<p>You also have the option of sourcing an “overlay” - a secondary workspace where you can add new packages without interfering with the existing ROS 2 workspace that you’re extending, or “underlay”.
+Your underlay must contain the dependencies of all the packages in your overlay.
+Packages in your overlay will override packages in the underlay.
+It’s also possible to have several layers of underlays and overlays, with each successive overlay using the packages of its parent underlays.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../../Installation.html"><span class="doc">ROS 2 installation</span></a></p></li>
+<li><p><a class="reference internal" href="../Colcon-Tutorial.html"><span class="doc">colcon installation</span></a></p></li>
+<li><p><a class="reference external" href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">git installation</a></p></li>
+<li><p><a class="reference internal" href="../../Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html"><span class="doc">turtlesim installation</span></a></p></li>
+<li><p>Have <a class="reference internal" href="../../Intermediate/Rosdep.html"><span class="doc">rosdep installed</span></a></p></li>
+<li><p>Understanding of basic terminal commands</p>
+<ul>
+<li><p><a class="reference external" href="https://www2.cs.sfu.ca/~ggbaker/reference/unix/">SFU guide for Linux/Unix</a></p></li>
+<li><p><a class="reference external" href="https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/">Ubuntu Linux command-line guide for beginners</a></p></li>
+</ul>
+</li>
+<li><p>Text editor of your choice</p></li>
+</ul>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="source-ros-2-environment">
+<h3>1 Source ROS 2 environment<a class="headerlink" href="#source-ros-2-environment" title="Link to this heading"></a></h3>
+<p>Your main ROS 2 installation will be your underlay for this tutorial.
+(Keep in mind that an underlay does not necessarily have to be the main ROS 2 installation.)</p>
+<p>Depending on how you installed ROS 2 (from source or binaries), and which platform you’re on, your exact source command will vary:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>.<span class="w"> </span>~/ros2_install/ros2-osx/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>Remember to use a <code class="docutils literal notranslate"><span class="pre">x64</span> <span class="pre">Native</span> <span class="pre">Tools</span> <span class="pre">Command</span> <span class="pre">Prompt</span> <span class="pre">for</span> <span class="pre">VS</span> <span class="pre">2019</span></code> for executing the following commands, as we are going to build a workspace.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\r</span>os2<span class="se">\l</span>ocal_setup.bat
+</pre></div>
+</div>
+</div></div>
+<p>Consult the <a class="reference internal" href="../../../Installation.html"><span class="doc">installation guide</span></a> you followed if these commands don’t work for you.</p>
+</section>
+<section id="create-a-new-directory">
+<span id="new-directory"></span><h3>2 Create a new directory<a class="headerlink" href="#create-a-new-directory" title="Link to this heading"></a></h3>
+<p>Best practice is to create a new directory for every new workspace.
+The name doesn’t matter, but it is helpful to have it indicate the purpose of the workspace.
+Let’s choose the directory name <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>, for “development workspace”:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-1-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-1-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-1-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros2_ws/src
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws/src
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros2_ws/src
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws/src
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>md<span class="w"> </span><span class="se">\r</span>os2_ws<span class="se">\s</span>rc
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span><span class="se">\r</span>os2_ws<span class="se">\s</span>rc
+</pre></div>
+</div>
+</div></div>
+<p>Another best practice is to put any packages in your workspace into the <code class="docutils literal notranslate"><span class="pre">src</span></code> directory.
+The above code creates a <code class="docutils literal notranslate"><span class="pre">src</span></code> directory inside <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code> and then navigates into it.</p>
+</section>
+<section id="clone-a-sample-repo">
+<h3>3 Clone a sample repo<a class="headerlink" href="#clone-a-sample-repo" title="Link to this heading"></a></h3>
+<p>Ensure you’re still in the <code class="docutils literal notranslate"><span class="pre">ros2_ws/src</span></code> directory before you clone.</p>
+<p>In the rest of the beginner developer tutorials, you will create your own packages, but for now you will practice putting a workspace together using existing packages.</p>
+<p>If you went through the <a class="reference internal" href="../../Beginner-CLI-Tools.html"><span class="doc">Beginner: CLI Tools</span></a> tutorials, you’ll be familiar with <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code>, one of the packages in <a class="reference external" href="https://github.com/ros/ros_tutorials/">ros_tutorials</a>.</p>
+<p>A repo can have multiple branches.
+You need to check out the one that targets your installed ROS 2 distro.
+When you clone this repo, add the <code class="docutils literal notranslate"><span class="pre">-b</span></code> argument followed by that branch.</p>
+<p>In the <code class="docutils literal notranslate"><span class="pre">ros2_ws/src</span></code> directory, run the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ros/ros_tutorials.git<span class="w"> </span>-b<span class="w"> </span>jazzy
+</pre></div>
+</div>
+<p>Now <code class="docutils literal notranslate"><span class="pre">ros_tutorials</span></code> is cloned in your workspace.
+The <code class="docutils literal notranslate"><span class="pre">ros_tutorials</span></code> repository contains the <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> package, which we’ll use in the rest of this tutorial.
+The other packages in this repository are not built because they contain a <code class="docutils literal notranslate"><span class="pre">COLCON_IGNORE</span></code> file.</p>
+<p>So far you have populated your workspace with a sample package, but it isn’t a fully-functional workspace yet.
+You need to resolve the dependencies first and then build the workspace.</p>
+</section>
+<section id="resolve-dependencies">
+<h3>4 Resolve dependencies<a class="headerlink" href="#resolve-dependencies" title="Link to this heading"></a></h3>
+<p>Before building the workspace, you need to resolve the package dependencies.
+You may have all the dependencies already, but best practice is to check for dependencies every time you clone.
+You wouldn’t want a build to fail after a long wait only to realize that you have missing dependencies.</p>
+<p>From the root of your workspace (<code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>), run the following command:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-2-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-2-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-2-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-2-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>If you’re still in the <code class="docutils literal notranslate"><span class="pre">src</span></code> directory with the <code class="docutils literal notranslate"><span class="pre">ros_tutorials</span></code> clone, make sure to run <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code> to move back up to the workspace (<code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>).</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>..
+<span class="gp">$ </span>rosdep<span class="w"> </span>install<span class="w"> </span>-i<span class="w"> </span>--from-path<span class="w"> </span>src<span class="w"> </span>--rosdistro<span class="w"> </span>jazzy<span class="w"> </span>-y
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><p>rosdep only runs on Linux, so you can skip ahead to section “5 Build the workspace with colcon”.</p>
+</div><div aria-labelledby="tab-2-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>rosdep only runs on Linux, so you can skip ahead to section “5 Build the workspace with colcon”.</p>
+</div></div>
+<p>If you installed ROS 2 on Linux from source or the binary archive, you will need to use the rosdep command from their installation instructions.
+Here are the <a class="reference internal" href="../../../Installation/Alternatives/Ubuntu-Development-Setup.html#linux-development-setup-install-dependencies-using-rosdep"><span class="std std-ref">from-source rosdep section</span></a> and the <a class="reference internal" href="../../../Installation/Alternatives/Ubuntu-Install-Binary.html#linux-install-binary-install-missing-dependencies"><span class="std std-ref">binary archive rosdep section</span></a>.</p>
+<p>If you already have all your dependencies, the console will return:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#All required rosdeps installed successfully
+</pre></div>
+</div>
+<p>Packages declare their dependencies in the package.xml file (you will learn more about packages in the next tutorial).
+This command walks through those declarations and installs the ones that are missing.
+You can learn more about <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> in another tutorial (coming soon).</p>
+</section>
+<section id="build-the-workspace-with-colcon">
+<h3>5 Build the workspace with colcon<a class="headerlink" href="#build-the-workspace-with-colcon" title="Link to this heading"></a></h3>
+<p>From the root of your workspace (<code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>), you can now build your packages using the command:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-3-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-3-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-3-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-3-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build
+<span class="go">Starting &gt;&gt;&gt; turtlesim</span>
+<span class="go">Finished &lt;&lt;&lt; turtlesim [5.49s]</span>
+
+<span class="go">Summary: 1 package finished [5.58s]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build
+<span class="go">Starting &gt;&gt;&gt; turtlesim</span>
+<span class="go">Finished &lt;&lt;&lt; turtlesim [5.49s]</span>
+
+<span class="go">Summary: 1 package finished [5.58s]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span>--merge-install
+<span class="go">Starting &gt;&gt;&gt; turtlesim</span>
+<span class="go">Finished &lt;&lt;&lt; turtlesim [5.49s]</span>
+
+<span class="go">Summary: 1 package finished [5.58s]</span>
+</pre></div>
+</div>
+<p>Windows doesn’t allow long paths, so <code class="docutils literal notranslate"><span class="pre">merge-install</span></code> will combine all the paths into the <code class="docutils literal notranslate"><span class="pre">install</span></code> directory.</p>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Other useful arguments for <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--packages-up-to</span></code> builds the package you want, plus all its dependencies, but not the whole workspace (saves time)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--symlink-install</span></code> saves you from having to rebuild every time you tweak python scripts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--event-handlers</span> <span class="pre">console_direct+</span></code> shows console output while building (can otherwise be found in the <code class="docutils literal notranslate"><span class="pre">log</span></code> directory)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--executor</span> <span class="pre">sequential</span></code> processes the packages one by one instead of using parallelism</p></li>
+</ul>
+</div>
+<p>Once the build is finished, enter the command in the workspace root (<code class="docutils literal notranslate"><span class="pre">~/ros2_ws</span></code>).
+You will see that colcon has created new directories:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-4-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-4-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-4-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-4-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-4-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-4-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-4-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ls
+<span class="go">build  install  log  src</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-4-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ls
+<span class="go">build  install  log  src</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-4-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>dir
+<span class="go">build  install  log  src</span>
+</pre></div>
+</div>
+</div></div>
+<p>The <code class="docutils literal notranslate"><span class="pre">install</span></code> directory is where your workspace’s setup files are, which you can use to source your overlay.</p>
+</section>
+<section id="source-the-overlay">
+<h3>6 Source the overlay<a class="headerlink" href="#source-the-overlay" title="Link to this heading"></a></h3>
+<p>Before sourcing the overlay, it is very important that you open a new terminal, separate from the one where you built the workspace.
+Sourcing an overlay in the same terminal where you built, or likewise building where an overlay is sourced, may create complex issues.</p>
+<p>In the new terminal, source your main ROS 2 environment as the “underlay”, so you can build the overlay “on top of” it:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-5-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-5-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-5-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-5-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-5-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-5-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-5-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>.<span class="w"> </span>~/ros2_install/ros2-osx/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>In this case you can use a normal command prompt, as we are not going to build any workspace in this terminal.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>C:<span class="se">\d</span>ev<span class="se">\r</span>os2<span class="se">\l</span>ocal_setup.bat
+</pre></div>
+</div>
+</div></div>
+<p>Go into the root of your workspace:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-6-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-6-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-6-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-6-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-6-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-6-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-6-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span><span class="se">\r</span>os2_ws
+</pre></div>
+</div>
+</div></div>
+<p>In the root, source your overlay:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-7-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-7-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-7-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-7-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-7-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-7-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-7-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-7-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-7-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-7-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>.<span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-7-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-7-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>install<span class="se">\s</span>etup.bat
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Sourcing the <code class="docutils literal notranslate"><span class="pre">local_setup</span></code> of the overlay will only add the packages available in the overlay to your environment.
+<code class="docutils literal notranslate"><span class="pre">setup</span></code> sources the overlay as well as the underlay it was created in, allowing you to utilize both workspaces.</p>
+<p>So, sourcing your main ROS 2 installation’s <code class="docutils literal notranslate"><span class="pre">setup</span></code> and then the <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code> overlay’s <code class="docutils literal notranslate"><span class="pre">local_setup</span></code>, like you just did,
+is the same as just sourcing <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code>’s <code class="docutils literal notranslate"><span class="pre">setup</span></code>, because that includes the environment of its underlay.</p>
+</div>
+<p>Now you can run the <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> package from the overlay:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<p>But how can you tell that this is the overlay turtlesim running, and not your main installation’s turtlesim?</p>
+<p>Let’s modify turtlesim in the overlay so you can see the effects:</p>
+<ul class="simple">
+<li><p>You can modify and rebuild packages in the overlay separately from the underlay.</p></li>
+<li><p>The overlay takes precedence over the underlay.</p></li>
+</ul>
+</section>
+<section id="modify-the-overlay">
+<h3>7 Modify the overlay<a class="headerlink" href="#modify-the-overlay" title="Link to this heading"></a></h3>
+<p>You can modify <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> in your overlay by editing the title bar on the turtlesim window.
+To do this, locate the <code class="docutils literal notranslate"><span class="pre">turtle_frame.cpp</span></code> file in <code class="docutils literal notranslate"><span class="pre">~/ros2_ws/src/ros_tutorials/turtlesim/src</span></code>.
+Open <code class="docutils literal notranslate"><span class="pre">turtle_frame.cpp</span></code> with your preferred text editor.</p>
+<p>Find the function <code class="docutils literal notranslate"><span class="pre">setWindowTitle(&quot;TurtleSim&quot;);</span></code>, change the value <code class="docutils literal notranslate"><span class="pre">&quot;TurtleSim&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;MyTurtleSim&quot;</span></code>, and save the file.</p>
+<p>Return to the first terminal where you ran <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> earlier and run it again.</p>
+<p>Return to the second terminal (where the overlay is sourced) and run turtlesim again:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<p>You will see the title bar on the turtlesim window now says “MyTurtleSim”.</p>
+<img alt="../../../_images/overlay.png" src="../../../_images/overlay.png" />
+<p>Even though your main ROS 2 environment was sourced in this terminal earlier, the overlay of your <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code> environment takes precedence over the contents of the underlay.</p>
+<p>To see that your underlay is still intact, open a brand new terminal and source only your ROS 2 installation.
+Run turtlesim again:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<img alt="../../../_images/underlay.png" src="../../../_images/underlay.png" />
+<p>You can see that modifications in the overlay did not actually affect anything in the underlay.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>In this tutorial, you sourced your main ROS 2 distro install as your underlay, and created an overlay by cloning and building packages in a new workspace.
+The overlay gets prepended to the path, and takes precedence over the underlay, as you saw with your modified turtlesim.</p>
+<p>Using overlays is recommended for working on a small number of packages, so you don’t have to put everything in the same workspace and rebuild a huge workspace on every iteration.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<p>Now that you understand the details behind creating, building and sourcing your own workspace, you can learn how to <a class="reference internal" href="../Creating-Your-First-ROS2-Package.html"><span class="doc">create your own packages</span></a>.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Colcon-Tutorial.html" class="btn btn-neutral float-left" title="Using colcon to build packages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Creating-Your-First-ROS2-Package.html" class="btn btn-neutral float-right" title="Creating a package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

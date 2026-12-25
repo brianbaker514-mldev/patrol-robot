@@ -1,0 +1,477 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using URDF with robot_state_publisher (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Using URDF with robot_state_publisher (Python)" href="Using-URDF-with-Robot-State-Publisher-py.html" />
+    <link rel="prev" title="Using Xacro to clean up your code" href="Using-Xacro-to-Clean-Up-a-URDF-File.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../../Intermediate.html">Intermediate</a></li>
+          <li class="breadcrumb-item"><a href="URDF-Main.html">URDF</a></li>
+      <li class="breadcrumb-item active">Using URDF with <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-urdf-with-robot-state-publisher-c">
+<span id="urdfplusrspcpp"></span><h1>Using URDF with <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> (C++)<a class="headerlink" href="#using-urdf-with-robot-state-publisher-c" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Simulate a walking robot modeled in URDF and view it in Rviz.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 15 minutes</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#background" id="id1">Background</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#tasks" id="id3">Tasks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-a-package" id="id4">1 Create a package</a></p></li>
+<li><p><a class="reference internal" href="#create-the-urdf-file" id="id5">2 Create the URDF File</a></p></li>
+<li><p><a class="reference internal" href="#publish-the-state" id="id6">3 Publish the state</a></p></li>
+<li><p><a class="reference internal" href="#create-a-launch-file" id="id7">4 Create a launch file</a></p></li>
+<li><p><a class="reference internal" href="#edit-the-cmakelists-txt-file" id="id8">5 Edit the CMakeLists.txt file</a></p></li>
+<li><p><a class="reference internal" href="#build-the-package" id="id9">6 Build the package</a></p></li>
+<li><p><a class="reference internal" href="#view-the-results" id="id10">7 View the results</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#summary" id="id11">Summary</a></p></li>
+</ul>
+</nav>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>This tutorial will show you how to model a walking robot, publish the state as a tf2 message and view the simulation in Rviz.
+First, we create the URDF model describing the robot assembly.
+Next we write a node which simulates the motion and publishes the JointState and transforms.
+We then use <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> to publish the entire robot state to <code class="docutils literal notranslate"><span class="pre">/tf</span></code>.</p>
+<img alt="../../../_images/r2d2_rviz_demo.gif.jpg" src="../../../_images/r2d2_rviz_demo.gif.jpg" />
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://index.ros.org/p/rviz2/">rviz2</a></p></li>
+</ul>
+<p>As always, don’t forget to source ROS 2 in <a class="reference internal" href="../../Beginner-CLI-Tools/Configuring-ROS2-Environment.html"><span class="doc">every new terminal you open</span></a>.</p>
+</section>
+<section id="tasks">
+<h2>Tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<section id="create-a-package">
+<h3>1 Create a package<a class="headerlink" href="#create-a-package" title="Link to this heading"></a></h3>
+<p>Go to your ROS 2 workspace and create a package named <code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>src
+<span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_cmake<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>urdf_tutorial_cpp<span class="w"> </span>--dependencies<span class="w"> </span>rclcpp<span class="w"> </span>geometry_msgs<span class="w"> </span>sensor_msgs<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_geometry_msgs
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>urdf_tutorial_cpp
+</pre></div>
+</div>
+<p>You should now see a <code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp</span></code> folder.
+Next you will make several changes to it.</p>
+</section>
+<section id="create-the-urdf-file">
+<h3>2 Create the URDF File<a class="headerlink" href="#create-the-urdf-file" title="Link to this heading"></a></h3>
+<p>Create the directory where we will store some assets:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>urdf
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>urdf
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>md<span class="w"> </span>urdf
+</pre></div>
+</div>
+</div></div>
+<p>Download the <a class="reference download internal" download="" href="../../../_downloads/872802005223ffdb75b1ab7b25ad445b/r2d2.urdf.xml"><code class="xref download docutils literal notranslate"><span class="pre">URDF</span> <span class="pre">file</span></code></a> and save it as <code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp/urdf/r2d2.urdf.xml</span></code>.
+Download the <a class="reference download internal" download="" href="../../../_downloads/96d68aef72c4f27f32af5961ef48c475/r2d2.rviz"><code class="xref download docutils literal notranslate"><span class="pre">Rviz</span> <span class="pre">configuration</span> <span class="pre">file</span></code></a> and save it as <code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp/urdf/r2d2.rviz</span></code>.</p>
+</section>
+<section id="publish-the-state">
+<h3>3 Publish the state<a class="headerlink" href="#publish-the-state" title="Link to this heading"></a></h3>
+<p>Now we need a method for specifying what state the robot is in.</p>
+<p>To do this, we must specify all three joints and the overall robot geometry.</p>
+<p>Fire up your favorite editor and paste the following code into</p>
+<p><code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp/src/urdf_tutorial.cpp</span></code></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;geometry_msgs/msg/quaternion.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sensor_msgs/msg/joint_state.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tf2_ros/transform_broadcaster.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tf2_geometry_msgs/tf2_geometry_msgs.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">chrono</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StatePublisher</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+
+<span class="w">    </span><span class="n">StatePublisher</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">NodeOptions</span><span class="w"> </span><span class="n">options</span><span class="o">=</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">NodeOptions</span><span class="p">())</span><span class="o">:</span>
+<span class="w">        </span><span class="n">Node</span><span class="p">(</span><span class="s">&quot;state_publisher&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">){</span>
+<span class="w">            </span><span class="n">joint_pub_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">create_publisher</span><span class="o">&lt;</span><span class="n">sensor_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">JointState</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;joint_states&quot;</span><span class="p">,</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// create a publisher to tell robot_state_publisher the JointState information.</span>
+<span class="w">            </span><span class="c1">// robot_state_publisher will deal with this transformation</span>
+<span class="w">            </span><span class="n">broadcaster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">tf2_ros</span><span class="o">::</span><span class="n">TransformBroadcaster</span><span class="o">&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// create a broadcaster to tell the tf2 state information</span>
+<span class="w">            </span><span class="c1">// this broadcaster will determine the position of coordinate system &#39;axis&#39; in coordinate system &#39;odom&#39;</span>
+<span class="w">            </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span><span class="s">&quot;Starting state publisher&quot;</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">timer_</span><span class="o">=</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">create_wall_timer</span><span class="p">(</span><span class="mi">33</span><span class="n">ms</span><span class="p">,</span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">StatePublisher</span><span class="o">::</span><span class="n">publish</span><span class="p">,</span><span class="k">this</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Publisher</span><span class="o">&lt;</span><span class="n">sensor_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">JointState</span><span class="o">&gt;::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">joint_pub_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">tf2_ros</span><span class="o">::</span><span class="n">TransformBroadcaster</span><span class="o">&gt;</span><span class="w"> </span><span class="n">broadcaster</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">TimerBase</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">timer_</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Robot state variables (one degree in radians)</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">degree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M_PI</span><span class="o">/</span><span class="mf">180.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">tilt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">tinc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">degree</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">swivel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">hinc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.005</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">publish</span><span class="p">();</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">StatePublisher::publish</span><span class="p">(){</span>
+<span class="w">    </span><span class="c1">// create the necessary messages</span>
+<span class="w">    </span><span class="n">geometry_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">TransformStamped</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sensor_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">JointState</span><span class="w"> </span><span class="n">joint_state</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_clock</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">now</span><span class="p">();</span>
+<span class="w">    </span><span class="n">joint_state</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">stamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ts</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Specify joints&#39; name which are defined in the r2d2.urdf.xml and their content</span>
+<span class="w">    </span><span class="n">joint_state</span><span class="p">.</span><span class="n">name</span><span class="o">=</span><span class="p">{</span><span class="s">&quot;swivel&quot;</span><span class="p">,</span><span class="s">&quot;tilt&quot;</span><span class="p">,</span><span class="s">&quot;periscope&quot;</span><span class="p">};</span>
+<span class="w">    </span><span class="n">joint_state</span><span class="p">.</span><span class="n">position</span><span class="o">=</span><span class="p">{</span><span class="n">swivel</span><span class="p">,</span><span class="n">tilt</span><span class="p">,</span><span class="n">height</span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// add time stamp</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">stamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ts</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// specify the father and child frame</span>
+
+<span class="w">    </span><span class="c1">// odom is the base coordinate system of tf2</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">frame_id</span><span class="o">=</span><span class="s">&quot;odom&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// axis is defined in r2d2.urdf.xml file and it is the base coordinate of model</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">child_frame_id</span><span class="o">=</span><span class="s">&quot;axis&quot;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// add translation change</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">translation</span><span class="p">.</span><span class="n">x</span><span class="o">=</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">translation</span><span class="p">.</span><span class="n">y</span><span class="o">=</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">translation</span><span class="p">.</span><span class="n">z</span><span class="o">=</span><span class="mf">0.7</span><span class="p">;</span>
+<span class="w">    </span><span class="n">tf2</span><span class="o">::</span><span class="n">Quaternion</span><span class="w"> </span><span class="n">q</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// euler angle into Quaternion and add rotation change</span>
+<span class="w">    </span><span class="n">q</span><span class="p">.</span><span class="n">setRPY</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">angle</span><span class="o">+</span><span class="n">M_PI</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">rotation</span><span class="p">.</span><span class="n">x</span><span class="o">=</span><span class="n">q</span><span class="p">.</span><span class="n">x</span><span class="p">();</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">rotation</span><span class="p">.</span><span class="n">y</span><span class="o">=</span><span class="n">q</span><span class="p">.</span><span class="n">y</span><span class="p">();</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">rotation</span><span class="p">.</span><span class="n">z</span><span class="o">=</span><span class="n">q</span><span class="p">.</span><span class="n">z</span><span class="p">();</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">rotation</span><span class="p">.</span><span class="n">w</span><span class="o">=</span><span class="n">q</span><span class="p">.</span><span class="n">w</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// update state for next time</span>
+<span class="w">    </span><span class="n">tilt</span><span class="o">+=</span><span class="n">tinc</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tilt</span><span class="o">&lt;</span><span class="mf">-0.5</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">tilt</span><span class="o">&gt;</span><span class="mf">0.0</span><span class="p">){</span>
+<span class="w">        </span><span class="n">tinc</span><span class="o">*=</span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">height</span><span class="o">+=</span><span class="n">hinc</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">height</span><span class="o">&gt;</span><span class="mf">0.2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">height</span><span class="o">&lt;</span><span class="mf">0.0</span><span class="p">){</span>
+<span class="w">        </span><span class="n">hinc</span><span class="o">*=</span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">swivel</span><span class="o">+=</span><span class="n">degree</span><span class="p">;</span><span class="w">  </span><span class="c1">// Increment by 1 degree (in radians)</span>
+<span class="w">    </span><span class="n">angle</span><span class="o">+=</span><span class="n">degree</span><span class="p">;</span><span class="w">    </span><span class="c1">// Change angle at a slower pace</span>
+
+<span class="w">    </span><span class="c1">// send message</span>
+<span class="w">    </span><span class="n">broadcaster</span><span class="o">-&gt;</span><span class="n">sendTransform</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="w">    </span><span class="n">joint_pub_</span><span class="o">-&gt;</span><span class="n">publish</span><span class="p">(</span><span class="n">joint_state</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">RCLCPP_INFO_THROTTLE</span><span class="p">(</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_clock</span><span class="p">(),</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Publishing joint state&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[]){</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="n">argv</span><span class="p">);</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">spin</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">StatePublisher</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">shutdown</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This node does two things:
+- Publishes <code class="docutils literal notranslate"><span class="pre">JointState</span></code> message to the <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> topic so that <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> can compute all the per-joint transforms and broadcasts them via <code class="docutils literal notranslate"><span class="pre">/tf</span></code>.
+- Broadcasts a single root transform that places the robot model (<code class="docutils literal notranslate"><span class="pre">axis</span></code> frame) in the world (<code class="docutils literal notranslate"><span class="pre">odom</span></code> frame), making the whole robot walk in a circle.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">rclcpp/rclcpp.hpp</span></code> is a <em>convenience</em> header.
+It pulls in the whole <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> API at once — nodes, publishers, subscriptions, services, timers, parameters, executors, rates, wait sets, and more — so every translation unit that includes it is compiled against features it never uses.</p>
+<p>Outside of the tutorials, prefer including only the headers for the specific API calls you actually use.
+For example, <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> is declared in <code class="docutils literal notranslate"><span class="pre">rclcpp/node.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">rclcpp::spin</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp/executors.hpp</span></code>, and <code class="docutils literal notranslate"><span class="pre">rclcpp::init</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp::shutdown</span></code> in <code class="docutils literal notranslate"><span class="pre">rclcpp/utilities.hpp</span></code>.
+The saving is largest in translation units that never create or spin a node — headers, plugins, and helper libraries that only need something small like <code class="docutils literal notranslate"><span class="pre">rclcpp/qos.hpp</span></code> or <code class="docutils literal notranslate"><span class="pre">rclcpp/time.hpp</span></code> — because <code class="docutils literal notranslate"><span class="pre">rclcpp/node.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">rclcpp/executors.hpp</span></code> are large in their own right.
+<code class="docutils literal notranslate"><span class="pre">rclcpp/rclcpp.hpp</span></code> is little more than a list of these headers, so it is a good place to start when working out which ones you need.</p>
+</div>
+</section>
+<section id="create-a-launch-file">
+<h3>4 Create a launch file<a class="headerlink" href="#create-a-launch-file" title="Link to this heading"></a></h3>
+<p>Create a new <code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp/launch</span></code> folder.
+Open your editor and paste the following code, saving it as <code class="docutils literal notranslate"><span class="pre">urdf_tutorial_cpp/launch/launch.py</span></code></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclareLaunchArgument</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileContent</span><span class="p">,</span> <span class="n">LaunchConfiguration</span><span class="p">,</span> <span class="n">PathJoinSubstitution</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FindPackageShare</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+    <span class="c1"># &#39;&#39;use_sim_time&#39;&#39; is used to have ros2 use /clock topic for the time source</span>
+    <span class="n">use_sim_time</span> <span class="o">=</span> <span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s1">&#39;use_sim_time&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;false&#39;</span><span class="p">)</span>
+
+    <span class="n">urdf</span> <span class="o">=</span> <span class="n">FileContent</span><span class="p">(</span>
+        <span class="n">PathJoinSubstitution</span><span class="p">([</span><span class="n">FindPackageShare</span><span class="p">(</span><span class="s1">&#39;urdf_tutorial_cpp&#39;</span><span class="p">),</span> <span class="s1">&#39;urdf&#39;</span><span class="p">,</span> <span class="s1">&#39;r2d2.urdf.xml&#39;</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">DeclareLaunchArgument</span><span class="p">(</span>
+            <span class="s1">&#39;use_sim_time&#39;</span><span class="p">,</span>
+            <span class="n">default_value</span><span class="o">=</span><span class="s1">&#39;false&#39;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s1">&#39;Use simulation (Gazebo) clock if true&#39;</span><span class="p">),</span>
+        <span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">&#39;screen&#39;</span><span class="p">,</span>
+            <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;use_sim_time&#39;</span><span class="p">:</span> <span class="n">use_sim_time</span><span class="p">,</span> <span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="n">urdf</span><span class="p">}],</span>
+            <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="n">urdf</span><span class="p">]),</span>
+        <span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;urdf_tutorial_cpp&#39;</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;urdf_tutorial_cpp&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;urdf_tutorial_cpp&#39;</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">&#39;screen&#39;</span><span class="p">),</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="edit-the-cmakelists-txt-file">
+<h3>5 Edit the CMakeLists.txt file<a class="headerlink" href="#edit-the-cmakelists-txt-file" title="Link to this heading"></a></h3>
+<p>You must tell the <strong>colcon</strong> build tool how to install your cpp package.
+Edit the <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> file as follows:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.8</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">urdf_tutorial_cpp</span><span class="p">)</span>
+
+<span class="nb">if</span><span class="p">(</span><span class="s">CMAKE_COMPILER_IS_GNUCXX</span><span class="w"> </span><span class="s">OR</span><span class="w"> </span><span class="s">CMAKE_CXX_COMPILER_ID</span><span class="w"> </span><span class="s">MATCHES</span><span class="w"> </span><span class="s2">&quot;Clang&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nb">add_compile_options</span><span class="p">(</span><span class="s">-Wall</span><span class="w"> </span><span class="s">-Wextra</span><span class="w"> </span><span class="s">-Wpedantic</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+
+<span class="c"># find dependencies</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">ament_cmake</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">geometry_msgs</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">sensor_msgs</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">tf2_ros</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">tf2_geometry_msgs</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">rclcpp</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">urdf_tutorial_cpp</span><span class="w"> </span><span class="s">src/urdf_tutorial.cpp</span><span class="p">)</span>
+
+<span class="nb">ament_target_dependencies</span><span class="p">(</span><span class="s">urdf_tutorial_cpp</span>
+<span class="w">  </span><span class="s">geometry_msgs</span>
+<span class="w">  </span><span class="s">sensor_msgs</span>
+<span class="w">  </span><span class="s">tf2_ros</span>
+<span class="w">  </span><span class="s">tf2_geometry_msgs</span>
+<span class="w">  </span><span class="s">rclcpp</span>
+<span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span>
+<span class="w">  </span><span class="s">urdf_tutorial_cpp</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span>
+<span class="w">  </span><span class="s">launch</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span>
+<span class="w">  </span><span class="s">urdf</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+
+<span class="nb">ament_package</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">install(DIRECTORY</span> <span class="pre">urdf</span> <span class="pre">...)</span></code> rule copies both <code class="docutils literal notranslate"><span class="pre">r2d2.urdf.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">r2d2.rviz</span></code> into the install tree so they can be found at runtime.</p>
+</section>
+<section id="build-the-package">
+<h3>6 Build the package<a class="headerlink" href="#build-the-package" title="Link to this heading"></a></h3>
+<p>Return to your workspace root and build:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install<span class="w"> </span>--packages-select<span class="w"> </span>urdf_tutorial_cpp
+</pre></div>
+</div>
+<p>Source the setup files:</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-1-bWFjT1M=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-bWFjT1M=" name="bWFjT1M=" role="tab" tabindex="-1">macOS</button><button aria-controls="panel-1-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-1-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-bWFjT1M=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-bWFjT1M=" name="bWFjT1M=" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>call<span class="w"> </span>install/setup.bat
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="view-the-results">
+<h3>7 View the results<a class="headerlink" href="#view-the-results" title="Link to this heading"></a></h3>
+<p>To launch your new package run the following command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>urdf_tutorial_cpp<span class="w"> </span>launch.py
+</pre></div>
+</div>
+<p>To visualize your results you will need to open a new terminal and run Rviz using your rviz configuration file.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>rviz2<span class="w"> </span>-d<span class="w"> </span>install/urdf_tutorial_cpp/share/urdf_tutorial_cpp/urdf/r2d2.rviz
+</pre></div>
+</div>
+<p>See the <a class="reference external" href="http://wiki.ros.org/rviz/UserGuide">User Guide</a> for details on how to use Rviz.</p>
+<p><code class="docutils literal notranslate"><span class="pre">install/urdf_tutorial_cpp/share/urdf_tutorial_cpp/urdf/r2d2.rviz</span></code> is the dir where the <code class="docutils literal notranslate"><span class="pre">r2d2.rviz</span></code> stored.</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>Congratulations!
+You have created a <code class="docutils literal notranslate"><span class="pre">JointState</span></code> publisher node and coupled it with <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> to simulate a walking robot.</p>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Using-Xacro-to-Clean-Up-a-URDF-File.html" class="btn btn-neutral float-left" title="Using Xacro to clean up your code" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Using-URDF-with-Robot-State-Publisher-py.html" class="btn btn-neutral float-right" title="Using URDF with robot_state_publisher (Python)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

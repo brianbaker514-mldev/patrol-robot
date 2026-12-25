@@ -1,0 +1,315 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing a Composable Node (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Writing-a-Composable-Node.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Composing multiple nodes in a single process" href="Composition.html" />
+    <link rel="prev" title="Writing an action server and client (Python)" href="Writing-an-Action-Server-Client/Py.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Sub-Nodes.html">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Intermediate.html">Intermediate</a></li>
+      <li class="breadcrumb-item active">Writing a Composable Node (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="writing-a-composable-node-c">
+<h1>Writing a Composable Node (C++)<a class="headerlink" href="#writing-a-composable-node-c" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#starting-place" id="id1">Starting Place</a></p></li>
+<li><p><a class="reference internal" href="#code-updates" id="id2">Code Updates</a></p>
+<ul>
+<li><p><a class="reference internal" href="#add-the-package-dependency" id="id3">Add the Package Dependency</a></p></li>
+<li><p><a class="reference internal" href="#class-definition" id="id4">Class Definition</a></p></li>
+<li><p><a class="reference internal" href="#no-more-main-method" id="id5">No More Main Method</a></p></li>
+<li><p><a class="reference internal" href="#cmake-changes" id="id6">CMake Changes</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#running-your-node" id="id7">Running Your Node</a></p></li>
+</ul>
+</nav>
+<section id="starting-place">
+<h2>Starting Place<a class="headerlink" href="#starting-place" title="Link to this heading"></a></h2>
+<p>Let’s assume that you have a regular <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> executable that you want to run in the same process as other nodes to enable more efficient communication.</p>
+<p>We’ll start from having a class that directly inherits from <code class="docutils literal notranslate"><span class="pre">Node</span></code>, and that also has a main method defined.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">namespace</span><span class="w"> </span><span class="nn">palomino</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">VincentDriver</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">spin</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">palomino</span><span class="o">::</span><span class="n">VincentDriver</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="w">    </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">shutdown</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This will typically be compiled as an executable in your Cmake.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># ...</span>
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">vincent_driver</span><span class="w"> </span><span class="s">src/vincent_driver.cpp</span><span class="p">)</span>
+<span class="c"># ...</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">vincent_driver</span>
+<span class="w">    </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="code-updates">
+<h2>Code Updates<a class="headerlink" href="#code-updates" title="Link to this heading"></a></h2>
+<section id="add-the-package-dependency">
+<h3>Add the Package Dependency<a class="headerlink" href="#add-the-package-dependency" title="Link to this heading"></a></h3>
+<p>Your <a class="reference external" href="https://github.com/ros2/demos/tree/jazzy/composition/package.xml">package.xml</a> should have a dependency on <code class="docutils literal notranslate"><span class="pre">rclcpp_components</span></code>, a la</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;depend&gt;</span>rclcpp_components<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+<p>Alternatively, you can independently add a <code class="docutils literal notranslate"><span class="pre">build_depend/exec_depend</span></code>.</p>
+</section>
+<section id="class-definition">
+<h3>Class Definition<a class="headerlink" href="#class-definition" title="Link to this heading"></a></h3>
+<p>The only change to your class definition that you may have to do is ensure that <a class="reference external" href="https://github.com/ros2/demos/tree/jazzy/composition/src/talker_component.cpp">the constructor for the class</a> takes a <code class="docutils literal notranslate"><span class="pre">NodeOptions</span></code> argument.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">VincentDriver</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">NodeOptions</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">options</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="s">&quot;vincent_driver&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="no-more-main-method">
+<h3>No More Main Method<a class="headerlink" href="#no-more-main-method" title="Link to this heading"></a></h3>
+<p>Replace your main method with a <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code>-style macro invocation.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp_components/register_node_macro.hpp&gt;</span>
+<span class="n">RCLCPP_COMPONENTS_REGISTER_NODE</span><span class="p">(</span><span class="n">palomino</span><span class="o">::</span><span class="n">VincentDriver</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>If the main method you are replacing contains a <code class="docutils literal notranslate"><span class="pre">MultiThreadedExecutor</span></code>, be sure to make note and ensure that your container node is multithreaded.
+See section below.</p>
+</div>
+</section>
+<section id="cmake-changes">
+<h3>CMake Changes<a class="headerlink" href="#cmake-changes" title="Link to this heading"></a></h3>
+<p>First, add <code class="docutils literal notranslate"><span class="pre">rclcpp_components</span></code> as a dependency in your CMakeLists.txt with:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">rclcpp_components</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Second, we’re going to replace our <code class="docutils literal notranslate"><span class="pre">add_executable</span></code> with a <code class="docutils literal notranslate"><span class="pre">add_library</span></code> with a new target name.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span><span class="s">vincent_driver_component</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/vincent_driver.cpp</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Third, replace other build commands that used the old target to act on the new target.
+Don’t forget to add <code class="docutils literal notranslate"><span class="pre">rclcpp_components</span></code> in <code class="docutils literal notranslate"><span class="pre">ament_target_dependencies</span></code>.
+i.e. <code class="docutils literal notranslate"><span class="pre">ament_target_dependencies(vincent_driver</span> <span class="pre">...)</span></code> becomes <code class="docutils literal notranslate"><span class="pre">ament_target_dependencies(vincent_driver_component</span> <span class="pre">&quot;rclcpp_components&quot;</span> <span class="pre">...)</span></code></p>
+<p>Fourth, add a new command to declare your component.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">rclcpp_components_register_node</span><span class="p">(</span>
+<span class="w">    </span><span class="s">vincent_driver_component</span>
+<span class="w">    </span><span class="s">PLUGIN</span><span class="w"> </span><span class="s2">&quot;palomino::VincentDriver&quot;</span>
+<span class="w">    </span><span class="s">EXECUTABLE</span><span class="w"> </span><span class="s">vincent_driver</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Fifth and finally, change any installation commands in the CMake that operated on the old target to install the library version instead.
+For instance, do not install either target into <code class="docutils literal notranslate"><span class="pre">lib/${PROJECT_NAME}</span></code>.
+Replace with the library installation.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">ament_export_targets</span><span class="p">(</span><span class="s">export_vincent_driver_component</span><span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">vincent_driver_component</span>
+<span class="w">        </span><span class="s">EXPORT</span><span class="w"> </span><span class="s">export_vincent_driver_component</span>
+<span class="w">        </span><span class="s">ARCHIVE</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">        </span><span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">        </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-your-node">
+<h2>Running Your Node<a class="headerlink" href="#running-your-node" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="Composition.html"><span class="doc">Composition tutorial</span></a> for an in-depth look at composing nodes.
+The quick and dirty version is that if you had the following in your Python launch file,</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+
+<span class="c1"># ..</span>
+
+<span class="n">ld</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span><span class="n">Node</span><span class="p">(</span>
+    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;palomino&#39;</span><span class="p">,</span>
+    <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;vincent_driver&#39;</span><span class="p">,</span>
+    <span class="c1"># ..</span>
+<span class="p">))</span>
+</pre></div>
+</div>
+<p>you can replace it with</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComposableNodeContainer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">launch_ros.descriptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComposableNode</span>
+
+<span class="c1"># ..</span>
+<span class="n">ld</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span><span class="n">ComposableNodeContainer</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;a_buncha_nodes&#39;</span><span class="p">,</span>
+    <span class="n">namespace</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="n">package</span><span class="o">=</span><span class="s1">&#39;rclcpp_components&#39;</span><span class="p">,</span>
+    <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;component_container&#39;</span><span class="p">,</span>
+    <span class="n">composable_node_descriptions</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">ComposableNode</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">&#39;palomino&#39;</span><span class="p">,</span>
+            <span class="n">plugin</span><span class="o">=</span><span class="s1">&#39;palomino::VincentDriver&#39;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">&#39;vincent_driver&#39;</span><span class="p">,</span>
+            <span class="c1"># ..</span>
+            <span class="n">extra_arguments</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;use_intra_process_comms&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}],</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+<span class="p">))</span>
+</pre></div>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>If you need multi-threading, instead of setting your executable to <code class="docutils literal notranslate"><span class="pre">component_container</span></code>, set it to <code class="docutils literal notranslate"><span class="pre">component_container_mt</span></code></p>
+</div>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Writing-an-Action-Server-Client/Py.html" class="btn btn-neutral float-left" title="Writing an action server and client (Python)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Composition.html" class="btn btn-neutral float-right" title="Composing multiple nodes in a single process" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Subordinate Nodes (C++) &mdash; ROS 2 Documentation: Jazzy  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/adopters.css?v=d001bf74" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="canonical" href="https://docs.ros.org/en/Tutorials/Intermediate/Using-Sub-Nodes.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
+      <script src="../../_static/adopters.js?v=a71d1400"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Monitoring for parameter changes (C++)" href="Monitoring-For-Parameter-Changes-CPP.html" />
+    <link rel="prev" title="Using the Node Interfaces Template Class (C++)" href="Using-Node-Interfaces-Template-Class.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS 2 Documentation: Jazzy
+              <img src="../../_static/jazzy-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../About-ROS.html">About ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Releases.html">Distributions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../Tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../First-Steps.html">First steps with ROS - learning path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-CLI-Tools.html">Beginner: CLI tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Beginner-Client-Libraries.html">Beginner: Client libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../Intermediate.html">Intermediate</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Rosdep.html">Managing Dependencies with rosdep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Creating-an-Action.html">Creating an action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Cpp.html">Writing an action server and client (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-an-Action-Server-Client/Py.html">Writing an action server and client (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Writing-a-Composable-Node.html">Writing a Composable Node (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Composition.html">Composing multiple nodes in a single process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Using-Node-Interfaces-Template-Class.html">Using the Node Interfaces Template Class (C++)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Using Subordinate Nodes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-CPP.html">Monitoring for parameter changes (C++)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Monitoring-For-Parameter-Changes-Python.html">Monitoring for parameter changes (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Launch/Launch-Main.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Tf2/Tf2-Main.html"><code class="docutils literal notranslate"><span class="pre">tf2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Testing/Testing-Main.html">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="URDF/URDF-Main.html">URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RViz/RViz-Main.html">RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Advanced.html">Advanced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Demos.html">Demos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../How-To-Guides.html">How-to Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../The-ROS2-Project.html">The ROS 2 Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Package-Docs.html">Package Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Related-Projects.html">Related Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Citations.html">Citations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS 2 Documentation: Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../Tutorials.html">Tutorials</a></li>
+          <li class="breadcrumb-item"><a href="../Intermediate.html">Intermediate</a></li>
+      <li class="breadcrumb-item active">Using Subordinate Nodes (C++)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="using-subordinate-nodes-c">
+<h1>Using Subordinate Nodes (C++)<a class="headerlink" href="#using-subordinate-nodes-c" title="Link to this heading"></a></h1>
+<p><strong>Goal:</strong> Learn how to create and use subordinate nodes (<code class="docutils literal notranslate"><span class="pre">create_sub_node</span></code>) in <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> to organize topics and services hierarchically.</p>
+<p><strong>Tutorial level:</strong> Intermediate</p>
+<p><strong>Time:</strong> 10 minutes</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#summary" id="id1">Summary</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id2">Overview</a></p></li>
+<li><p><a class="reference internal" href="#how-subordinate-nodes-work" id="id3">How Subordinate Nodes Work</a></p>
+<ul>
+<li><p><a class="reference internal" href="#namespaces-and-naming" id="id4">Namespaces and naming</a></p></li>
+<li><p><a class="reference internal" href="#entity-scoping-rules" id="id5">Entity scoping rules</a></p></li>
+<li><p><a class="reference internal" href="#shared-resources-vs-scoped-behavior" id="id6">Shared resources vs. Scoped behavior</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#c-example" id="id7">C++ Example</a></p></li>
+<li><p><a class="reference internal" href="#verifying-behavior-with-cli-tools" id="id8">Verifying Behavior with CLI Tools</a></p></li>
+<li><p><a class="reference internal" href="#when-to-use-subordinate-nodes" id="id9">When to Use Subordinate Nodes</a></p></li>
+</ul>
+</nav>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A <strong>subordinate node</strong> (or <strong>sub-node</strong>) is a secondary node instance created from an existing <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> via <code class="docutils literal notranslate"><span class="pre">create_sub_node()</span></code>.</p></li>
+<li><p>Sub-nodes share the parent node’s underlying context, executor callbacks, parameter interface, logging interface, and ROS graph identity.</p></li>
+<li><p>Sub-nodes define an additional relative <strong>sub-namespace</strong> that scopes entities (publishers, subscriptions, service clients, and service servers) created through them.</p></li>
+<li><p>In ROS 1, developers often used <code class="docutils literal notranslate"><span class="pre">ros::NodeHandle</span></code> instances to scope namespaces for internal helper classes; in ROS 2, <code class="docutils literal notranslate"><span class="pre">create_sub_node()</span></code> fulfills a similar role for C++ components within a node.</p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>In ROS 2, a standard node represents a single entity in the computation graph.
+However, complex nodes frequently contain internal helper libraries, device sub-drivers, or modular algorithms that need to publish or subscribe to topics under their own scoped namespace.</p>
+<p>Creating a full separate node for each internal subcomponent incurs overhead: each node has its own middleware participant and discovery entity, requires separate executor management or thread scheduling, and clutters the node graph.</p>
+<p>To solve this, <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> provides the <code class="docutils literal notranslate"><span class="pre">create_sub_node()</span></code> method.
+A subordinate node allows internal components within a single ROS 2 node process to encapsulate their own relative topic and service namespaces while reusing all of the parent node’s underlying resources.</p>
+</section>
+<section id="how-subordinate-nodes-work">
+<h2>How Subordinate Nodes Work<a class="headerlink" href="#how-subordinate-nodes-work" title="Link to this heading"></a></h2>
+<section id="namespaces-and-naming">
+<h3>Namespaces and naming<a class="headerlink" href="#namespaces-and-naming" title="Link to this heading"></a></h3>
+<p>When you create a sub-node, you provide a relative sub-namespace string:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;my_node&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/my_ns&quot;</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">sub_node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">create_sub_node</span><span class="p">(</span><span class="s">&quot;sub_ns&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The node provides three namespace-related query methods:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get_namespace()</span></code>: Returns the parent node’s base namespace (for example, <code class="docutils literal notranslate"><span class="pre">&quot;/my_ns&quot;</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_sub_namespace()</span></code>: Returns the accumulated relative sub-namespace (for example, <code class="docutils literal notranslate"><span class="pre">&quot;sub_ns&quot;</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_effective_namespace()</span></code>: Returns the concatenation of the base namespace and the accumulated sub-namespace (for example, <code class="docutils literal notranslate"><span class="pre">&quot;/my_ns/sub_ns&quot;</span></code>).</p></li>
+</ul>
+<p>Sub-nodes can also be nested hierarchically:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">sub_node2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sub_node</span><span class="o">-&gt;</span><span class="n">create_sub_node</span><span class="p">(</span><span class="s">&quot;nested&quot;</span><span class="p">);</span>
+<span class="c1">// sub_node2-&gt;get_sub_namespace()       -&gt; &quot;sub_ns/nested&quot;</span>
+<span class="c1">// sub_node2-&gt;get_effective_namespace() -&gt; &quot;/my_ns/sub_ns/nested&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="entity-scoping-rules">
+<h3>Entity scoping rules<a class="headerlink" href="#entity-scoping-rules" title="Link to this heading"></a></h3>
+<p>When you use a sub-node to create publishers, subscriptions, service clients, or service servers:</p>
+<ul class="simple">
+<li><p><strong>Relative names</strong>: Any relative topic or service name (a name not starting with <code class="docutils literal notranslate"><span class="pre">/</span></code>) is resolved relative to the sub-node’s <em>effective namespace</em>.
+For example, creating a publisher for <code class="docutils literal notranslate"><span class="pre">&quot;chatter&quot;</span></code> on a sub-node with effective namespace <code class="docutils literal notranslate"><span class="pre">&quot;/my_ns/sub_ns&quot;</span></code> results in the topic <code class="docutils literal notranslate"><span class="pre">&quot;/my_ns/sub_ns/chatter&quot;</span></code>.</p></li>
+<li><p><strong>Absolute names</strong>: Any absolute name (starting with <code class="docutils literal notranslate"><span class="pre">/</span></code>) bypasses all namespaces and resolves directly to the global name, identical to standard ROS 2 naming behavior.</p></li>
+<li><p><strong>Relative requirement</strong>: The sub-namespace passed to <code class="docutils literal notranslate"><span class="pre">create_sub_node()</span></code> must be relative (it cannot start with <code class="docutils literal notranslate"><span class="pre">/</span></code> and cannot be empty).
+Passing an absolute or empty sub-namespace throws <code class="docutils literal notranslate"><span class="pre">rclcpp::exceptions::NameValidationError</span></code>.</p></li>
+</ul>
+</section>
+<section id="shared-resources-vs-scoped-behavior">
+<h3>Shared resources vs. Scoped behavior<a class="headerlink" href="#shared-resources-vs-scoped-behavior" title="Link to this heading"></a></h3>
+<p>The following table summarizes what is shared with the parent node and what is scoped by the subordinate node:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Graph identity</strong></p></td>
+<td><p>Shared.
+The sub-node shares the parent’s <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces::NodeBaseInterface</span></code>.
+It does not appear as a separate node in <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Node name</strong></p></td>
+<td><p>Shared.
+<code class="docutils literal notranslate"><span class="pre">sub_node-&gt;get_name()</span></code> returns the parent node’s name.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Executor and callbacks</strong></p></td>
+<td><p>Shared.
+Callbacks registered on sub-node entities are dispatched by the parent node’s executor.
+You spin the parent node, not the sub-node.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters</strong></p></td>
+<td><p>Shared.
+The sub-node shares the parent’s <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces::NodeParametersInterface</span></code>.
+Declaring or querying parameters operates on the parent node’s parameter store.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Logging</strong></p></td>
+<td><p>Shared.
+The sub-node shares the parent’s <code class="docutils literal notranslate"><span class="pre">rclcpp::node_interfaces::NodeLoggingInterface</span></code> and parent logger.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Clock and timers</strong></p></td>
+<td><p>Shared.
+Timers and clock interfaces are shared with the parent node.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Entity namespaces</strong></p></td>
+<td><p>Scoped.
+Relative publishers, subscriptions, and services use the sub-node’s effective namespace.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="c-example">
+<h2>C++ Example<a class="headerlink" href="#c-example" title="Link to this heading"></a></h2>
+<p>The following example demonstrates creating a parent node and two subordinate nodes to publish telemetry from two sensors:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rclcpp/rclcpp.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;std_msgs/msg/string.hpp&quot;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">chrono_literals</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RobotSystemNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">RobotSystemNode</span><span class="p">()</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="s">&quot;robot_system&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;robot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Create subordinate nodes for distinct subsystems</span>
+<span class="w">    </span><span class="n">imu_subnode_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">create_sub_node</span><span class="p">(</span><span class="s">&quot;imu&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">camera_subnode_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">create_sub_node</span><span class="p">(</span><span class="s">&quot;camera&quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">RCLCPP_INFO</span><span class="p">(</span>
+<span class="w">      </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span>
+<span class="w">      </span><span class="s">&quot;Parent node namespace: %s, effective: %s&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_namespace</span><span class="p">(),</span>
+<span class="w">      </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_effective_namespace</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+
+<span class="w">    </span><span class="n">RCLCPP_INFO</span><span class="p">(</span>
+<span class="w">      </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span>
+<span class="w">      </span><span class="s">&quot;IMU sub-node sub_ns: %s, effective: %s&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="n">imu_subnode_</span><span class="o">-&gt;</span><span class="n">get_sub_namespace</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span>
+<span class="w">      </span><span class="n">imu_subnode_</span><span class="o">-&gt;</span><span class="n">get_effective_namespace</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+
+<span class="w">    </span><span class="n">RCLCPP_INFO</span><span class="p">(</span>
+<span class="w">      </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">get_logger</span><span class="p">(),</span>
+<span class="w">      </span><span class="s">&quot;Camera sub-node sub_ns: %s, effective: %s&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="n">camera_subnode_</span><span class="o">-&gt;</span><span class="n">get_sub_namespace</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span>
+<span class="w">      </span><span class="n">camera_subnode_</span><span class="o">-&gt;</span><span class="n">get_effective_namespace</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+
+<span class="w">    </span><span class="c1">// Create publishers via subordinate nodes using relative topic names</span>
+<span class="w">    </span><span class="c1">// Resolved topics will be /robot/imu/data and /robot/camera/status</span>
+<span class="w">    </span><span class="n">imu_pub_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imu_subnode_</span><span class="o">-&gt;</span><span class="n">create_publisher</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;data&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="n">camera_pub_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camera_subnode_</span><span class="o">-&gt;</span><span class="n">create_publisher</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;status&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">timer_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">create_wall_timer</span><span class="p">(</span>
+<span class="w">      </span><span class="mi">1000</span><span class="n">ms</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RobotSystemNode</span><span class="o">::</span><span class="n">publish_data</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">publish_data</span><span class="p">()</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">imu_msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="p">();</span>
+<span class="w">    </span><span class="n">imu_msg</span><span class="p">.</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;imu_ok&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">imu_pub_</span><span class="o">-&gt;</span><span class="n">publish</span><span class="p">(</span><span class="n">imu_msg</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">cam_msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="p">();</span>
+<span class="w">    </span><span class="n">cam_msg</span><span class="p">.</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;camera_streaming&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">camera_pub_</span><span class="o">-&gt;</span><span class="n">publish</span><span class="p">(</span><span class="n">cam_msg</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">imu_subnode_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">camera_subnode_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Publisher</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">imu_pub_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Publisher</span><span class="o">&lt;</span><span class="n">std_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">String</span><span class="o">&gt;::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">camera_pub_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">TimerBase</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">timer_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">RobotSystemNode</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">spin</span><span class="p">(</span><span class="n">node</span><span class="p">);</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">shutdown</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="verifying-behavior-with-cli-tools">
+<h2>Verifying Behavior with CLI Tools<a class="headerlink" href="#verifying-behavior-with-cli-tools" title="Link to this heading"></a></h2>
+<p>When running this node, you can verify how subordinate nodes appear in the ROS 2 graph using the standard command-line tools:</p>
+<ol class="arabic">
+<li><p>List the active nodes:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>node<span class="w"> </span>list
+<span class="go">/robot/robot_system</span>
+</pre></div>
+</div>
+<p>Notice that only the parent node <code class="docutils literal notranslate"><span class="pre">/robot/robot_system</span></code> appears in the graph.
+The subordinate nodes do not register as separate nodes.</p>
+</li>
+<li><p>List the active topics:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+<span class="go">/parameter_events</span>
+<span class="go">/robot/camera/status</span>
+<span class="go">/robot/imu/data</span>
+<span class="go">/rosout</span>
+</pre></div>
+</div>
+<p>The topics published by the subordinate nodes are correctly scoped under <code class="docutils literal notranslate"><span class="pre">/robot/camera/</span></code> and <code class="docutils literal notranslate"><span class="pre">/robot/imu/</span></code> according to each sub-node’s effective namespace.</p>
+</li>
+</ol>
+</section>
+<section id="when-to-use-subordinate-nodes">
+<h2>When to Use Subordinate Nodes<a class="headerlink" href="#when-to-use-subordinate-nodes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Use subordinate nodes</strong> when you are developing modular C++ classes or internal helper libraries within a single executable and want each component to manage its own scoped topic or service namespace without the overhead of additional ROS 2 nodes.</p></li>
+<li><p><strong>Use composable nodes (components)</strong> when your components represent independent units of computation that should be independently discoverable, dynamically loaded into component containers at launch or runtime, or composed into separate processes.</p></li>
+<li><p><strong>Use standalone nodes</strong> when components require independent operating system processes, distinct lifecycles, or physical isolation across machines.</p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Using-Node-Interfaces-Template-Class.html" class="btn btn-neutral float-left" title="Using the Node Interfaces Template Class (C++)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Monitoring-For-Parameter-Changes-CPP.html" class="btn btn-neutral float-right" title="Monitoring for parameter changes (C++)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Open Robotics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
