@@ -11,14 +11,17 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Offline bundles, disk images and robot recordings
-*.deb
+# IMPORTANT: offline/ (with its *.deb and *.tar.gz files) MUST be in Git. The robot computers have no internet, and
+# GitHub's "Download ZIP" contains only what is committed as ordinary files. Never ignore *.deb, *.gz or offline/.
+/offline/*.new/
+/offline/apt.new/
+
+# Disk images and robot recordings
 *.img
 *.img.xz
 *.iso
 *.mcap
 *.db3
-/patrol_bundle*/
 
 # Local settings and secrets
 .env

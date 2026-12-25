@@ -1,0 +1,3 @@
+# No line-end conversion for any file, on any system: the checksums in offline/SHA256SUMS and shell scripts need the exact bytes.
+# Do not add "filter=lfs" (LFS files are missing in GitHub's ZIP) or "export-ignore" (leaves files out of the ZIP).
+* -text
