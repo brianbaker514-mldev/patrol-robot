@@ -19,6 +19,7 @@ You can use this guide without the internet and without other books. Where a dee
 | Understand why it works | Chapters 21 to 26 |
 | Add a sensor, a task or a second robot | Chapters 28 to 32 |
 | Find out why something does not work | Chapter 34 |
+| Get a quick answer to a practical question (glass walls, people, restricted areas …) | Chapter 37 |
 | Look up a setting, topic or command | Chapters 10, 35 and 36, and the appendix |
 
 ## How the text is marked

@@ -73,6 +73,14 @@ simulated motors (speed control, watchdog, E-stop, wrongly connected encoder). I
 | Robot B, object appears 0.60 m ahead (4x) | 0 contacts, smallest gap 21 cm |
 | Faults: LiDAR, cable, motor power, IMU, operator stop, remote | Stops every time and stays stopped; at most 0.15 m after a fault |
 
+## Practical situations (simulator, 27 December)
+| Test | Result |
+|---|---|
+| Restricted area painted black in the map, detour possible | Goal reached, 0 contacts, robot centre at least 48 cm from the area |
+| Only way painted black | Goal refused, robot does not move |
+| Mapping, person walks 1.3 m behind, `view_degrees` 360 | About six false spots in the map, up to 84 cm from the next wall |
+| The same with `view_degrees` 270 | No false spots; every black cell within 11 cm of a real wall |
+
 ## Installation
 Tested in clean containers without any network; `scripts/verify_zip.sh` repeats the first test.
 | Test | Result |

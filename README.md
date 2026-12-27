@@ -21,6 +21,7 @@ Free disk space needed, besides ZIP and folder: 9 GB on the laptop, 7 GB on the 
 | `docs/5_ADAPTING.md` | Developers: other robots, sensors, tasks; decisions and their alternatives |
 | **`docs/6_COMPLETE_GUIDE.pdf`** | Everyone: the complete book. Understand, build, install, operate, change, second robot, troubleshooting, reference. Source: `docs/guide`, made by `scripts/build_guide.sh` |
 | `docs/7_RVIZ_AND_SIMULATOR.md` | Everyone: RViz colours, goals, several points, obstacles, first checks on the Pi |
+| `docs/guide/37_questions.md` | Everyone: practical questions. Glass walls, people behind the robot, restricted areas, connecting the laptop (also chapter 37 of the PDF) |
 | `docs/manuals/index.html` | Complete ROS 2 Jazzy and Nav2 manuals, offline. Open in a browser |
 
 ## Data flow

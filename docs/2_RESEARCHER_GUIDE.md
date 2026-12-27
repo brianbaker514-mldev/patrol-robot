@@ -6,6 +6,7 @@ Send the folder `~/patrol_reports` back to the developer if site rules allow it;
 results table at the end.
 
 RViz, simulator, and three checks for the Pi right after installing: `docs/7_RVIZ_AND_SIMULATOR.md`. Everything in detail: `docs/6_COMPLETE_GUIDE.pdf`.
+**Read `docs/guide/37_questions.md` before mapping**: glass walls, the person behind the robot, restricted areas, connecting the laptop.
 
 ## 0. Hardware check (power off)
 1. Read the LiDAR label. Expected S2 (model S2M1). If it is another model, set `model` in
